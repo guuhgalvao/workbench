@@ -17,6 +17,7 @@ No repositório público, que começa no commit limpo `9588740`:
 | #9 | **A atualização no app:** `wb self`, Ajustes > Sobre, o aviso do Painel, o item da bandeja e o diálogo com as notas. |
 | #10 | **O pino:** o `Workbench.exe` não pode ser trocado enquanto o administrador é pedido. |
 | #11 | O `WB_RELEASE` no `release.yml`, a raiz falsa, os READMEs e o `CLAUDE.md`. |
+| #12 | A versão `0.24.0` e o rascunho deste relatório. |
 
 Nenhuma dependência nova. Uma origem nova, aprovada no plano: as releases deste repositório (regra 5).
 
@@ -26,8 +27,8 @@ Nenhuma dependência nova. Uma origem nova, aprovada no plano: as releases deste
 |---|---|---|
 | 1 | A varredura | As 18 iscas do `--self-test` são achadas e o tree está limpo. O histórico passa com a exceção do #6. |
 | 2 | O repositório público | Feito: um push direto na `main`, um merge antes do CI (mesmo com `--admin`) e um merge sem a revisão foram recusados. |
-| 3 | As licenças | Feito no repositório; falta ver o zip de uma release. |
-| 4 | A atualização | Os testes do núcleo passam, com processos reais. A raiz falsa passou com a bandeja de verdade (seção 4). Faltam as pré-releases. |
+| 3 | As licenças | Feito: o zip da `rc.1` leva o `LICENSE.txt` e o `THIRD-PARTY-NOTICES.txt` (343 pacotes). |
+| 4 | A atualização | Os testes do núcleo passam, com processos reais. A raiz falsa passou com a bandeja de verdade (seção 4). A `rc.1` está instalada (seção 4.1). Falta a `rc.2` pela própria atualização. |
 | 5 | Nada muda para quem não pede | O `check-unchanged` só mostra nomes novos (seção 3). |
 | 6 | O administrador | Feito nos testes. Um pedido real do UAC com o arquivo preso ainda não foi visto. |
 | 7 | A assinatura | Depende da SignPath. |
@@ -51,6 +52,17 @@ Contra a captura feita antes da atualização, sem os prints: nenhum teste, coma
 
 O que ela não cobre: os botões da janela e o item da bandeja (a troca foi pedida pelo `wb`) e o download do GitHub.
 
+### 4.1 A `v0.24.0-rc.1` (17/12/2026)
+
+A primeira release pública, no commit `92fc416`, compilada pelo `release.yml` e sem assinatura. Nos arquivos baixados do GitHub:
+
+- os hashes batem com o `SHA256SUMS`;
+- o zip tem só os quatro arquivos, com os executáveis iguais aos soltos;
+- o produto e a versão do `Workbench.exe` estão certos, e o `wb self status` diz `0.24.0-rc.1`;
+- nenhum executável traz o nome da pasta do usuário do PC do mantenedor.
+
+No PC do mantenedor, a troca foi à mão, porque a 0.23.0 não se atualiza, com os executáveis de antes em `data\backup`. O mantenedor conferiu que os serviços e um site abrem, que Ajustes > Sobre mostra a versão, com a procura automática desligada, e que "Procurar agora" responde sem oferecer nada.
+
 ## 5. O que a fase achou
 
 - **A página Git** (#7): o `git config --list` inclui o `local` e o `worktree` do repositório da pasta atual. Nenhuma asserção mudou; a amostra do teste ganhou linhas.
@@ -67,7 +79,7 @@ O que ela não cobre: os botões da janela e o item da bandeja (a troca foi pedi
 
 ## 7. O que falta
 
-1. A `v0.24.0-rc.1` (a tag é do mantenedor), instalada à mão, e a `rc.2` pela própria atualização.
+1. A `v0.24.0-rc.2` (a tag é do mantenedor), pela própria atualização.
 2. O pedido à SignPath e a assinatura no `release.yml`.
 3. Os PRs do Dependabot: o #2 (`windows`) falha no CI.
 4. A `0.24.0`, os prints e a limpeza de fim de fase.
