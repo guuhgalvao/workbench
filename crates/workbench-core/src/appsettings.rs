@@ -11,7 +11,7 @@
 //!   [`Dashboard`]): written only after "Personalizar" changes them.
 //! - The update of Workbench itself (phase 24, [`Update`]): off by default.
 //!
-//! Keys of a newer version stay in the file ([`unknown`]).
+//! Keys of a newer version stay in the file (`appsettings/unknown.rs`).
 
 use std::fs;
 

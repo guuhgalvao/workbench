@@ -60,7 +60,7 @@ impl Phase {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FileChange {
-    /// One of [`FILES`], relative to the root.
+    /// One of `FILES`, relative to the root.
     pub path: String,
     /// The SHA-256 of the file in use; `None`: there was none.
     pub old: Option<String>,
@@ -194,7 +194,7 @@ pub enum Startup {
     Wait,
     /// A swap that ended: [`finish`] it.
     Finished(Box<Journal>),
-    /// A swap that was cut: give it a guardian ([`resume`]) and exit.
+    /// A swap that was cut: give it a guardian (`resume`) and exit.
     Resume,
     /// The guardian is at work: exit, so the file can be replaced.
     Busy,
