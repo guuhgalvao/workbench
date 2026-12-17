@@ -47,6 +47,7 @@ fn main() {
     if args.get(1).map(String::as_str) == Some(workbench_core::admin::ARG_ADMIN) {
         std::process::exit(workbench_core::admin::elevated_main(&args[2..]));
     }
+    workbench_core::admin::remember_own_exe();
     // The guardian of an update (phase 24): the copy of the Workbench in use
     // that swaps the files after the tray exits. No tray either.
     if args.get(1).map(String::as_str) == Some(workbench_core::selfupdate::ARG_GUARD) {
