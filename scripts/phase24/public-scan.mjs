@@ -201,7 +201,10 @@ function scanHistory(dir, terms, allow, range) {
     commits++;
     const c = h.slice(0, 9);
     for (const e of [ae, ce]) if (e && !EMAIL_OK.test(e) && !/^noreply@github\.com$/i.test(e)) f.add('email (identity)', 'commit ' + c);
-    scanText(f, 'commit ' + c + ' (identity)', `${an}\n${cn}`, terms, { generic: false });
+    // GitHub signs a squash merge with the name of the profile, which is
+    // public there: only that author is accepted (decided on 2026-12-17).
+    const merged = cn === 'GitHub' && ce === 'noreply@github.com';
+    scanText(f, 'commit ' + c + ' (identity)', merged ? cn : `${an}\n${cn}`, terms, { generic: false });
     scanText(f, 'commit ' + c + ' (message)', body || '', terms);
   }
   // Content: every added or removed line, per commit and file.
@@ -361,6 +364,16 @@ function selfTest() {
     g('add', '-A');
     g('-c', 'user.email=real.person@mail-decoy.net', 'commit', '-q', '-m', 'remove the note of Decoy Person');
 
+    // The author of a merge made by GitHub is accepted, its message is not;
+    // the same author in any other commit is found.
+    const as = (author, committer, email, msg) => {
+      g('-c', 'user.name=' + committer, '-c', 'user.email=' + email, 'commit', '-q', '--allow-empty', '-m', msg, '--author', author + ' <bot@users.noreply.github.com>');
+      return 'commit ' + g('rev-parse', 'HEAD').slice(0, 9);
+    };
+    const merge = as('Decoy Person', 'GitHub', 'noreply@github.com', 'merge (#1)');
+    const mergeText = as('Decoy Person', 'GitHub', 'noreply@github.com', 'merge for decoyclientx (#2)');
+    const direct = as('Decoy Person', 'Clean Bot', 'bot@users.noreply.github.com', 'direct');
+
     const t = readTerms(terms);
     const tree = scanTree(tmp, t, []).findings.list();
     const hist = scanHistory(tmp, t, [], null).findings.list();
@@ -379,6 +392,9 @@ function selfTest() {
       ['history removed file', has(hist, 'term#1', 'gone.txt')],
       ['history message', hist.some(i => i.kind.startsWith('term#2') && i.where.endsWith('(message)'))],
       ['history identity', has(hist, 'email (identity)', 'commit ')],
+      ['history author of a direct commit', has(hist, 'term#2', direct + ' (identity)')],
+      ['history author of a merge by GitHub accepted', !has(hist, '', merge)],
+      ['history message of a merge by GitHub', has(hist, 'term#1', mergeText + ' (message)')],
       ['history png text', hist.some(i => i.kind === 'term#1' && i.where.endsWith('(png text)'))],
     ];
     // --replace keeps the case and leaves the rest.
