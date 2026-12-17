@@ -30,6 +30,17 @@ fn number<T: std::str::FromStr>(s: &str) -> Option<T> {
 }
 
 impl AppVersion {
+    /// The version someone asked for, refused when it would go back.
+    pub fn parse_newer(text: &str, current: &AppVersion) -> crate::Result<AppVersion> {
+        match AppVersion::parse(text) {
+            None => super::refused(format!("'{text}' is not a version")),
+            Some(v) if v <= *current => super::refused(format!(
+                "{v} is not newer than {current}: only wb self rollback goes back"
+            )),
+            Some(v) => Ok(v),
+        }
+    }
+
     /// `0.24.0-rc.1`, with or without the `v` of the tag.
     pub fn parse(s: &str) -> Option<AppVersion> {
         let s = s.trim();

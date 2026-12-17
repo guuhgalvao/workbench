@@ -15,6 +15,8 @@
 // than clientWidth without an ellipsis) or that leave their card.
 // and <out>/contrast.txt: the WCAG contrast of the token pairs, per theme.
 // --forced adds a pass with forced-colors (Windows high contrast) emulated.
+// --query "update=new" adds to the address (a state of the sample data), and
+// --click "regex" clicks the button with that text before the capture.
 // --readme DIR writes the README shots (dashboard, projects, sites, php,
 // databases) as DIR/<lang>/<name>-<theme>.png.
 
@@ -34,6 +36,8 @@ const langs = opt("langs", "pt-BR,en").split(",");
 const themes = opt("themes", "light,dark").split(",");
 const forced = args.includes("--forced");
 const readme = opt("readme", null);
+const query = opt("query", "");
+const click = opt("click", null);
 const port = 9334;
 const ALL = [
   "services", "projects", "php", "extensions", "composer", "git", "profile", "node", "pnpm", "yarn", "bun", "deno", "python", "uv", "java",
@@ -216,7 +220,7 @@ async function load(page, lang, theme) {
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 820, deviceScaleFactor: 1, mobile: false });
   const { identifier } = await send("Page.addScriptToEvaluateOnNewDocument", { source: fixed(page, lang, theme) });
   events.length = 0;
-  await send("Page.navigate", { url });
+  await send("Page.navigate", { url: query ? `${url}?${query}` : url });
   for (let i = 0; i < 200 && !events.includes("Page.loadEventFired"); i++) await sleep(50);
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier });
   // Again after the load, in case the page replaced the head.
@@ -270,6 +274,16 @@ async function openNewProject() {
   await sleep(1500);
 }
 
+async function clickButton(text) {
+  const ok = await evaluate(`(() => {
+    const b = [...document.querySelectorAll("button")].find((x) => new RegExp(${JSON.stringify(text)}).test(x.textContent));
+    if (b) b.click();
+    return !!b;
+  })()`);
+  if (!ok) throw new Error(`button ${text} not found`);
+  await sleep(800);
+}
+
 async function run(variants) {
   for (const { lang, theme, media } of variants) {
     await send("Emulation.setEmulatedMedia", { features: media });
@@ -281,6 +295,7 @@ async function run(variants) {
         await load("projects", lang, theme);
         await openNewProject();
       } else await load(page, lang, theme);
+      if (click) await clickButton(click);
       await shoot(dir, page, tag);
       // The tokens are the same in every language: measured once per theme.
       if (lang === langs[0] && theme !== "forced" && page === pages[0]) {

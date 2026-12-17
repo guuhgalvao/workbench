@@ -83,6 +83,10 @@ pub fn start(app: &AppHandle) {
                         ..Response::default()
                     },
                 },
+                Request::SelfUpdate { version } => {
+                    done(crate::selfupdate::update_from_wb(&pipe_app, &version))
+                }
+                Request::SelfRollback => done(crate::selfupdate::rollback_from_wb(&pipe_app)),
                 req => answer(&pipe_sup, &layout, req),
             }
         }),
@@ -90,9 +94,17 @@ pub fn start(app: &AppHandle) {
         *crate::state::lock(&state.pipe_error) = Some(e.to_string());
     }
     let settings = appsettings::load(&layout).unwrap_or_default().services;
+    // After an update, also the ones it stopped; and only once the guardian
+    // is sure of this Workbench, for until then it may end it.
+    let how = crate::state::lock(&state.startup)
+        .take()
+        .unwrap_or(workbench_core::selfupdate::Startup::Normal);
+    let app = app.clone();
     std::thread::spawn(move || {
+        let again = crate::selfupdate::conclude(&app, how);
         for k in services::KEYS {
-            if settings.autostart(k) && installed(&layout, k) {
+            let wanted = settings.autostart(k) || again.iter().any(|a| a == k);
+            if wanted && installed(&layout, k) {
                 // A failure is in the log and in the state of the service.
                 let _ = web::start_service(&sup, &layout, k);
             }
@@ -108,6 +120,16 @@ fn installed(layout: &workbench_core::Layout, key: &str) -> bool {
         None => return false,
     };
     tools::discover(layout, t).is_ok_and(|f| !f.installs.is_empty())
+}
+
+fn done(r: Result<(), String>) -> Response {
+    match r {
+        Ok(()) => Response {
+            ok: true,
+            ..Response::default()
+        },
+        Err(e) => Response::error(e),
+    }
 }
 
 /// Answers a request of `wb`.
@@ -140,7 +162,7 @@ fn answer(sup: &Supervisor, layout: &workbench_core::Layout, req: Request) -> Re
         // Answered before it gets here (it needs the app, not the supervisor).
         Request::DnsReload => Response::error("dns-reload is handled by the tray"),
         Request::SelfUpdate { .. } | Request::SelfRollback => {
-            Response::error("this Workbench cannot update itself through wb yet")
+            Response::error("self-update is handled by the tray")
         }
         Request::WebApply => match web::apply_and_reload(layout, &RealRunner, Some(sup)) {
             Ok((a, rec)) => Response {

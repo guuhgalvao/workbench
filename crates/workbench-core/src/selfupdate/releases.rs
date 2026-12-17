@@ -3,7 +3,7 @@
 //! only on request, or when "look for updates" is on.
 
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use super::AppVersion;
 use crate::appsettings::UpdateChannel;
 use crate::error::{Error, Result};
-use crate::install::download::{Fetcher, is_sha256, write_replace};
+use crate::install::download::{DirFetcher, Fetcher, HttpFetcher, is_sha256, write_replace};
 use crate::layout::Layout;
 use crate::platform::winapi;
 
@@ -102,6 +102,12 @@ impl ReleaseList {
             .max_by(|a, b| a.version.cmp(&b.version))
     }
 
+    /// GitHub answered for the last time more than `secs` ago.
+    pub fn is_older_than(&self, secs: u64) -> bool {
+        let now = now();
+        self.checked > now || now - self.checked >= secs
+    }
+
     pub fn find(&self, v: &AppVersion) -> Option<&Release> {
         self.releases.iter().find(|r| r.version == *v)
     }
@@ -116,6 +122,19 @@ pub enum Ask {
     Old,
     /// Now (not twice in [`ASK_SECS`]).
     Now,
+}
+
+/// Where the releases come from: GitHub for a real root, and only a local
+/// folder (`--update-dir`) for a test one.
+pub fn fetcher(layout: &Layout, update_dir: Option<&Path>) -> Result<Box<dyn Fetcher>> {
+    match (layout.is_real(), update_dir) {
+        (true, None) => Ok(Box::new(HttpFetcher::new()?)),
+        (false, Some(dir)) => Ok(Box::new(DirFetcher {
+            dir: dir.to_path_buf(),
+        })),
+        (true, Some(_)) => super::refused("--update-dir is only for a test root"),
+        (false, None) => super::refused("a test root reads its releases from --update-dir"),
+    }
 }
 
 pub fn list_path(layout: &Layout) -> PathBuf {

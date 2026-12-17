@@ -291,6 +291,7 @@ fn on_menu_event(app: &AppHandle, event: MenuEvent) {
         }
     }
     match id {
+        "self-update" => dialog::self_update(app),
         "node-page" => window::open_page(app, "node"),
         "services-page" => window::open_page(app, "services"),
         "dns-page" => window::open_page(app, "domains"),

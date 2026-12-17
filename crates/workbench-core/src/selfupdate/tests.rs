@@ -142,6 +142,18 @@ impl Fetcher for Hub {
 }
 
 #[test]
+fn a_test_root_never_asks_github_and_a_real_one_never_reads_a_folder() {
+    let t = TestDir::new("selfupdate-fetcher");
+    let l = t.layout();
+    assert!(!l.is_real());
+    assert!(fetcher(&l, None).is_err());
+    assert!(fetcher(&l, Some(&t.path)).is_ok());
+    let real = crate::root::resolve(None, None).layout;
+    assert!(real.is_real());
+    assert!(fetcher(&real, Some(&t.path)).is_err());
+}
+
+#[test]
 fn the_list_is_cached_and_filtered_by_channel() {
     let t = TestDir::new("selfupdate-list");
     let l = t.layout();

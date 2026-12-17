@@ -861,6 +861,7 @@ export async function mockInvoke(cmd: string, args?: Record<string, unknown>): P
     import("../features/node/mock").then((m) => m.nodeMock),
     import("../features/php/mock").then((m) => m.phpMock),
     import("../features/projects/mock").then((m) => m.projectsMock),
+    import("../features/selfupdate/mock").then((m) => m.selfUpdateMock),
     import("../features/settings/mock").then((m) => m.settingsMock),
     import("../features/setup/mock").then((m) => m.setupMock),
     import("../features/transfer/mock").then((m) => m.transferMock),

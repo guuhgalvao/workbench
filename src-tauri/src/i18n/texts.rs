@@ -11,9 +11,10 @@ pub struct Texts {
     pub main: TextsMain,
     pub tray: TextsTray,
     pub menu: TextsMenu,
-    pub quit: TextsQuit,
-    pub roots: TextsRoots,
     pub first_run: TextsFirstRun,
+    pub roots: TextsRoots,
+    pub quit: TextsQuit,
+    pub update: TextsUpdate,
     pub integrate: TextsIntegrate,
     pub disconnect: TextsDisconnect,
     pub share: TextsShare,
@@ -133,12 +134,12 @@ pub struct TextsTerminal {
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct TextsJobs {
-    /// "o Workbench deixou os arquivos de antes em {{folder}}"
-    pub sqlite_left: String,
     /// "a Limpeza já está trabalhando nisso"
     pub busy_cleanup: String,
     /// "isto já está na fila"
     pub busy_queued: String,
+    /// "Os arquivos de antes não foram para a Lixeira e ficaram em {{folder}}"
+    pub sqlite_left: String,
     /// "{{tool}} {{version}} já está na fila"
     pub busy_version: String,
     /// "este item não pode ser repetido"
@@ -248,11 +249,11 @@ pub struct TextsErrors {
     pub change_expired: String,
     /// "o plano da atualização expirou; abra a atualização de novo"
     pub update_expired: String,
-    /// "Confira o arquivo de novo antes de importar."
+    /// "O plano da importação mudou. Confira o arquivo de novo."
     pub import_expired: String,
     /// "Digite a senha dos bancos antes de importar."
     pub import_password: String,
-    /// "Esse arquivo já existe: escolha outro nome."
+    /// "Esse arquivo já existe. Escolha outro nome."
     pub export_exists: String,
     /// "a versão antiga é a ativa: para apagá-la, use a nova"
     pub old_is_active: String,
@@ -296,10 +297,6 @@ pub struct TextsErrors {
     pub mysql_older: String,
     /// "o projeto não tem um comando de desenvolvimento"
     pub no_dev_command: String,
-    /// "o .workbench.json mudou: abra o diálogo de novo"
-    pub pin_changed: String,
-    /// "o perfil do PowerShell mudou: abra o diálogo de novo"
-    pub profile_changed: String,
     /// "nenhuma versão do Python instalada (tela Python)"
     pub no_python: String,
     /// "nenhuma versão instalada serve para {{spec}}"
@@ -312,6 +309,10 @@ pub struct TextsErrors {
     pub unknown_file: String,
     /// "não há etc\\ssl\\cacert.pem para começar o bundle"
     pub no_cacert: String,
+    /// "o .workbench.json mudou: abra o diálogo de novo"
+    pub pin_changed: String,
+    /// "o perfil do PowerShell mudou: abra o diálogo de novo"
+    pub profile_changed: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -392,17 +393,21 @@ pub struct TextsIntegrate {
     pub conflict_composer: String,
     /// "Node ou nvm (passa na frente de bin\\node\\current)"
     pub conflict_node: String,
-    /// "o Git do sistema (passa na frente de bin\git\current\cmd)"
+    /// "o Git do sistema (passa na frente de bin\\git\\current\\cmd)"
     pub conflict_git: String,
+    /// "o Yarn do sistema (passa na frente de bin\\yarn)"
     pub conflict_yarn: String,
-    pub remove_yarn: String,
+    /// "o Java do sistema (passa na frente de bin\\java\\current\\bin)"
     pub conflict_java: String,
+    /// "Tire-o do PATH do sistema com {{script}} (o Windows pede o administrador)."
     pub remove_java: String,
-    /// "Tire-o do PATH do sistema num PowerShell elevado com {{script}}."
+    /// "Tire-o do PATH do sistema com {{script}} (o Windows pede o administrador)."
+    pub remove_yarn: String,
+    /// "Tire-o do PATH do sistema com {{script}} (o Windows pede o administrador)."
     pub remove_git: String,
-    /// "Remova num PowerShell elevado com {{script}}."
+    /// "Remova com {{script}} (o Windows pede o administrador)."
     pub remove_php: String,
-    /// "Remova o nvm num PowerShell elevado com {{script}}."
+    /// "Remova o nvm com {{script}} (o Windows pede o administrador)."
     pub remove_nvm: String,
     /// "PATH do usuário: já tem as entradas do Workbench."
     pub path_ok: String,
@@ -476,32 +481,31 @@ pub struct TextsIntegrate {
     pub done: String,
 }
 
-/// The native step of a loose executable (phase 23).
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct TextsFirstRun {
-    pub instruction: String,
-    pub content: String,
-    pub open_default: String,
-    pub create_default: String,
-    pub use_here: String,
-    pub in_zip: String,
-    pub in_zip_detail: String,
-    pub choose: String,
-    pub go: String,
-    pub picker: String,
-    pub refused: String,
-    pub failed: String,
-}
-
-/// A second root opened while one runs (phase 23).
-#[derive(Debug, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct TextsRoots {
+pub struct TextsUpdate {
+    /// "Atualizar o Workbench para a versão {{version}}?"
     pub title: String,
+    /// "Os serviços param e o Workbench abre de novo. Os executáveis de agora ficam em data\\backup e voltam se a versão nova não abrir.\n\nO que muda está em Ajustes > Sobre."
     pub content: String,
-    pub switch: String,
-    pub keep: String,
+    /// "Atualizar e reiniciar"
+    pub confirm: String,
+    /// "Não foi possível atualizar o Workbench."
+    pub failed: String,
+    /// "A versão {{version}} não está na lista. Procure de novo."
+    pub not_found: String,
+    /// "Não há executáveis de uma versão anterior em data\\backup."
+    pub no_rollback: String,
+    /// "Há um download ou uma instalação na fila. Espere terminar."
+    pub queue_busy: String,
+    /// "Uma atualização já está em andamento."
+    pub already: String,
+    /// "Nada foi mudado: estes serviços não pararam a tempo: {{services}}."
+    pub still_running: String,
+    /// "O Workbench {{version}} não abriu, e a versão anterior voltou."
+    pub reverted: String,
+    /// "O Workbench {{version}} não foi instalado. Nada foi mudado."
+    pub abandoned: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -533,13 +537,58 @@ pub struct TextsQuit {
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct TextsRoots {
+    /// "O Workbench de {{other}} foi aberto."
+    pub title: String,
+    /// "Este é o de {{this}}. Só um roda por vez."
+    pub content: String,
+    /// "Fechar este e abrir o de {{other}}"
+    pub switch: String,
+    /// "Continuar com o de {{this}}"
+    pub keep: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct TextsFirstRun {
+    /// "Onde fica o Workbench?"
+    pub instruction: String,
+    /// "A pasta guarda as versões, os projetos e os dados. Recomendado: C:\\workbench, num disco local, com o caminho curto e sem acentos."
+    pub content: String,
+    /// "Abrir {{root}}"
+    pub open_default: String,
+    /// "Criar em {{root}} (recomendado)"
+    pub create_default: String,
+    /// "Extraia o zip antes"
+    pub in_zip: String,
+    /// "Este Workbench.exe está rodando de uma pasta temporária, provavelmente de dentro do zip. Extraia o zip inteiro numa pasta (C:\\workbench é o recomendado) e abra o Workbench.exe de lá."
+    pub in_zip_detail: String,
+    /// "Usar esta pasta ({{root}})"
+    pub use_here: String,
+    /// "Escolher outra pasta…"
+    pub choose: String,
+    /// "Continuar"
+    pub go: String,
+    /// "Pasta do Workbench"
+    pub picker: String,
+    /// "Essa pasta não serve"
+    pub refused: String,
+    /// "Não foi possível preparar a pasta"
+    pub failed: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct TextsMenu {
     /// "Erro ao ler o ambiente"
     pub read_error: String,
     /// "Abrir Workbench"
     pub open: String,
-    /// "Instalar o PHP…", "Instalar o Nginx…" (phase 23)
+    /// "Atualizar para {{version}}…"
+    pub update: String,
+    /// "Instalar o PHP…"
     pub install_php: String,
+    /// "Instalar o Nginx…"
     pub install_nginx: String,
     /// "Perfil do PHP…"
     pub php_profile: String,
@@ -549,11 +598,13 @@ pub struct TextsMenu {
     pub pnpm_versions: String,
     /// "Versões do Node…"
     pub node_versions: String,
-    /// "Versões do Yarn…", "Versões do Bun…", "Versões do Deno…" (phase 19)
+    /// "Versões do Yarn…"
     pub yarn_versions: String,
+    /// "Versões do Bun…"
     pub bun_versions: String,
+    /// "Versões do Deno…"
     pub deno_versions: String,
-    /// "Versões do Java…" (phase 20)
+    /// "Versões do Java…"
     pub java_versions: String,
     /// "Nenhuma versão em bin\\python"
     pub no_python: String,
@@ -561,8 +612,6 @@ pub struct TextsMenu {
     pub uv_versions: String,
     /// "Composer…"
     pub composer_page: String,
-    /// "Gitâ€¦"
-    pub git_page: String,
     /// "Versões do Python…"
     pub python_versions: String,
     /// "Copiar {{url}} ({{site}})"
@@ -623,7 +672,7 @@ pub struct TextsMenu {
     pub mailbox: String,
     /// "Ferramentas"
     pub tools: String,
-    /// "Configurar o Workbench…" (phase 23)
+    /// "Configurar o Workbench…"
     pub setup: String,
     /// "Integrar a este PC…"
     pub integrate: String,
@@ -651,6 +700,8 @@ pub struct TextsMenu {
     pub dns_running: String,
     /// "DNS — falhou"
     pub dns_failed: String,
+    /// "Git…"
+    pub git_page: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -718,6 +769,6 @@ pub struct TextsWindow {
     pub title_test: String,
     /// "Não foi possível abrir a janela."
     pub open_failed: String,
-    /// "A janela precisa do runtime WebView2 da Microsoft. …"
+    /// "A janela precisa do runtime WebView2 da Microsoft. Instale-o e abra o Workbench de novo."
     pub webview2_missing: String,
 }

@@ -21,6 +21,7 @@ pub mod postgres;
 pub mod project;
 pub mod python;
 pub mod root;
+pub mod selfupdate;
 pub mod service;
 pub mod setup;
 pub mod share;

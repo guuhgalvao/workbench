@@ -21,6 +21,7 @@ import { useJobs } from "../../components/Downloads";
 import { FluentIcon, G } from "../../components/FluentIcon";
 import { AppIcon } from "../../components/icons/AppIcon";
 import { InfoBar, PageHeader } from "../../components/Settings";
+import { UpdateBar } from "../selfupdate/UpdateParts";
 import { CommandBar } from "../../components/settings/CommandBar";
 import { MoreMenu, type MenuItem } from "../../components/settings/MoreMenu";
 import { useServices } from "../../components/ServiceCard";
@@ -266,6 +267,7 @@ export function ServicesPage({ onOpen }: { onOpen: Open }) {
           <InfoBar status="error" title={t("dashboard.services.notAllStarted")} detail={(all.data as string[]).join("\n")} />
         )}
         {save.isError && <InfoBar status="error" title={t("dashboard.edit.failed")} detail={String(save.error)} />}
+        <UpdateBar />
         <StatusCard all={all} onOpen={onOpen} />
         <div className="@container">
           <div className="grid grid-cols-1 items-start gap-x-6 @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

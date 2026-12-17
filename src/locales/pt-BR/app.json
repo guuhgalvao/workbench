@@ -35,6 +35,7 @@
   "menu": {
     "readError": "Erro ao ler o ambiente",
     "open": "Abrir Workbench",
+    "update": "Atualizar para {{version}}…",
     "installPhp": "Instalar o PHP…",
     "installNginx": "Instalar o Nginx…",
     "phpProfile": "Perfil do PHP…",
@@ -126,6 +127,19 @@
     "late": "{{services}} ainda está parando depois de 60 s.\n\nEncerrar agora? Os dados confirmados ficam guardados, mas o MySQL faz uma recuperação na próxima vez que iniciar.",
     "lateConfirm": "Encerrar e sair",
     "shutdownReason": "Parando os serviços do Workbench (MySQL, Mailpit)…"
+  },
+  "update": {
+    "title": "Atualizar o Workbench para a versão {{version}}?",
+    "content": "Os serviços param e o Workbench abre de novo. Os executáveis de agora ficam em data\\backup e voltam se a versão nova não abrir.\n\nO que muda está em Ajustes > Sobre.",
+    "confirm": "Atualizar e reiniciar",
+    "failed": "Não foi possível atualizar o Workbench.",
+    "notFound": "A versão {{version}} não está na lista. Procure de novo.",
+    "noRollback": "Não há executáveis de uma versão anterior em data\\backup.",
+    "queueBusy": "Há um download ou uma instalação na fila. Espere terminar.",
+    "already": "Uma atualização já está em andamento.",
+    "stillRunning": "Nada foi mudado: estes serviços não pararam a tempo: {{services}}.",
+    "reverted": "O Workbench {{version}} não abriu, e a versão anterior voltou.",
+    "abandoned": "O Workbench {{version}} não foi instalado. Nada foi mudado."
   },
   "integrate": {
     "kindKept": "{{kind}}, tipo mantido",
