@@ -10,7 +10,7 @@ use std::process::{Command, Stdio};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use super::{Action, Plan, Step, read_plan, vcredist, write_plan};
+use super::{Action, Plan, Step, pin, read_plan, vcredist, write_plan};
 use crate::error::{Error, Result};
 use crate::layout::Layout;
 use crate::platform::winapi;
@@ -247,6 +247,7 @@ pub fn elevated_main(args: &[String]) -> i32 {
             });
         };
         let exe = std::env::current_exe().map_err(|e| Error::io(Path::new("."), e))?;
+        pin::check_own(&exe)?;
         let found = root::resolve(None, Some(&exe));
         if found.source != root::Source::Executable {
             return Err(Error::Admin {
@@ -274,6 +275,8 @@ pub fn request(layout: &Layout, exe: &Path, steps: Vec<Step>) -> Result<Option<R
             message: "a test root never asks for administrator".into(),
         });
     }
+    // Held until the elevated side ends: what was checked is what runs.
+    let _pin = pin::pin_for_request(exe)?;
     let (path, sha) = write_plan(layout, &Plan::new(layout, steps))?;
     let args = [
         ARG_ADMIN.to_string(),

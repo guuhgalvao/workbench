@@ -569,3 +569,53 @@ fn the_vc_runtime_comes_only_from_microsoft() {
     );
     assert!(check_url_for("https://aka.ms/elsewhere", Use::Redirect).is_err());
 }
+
+#[test]
+fn a_pinned_executable_runs_and_cannot_be_swapped() {
+    use super::pin::pin;
+    use crate::platform::winapi;
+    use std::time::Duration;
+    let t = TestDir::new("admin-pin");
+    let exe = t.path.join("Workbench.exe");
+    let other = t.path.join("other.exe");
+    let where_exe = winapi::system_directory().unwrap().join("where.exe");
+    fs::copy(&where_exe, &exe).unwrap();
+    fs::copy(&where_exe, &other).unwrap();
+    let id = winapi::file_id(&exe).unwrap();
+
+    let held = pin(&exe, Some(&id), Duration::ZERO).unwrap();
+    // It still runs, and nothing takes its place.
+    let ran = std::process::Command::new(&exe)
+        .arg("cmd.exe")
+        .output()
+        .unwrap();
+    assert!(ran.status.success());
+    assert!(fs::write(&exe, b"x").is_err());
+    assert!(fs::rename(&exe, t.path.join("old.exe")).is_err());
+    assert!(fs::rename(&other, &exe).is_err());
+    assert!(fs::remove_file(&exe).is_err());
+    drop(held);
+
+    // Swapped between the start of Workbench and the request: refused.
+    fs::rename(&exe, t.path.join("old.exe")).unwrap();
+    fs::rename(&other, &exe).unwrap();
+    let e = pin(&exe, Some(&id), Duration::ZERO).unwrap_err();
+    assert!(e.to_string().contains("was replaced"), "{e}");
+    // A file someone is writing is not pinned.
+    let busy = fs::OpenOptions::new().write(true).open(&exe).unwrap();
+    assert!(pin(&exe, None, Duration::ZERO).is_err());
+    drop(busy);
+    assert!(pin(&exe, None, Duration::ZERO).is_ok());
+}
+
+#[test]
+fn a_signed_build_asks_only_with_its_own_publisher() {
+    use super::pin::check_publisher;
+    let exe = Path::new("Workbench.exe");
+    let ours = crate::selfupdate::PUBLISHER;
+    assert!(check_publisher(true, Some(ours), exe).is_ok());
+    assert!(check_publisher(true, None, exe).is_err());
+    assert!(check_publisher(true, Some("Somebody Else"), exe).is_err());
+    // An unsigned build has no publisher to ask for.
+    assert!(check_publisher(false, None, exe).is_ok());
+}

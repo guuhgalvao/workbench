@@ -11,12 +11,14 @@
 //! until phase 24, and a download would need a token on every PC.
 
 mod action;
+mod pin;
 mod plan;
 mod run;
 mod scripts;
 mod vcredist;
 
 pub use action::{Action, Options, Step, USER_ENV_NAMES, user_env};
+pub use pin::remember_own_exe;
 pub use plan::{PLAN_FORMAT, Plan, plan_sha256, read_plan, write_plan};
 pub use run::{
     ARG_ADMIN, EXIT_REFUSED, Outcome, Report, StepResult, elevated_main, request, simulate,

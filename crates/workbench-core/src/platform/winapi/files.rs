@@ -184,13 +184,24 @@ fn open_entry(path: &Path, access: u32) -> std::io::Result<OwnedHandle> {
 
 /// [`FileId`] of `path`, never following a link (`GetFileInformationByHandle`).
 pub fn file_id(path: &Path) -> std::io::Result<FileId> {
-    use windows::Win32::Storage::FileSystem::{
-        BY_HANDLE_FILE_INFORMATION, FILE_READ_ATTRIBUTES, GetFileInformationByHandle,
-    };
+    use windows::Win32::Storage::FileSystem::FILE_READ_ATTRIBUTES;
     let h = open_entry(path, FILE_READ_ATTRIBUTES.0)?;
+    id_of_handle(h.0)
+}
+
+/// [`FileId`] of a file that is already open.
+pub fn file_id_of(file: &std::fs::File) -> std::io::Result<FileId> {
+    use std::os::windows::io::AsRawHandle;
+    id_of_handle(HANDLE(file.as_raw_handle()))
+}
+
+fn id_of_handle(h: HANDLE) -> std::io::Result<FileId> {
+    use windows::Win32::Storage::FileSystem::{
+        BY_HANDLE_FILE_INFORMATION, GetFileInformationByHandle,
+    };
     let mut info = BY_HANDLE_FILE_INFORMATION::default();
     // SAFETY: the handle is open; `info` is a valid output buffer.
-    unsafe { GetFileInformationByHandle(h.0, &mut info) }.map_err(io_err)?;
+    unsafe { GetFileInformationByHandle(h, &mut info) }.map_err(io_err)?;
     Ok(FileId {
         volume: info.dwVolumeSerialNumber,
         index: (u64::from(info.nFileIndexHigh) << 32) | u64::from(info.nFileIndexLow),
