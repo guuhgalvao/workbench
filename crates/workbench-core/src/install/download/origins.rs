@@ -73,7 +73,9 @@ const fn redirect_only(host: &'static str) -> Origin {
 /// the zips of the `adoptium/temurin<N>-binaries` releases on GitHub.
 /// SQLite (phase 21, approved on 2026-12-10): `www.sqlite.org`, only the
 /// download page (the product data and its SHA3-256) and the
-/// `sqlite-tools-win-x64` zips in the year folders.
+/// `sqlite-tools-win-x64` zips in the year folders. Workbench itself (phase
+/// 24, approved on 2026-12-16): the releases of `guuhgalvao/workbench`, the
+/// listing (exact path) and their files.
 pub const ORIGINS: &[Origin] = &[
     any("downloads.php.net"),
     any("windows.php.net"),
@@ -92,6 +94,7 @@ pub const ORIGINS: &[Origin] = &[
             "/repos/git-for-windows/git/",
             "/repos/oven-sh/bun/",
             "/repos/denoland/deno/",
+            "=/repos/guuhgalvao/workbench/releases",
         ],
     ),
     paths(
@@ -105,6 +108,7 @@ pub const ORIGINS: &[Origin] = &[
             "/git-for-windows/git/releases/download/",
             "/oven-sh/bun/releases/download/",
             "/denoland/deno/releases/download/",
+            "/guuhgalvao/workbench/releases/download/",
             // `temurin<N>-binaries`: the format is checked by `tools::java`.
             "/adoptium/temurin",
         ],

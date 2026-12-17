@@ -23,6 +23,7 @@
 //! - [`projects`]: the projects of the PC, "Novo projeto" (with WordPress),
 //!   and the Node and Python each project asks for.
 //! - [`integration`]: "Integrate this PC" / "Disconnect this PC".
+//! - [`selfupdate`]: the update of Workbench itself (phase 24).
 //! - [`doctor`]: environment checks. [`cleanup`]: the Cleanup.
 //! - [`appsettings`], [`layout`], [`error`]: the base every domain uses.
 
@@ -40,6 +41,7 @@ pub mod php;
 pub mod platform;
 pub mod projects;
 pub mod root;
+pub mod selfupdate;
 pub mod services;
 pub mod setup;
 pub mod shell;

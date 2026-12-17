@@ -133,8 +133,16 @@ pub(crate) fn scan(ctx: &Ctx, out: &mut Vec<Item>) {
     // marked: it can still be resumed in the Novo projeto screen.
     let staging = l.staging_dir();
     let mut projects: std::collections::BTreeMap<String, Vec<PathBuf>> = Default::default();
+    // The update of Workbench (phase 24): its journal is what finishes or
+    // undoes it, so nothing of it goes while there is one.
+    let updating = crate::selfupdate::journal_path(l).exists();
     let left: Vec<PathBuf> = walk::children(&staging)
         .into_iter()
+        .filter(|(p, _)| {
+            !(updating
+                && p.file_name()
+                    .is_some_and(|n| n.to_string_lossy().starts_with("self-update")))
+        })
         .filter(|(p, _)| !winapi::in_use(p))
         .filter_map(|(p, _)| {
             let n = p.file_name()?.to_string_lossy().to_string();

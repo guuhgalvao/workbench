@@ -1133,3 +1133,69 @@ pub fn assert_package_owner(releases: &[crate::tools::ToolRelease]) {
         );
     }
 }
+
+/// What a fake `Workbench.exe` says, read by the fake runner of the tests of
+/// the update: the product, the numbers of its version and who signed it.
+pub fn fake_workbench_exe(product: &str, version: &str, signer: &str) -> Vec<u8> {
+    format!("{product}|{version}|{signer}").into_bytes()
+}
+
+/// The releases of Workbench itself (phase 24), as a folder for
+/// [`crate::install::download::DirFetcher`]: the answer of the GitHub API and,
+/// for each tag, the zip, the two executables and `SHA256SUMS`.
+pub fn fake_workbench_releases(dir: &Path, tags: &[&str]) {
+    use sha2::{Digest, Sha256};
+    let sha = |b: &[u8]| crate::util::hex(&Sha256::digest(b));
+    let mut rows = Vec::new();
+    for tag in tags {
+        let v = tag.trim_start_matches('v');
+        let base = v.split('-').next().expect("base");
+        let app = fake_workbench_exe("Workbench", base, "");
+        let wb = format!("wb {v}").into_bytes();
+        let notices = b"notices".to_vec();
+        let out = dir
+            .join(r"guuhgalvao\workbench\releases\download")
+            .join(tag);
+        fs::create_dir_all(&out).expect("release dir");
+        let name = format!("workbench-{v}.zip");
+        super::write_zip(
+            &out.join(&name),
+            &[
+                ("Workbench.exe".into(), app.clone()),
+                ("bin/wb/wb.exe".into(), wb.clone()),
+                ("bin/wb/LICENSE.txt".into(), b"MIT".to_vec()),
+                ("bin/wb/THIRD-PARTY-NOTICES.txt".into(), notices.clone()),
+            ],
+        );
+        let zip = fs::read(out.join(&name)).expect("zip");
+        let sums = format!(
+            "{}  THIRD-PARTY-NOTICES.txt\n{}  wb.exe\n{}  {name}\n{}  Workbench.exe\n",
+            sha(&notices),
+            sha(&wb),
+            sha(&zip),
+            sha(&app)
+        );
+        fs::write(out.join("SHA256SUMS"), &sums).expect("sums");
+        fs::write(out.join("wb.exe"), &wb).expect("wb.exe");
+        fs::write(out.join("Workbench.exe"), &app).expect("Workbench.exe");
+        rows.push(serde_json::json!({
+            "tag_name": tag,
+            "prerelease": v.contains('-'),
+            "draft": false,
+            "published_at": "2026-12-20T12:00:00Z",
+            "body": format!("### Features\r\n- what is new in {v}"),
+            "assets": [
+                { "name": name, "size": zip.len(), "digest": format!("sha256:{}", sha(&zip)) },
+                { "name": "SHA256SUMS", "size": sums.len(),
+                  "digest": format!("sha256:{}", sha(sums.as_bytes())) },
+            ],
+        }));
+    }
+    let api = dir.join(r"repos\guuhgalvao\workbench\releases");
+    fs::create_dir_all(&api).expect("api dir");
+    fs::write(
+        api.join("index.json"),
+        serde_json::to_string(&rows).expect("json"),
+    )
+    .expect("releases");
+}

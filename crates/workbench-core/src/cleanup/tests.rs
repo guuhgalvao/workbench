@@ -1136,3 +1136,22 @@ fn no_selection_takes_the_sqlite_database_of_a_project() {
         assert!(backups.join(kept).is_dir(), "{kept}");
     }
 }
+
+#[test]
+fn an_update_of_workbench_under_way_is_not_a_leftover() {
+    let t = TestDir::new("cleanup-selfupdate");
+    let l = t.layout();
+    let staging = l.staging_dir();
+    write(&staging.join(r"self-update-0.24.0\Workbench.exe"), "new");
+    write(&staging.join(r"node-v24.0.0-win-x64\node.exe"), "left");
+    write(&crate::selfupdate::journal_path(&l), "{}");
+    let paths = || {
+        let s = scan_all(&l);
+        let item = s.items.iter().find(|i| i.kind == "staging").unwrap();
+        item.paths().len()
+    };
+    assert_eq!(paths(), 1);
+    // Without the journal, the download is only a leftover.
+    fs::remove_file(crate::selfupdate::journal_path(&l)).unwrap();
+    assert_eq!(paths(), 2);
+}

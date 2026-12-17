@@ -9,6 +9,9 @@
 //!   when they differ from the defaults (the ones of Windows).
 //! - The order and the hidden cards of the dashboard (phase 17,
 //!   [`Dashboard`]): written only after "Personalizar" changes them.
+//! - The update of Workbench itself (phase 24, [`Update`]): off by default.
+//!
+//! Keys of a newer version stay in the file ([`unknown`]).
 
 use std::fs;
 
@@ -17,6 +20,8 @@ use serde::{Deserialize, Serialize};
 use crate::error::{Error, Result};
 use crate::install::download;
 use crate::layout::Layout;
+
+mod unknown;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -86,6 +91,8 @@ pub struct AppSettings {
     pub databases: Databases,
     #[serde(default, skip_serializing_if = "NodeSettings::is_default")]
     pub node: NodeSettings,
+    #[serde(default, skip_serializing_if = "Update::is_default")]
+    pub update: Update,
 }
 
 impl Default for AppSettings {
@@ -102,6 +109,7 @@ impl Default for AppSettings {
             cleanup: Cleanup::default(),
             databases: Databases::default(),
             node: NodeSettings::default(),
+            update: Update::default(),
         }
     }
 }
@@ -187,6 +195,32 @@ pub struct NodeSettings {
 impl NodeSettings {
     pub fn is_default(&self) -> bool {
         *self == NodeSettings::default()
+    }
+}
+
+/// Which releases of Workbench are offered (phase 24).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum UpdateChannel {
+    Pre,
+    /// Also what a channel this version does not know reads as.
+    #[default]
+    #[serde(other)]
+    Stable,
+}
+
+/// The update of Workbench itself (phase 24). Looking for a version by itself
+/// is off until the person turns it on.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Update {
+    pub auto: bool,
+    pub channel: UpdateChannel,
+}
+
+impl Update {
+    pub fn is_default(&self) -> bool {
+        *self == Update::default()
     }
 }
 
@@ -468,7 +502,15 @@ pub fn save(layout: &Layout, s: &AppSettings) -> Result<()> {
     if let Some(dir) = path.parent() {
         fs::create_dir_all(dir).map_err(|e| Error::io(dir, e))?;
     }
-    let text = crate::util::jsonfmt::to_text(s).map_err(|e| Error::Json {
+    // What a newer version wrote stays.
+    let kept = fs::read_to_string(&path)
+        .ok()
+        .and_then(|old| unknown::with_unknown(&old, s));
+    let text = match &kept {
+        Some(merged) => crate::util::jsonfmt::to_text(merged),
+        None => crate::util::jsonfmt::to_text(s),
+    }
+    .map_err(|e| Error::Json {
         path: path.clone(),
         source: e,
     })?;
@@ -545,6 +587,81 @@ mod tests {
         );
         assert_eq!(PackageManager::parse(" PnPm "), Some(PackageManager::Pnpm));
         assert_eq!(PackageManager::parse("deno"), None);
+    }
+
+    #[test]
+    fn the_keys_of_a_newer_version_stay() {
+        let t = TestDir::new("appsettings-unknown");
+        let l = t.layout();
+        fs::create_dir_all(l.settings_path().parent().unwrap()).unwrap();
+        fs::write(
+            l.settings_path(),
+            r#"{"schemaVersion":1,"accent":"system","future":{"b":1,"a":[true,{"z":1,"y":null}]},
+               "dns":{"enabled":false,"cache":7},"services":{"mysql":{"port":47306,"tls":true},"redis":{"port":1}},
+               "cleanup":{"later":"x"},"node":{"packageManager":"yarn"}}"#,
+        )
+        .unwrap();
+        let mut s = load(&l).unwrap();
+        s.theme = Theme::Dark;
+        // Back to the defaults: the known keys go, the unknown ones stay.
+        s.dns = Dns::default();
+        s.node.package_manager = None;
+        save(&l, &s).unwrap();
+        let v: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(l.settings_path()).unwrap()).unwrap();
+        assert_eq!(
+            v,
+            serde_json::json!({
+                "schemaVersion": 1, "accent": "system", "theme": "dark",
+                "future": {"b": 1, "a": [true, {"z": 1, "y": null}]},
+                "dns": {"cache": 7},
+                "services": {
+                    "mysql": {"autostart": false, "port": 47306, "tls": true},
+                    "mailpit": {"autostart": false, "smtpPort": 1025, "httpPort": 8025},
+                    "nginx": {"autostart": false},
+                    "postgresql": {"autostart": false, "port": 5432},
+                    "redis": {"port": 1}
+                },
+                "cleanup": {"later": "x"}
+            })
+        );
+        let text = fs::read_to_string(l.settings_path()).unwrap();
+        // The order of the unknown keys is the one they had.
+        assert!(
+            text.find("\"b\"").unwrap() < text.find("\"a\"").unwrap(),
+            "{text}"
+        );
+        assert_eq!(load(&l).unwrap(), s);
+        save(&l, &s).unwrap();
+        assert_eq!(fs::read_to_string(l.settings_path()).unwrap(), text);
+    }
+
+    #[test]
+    fn the_update_settings_are_off_and_not_written() {
+        let t = TestDir::new("appsettings-update");
+        let l = t.layout();
+        let s = AppSettings::default();
+        assert!(!s.update.auto);
+        assert_eq!(s.update.channel, UpdateChannel::Stable);
+        save(&l, &s).unwrap();
+        assert!(
+            !fs::read_to_string(l.settings_path())
+                .unwrap()
+                .contains("update")
+        );
+        let mut s = s;
+        s.update = Update {
+            auto: true,
+            channel: UpdateChannel::Pre,
+        };
+        save(&l, &s).unwrap();
+        assert_eq!(load(&l).unwrap(), s);
+        fs::write(
+            l.settings_path(),
+            r#"{"schemaVersion":1,"update":{"channel":"nightly"}}"#,
+        )
+        .unwrap();
+        assert_eq!(load(&l).unwrap().update.channel, UpdateChannel::Stable);
     }
 
     #[test]

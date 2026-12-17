@@ -215,6 +215,10 @@ pub enum Error {
     #[error("{what}: {message}")]
     Migration { what: String, message: String },
 
+    /// The update of Workbench itself (phase 24).
+    #[error("{message}")]
+    SelfUpdate { message: String },
+
     #[error("{name}: {message}")]
     Service { name: String, message: String },
 

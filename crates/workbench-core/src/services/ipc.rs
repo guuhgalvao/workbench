@@ -76,6 +76,13 @@ pub enum Request {
     },
     /// The shared sites and their tunnels.
     Shares,
+    /// Swap this Workbench for the version `wb` already downloaded and checked
+    /// (phase 24). The tray checks it again, stops the services and exits.
+    SelfUpdate {
+        version: String,
+    },
+    /// Go back to the executables of before.
+    SelfRollback,
 }
 
 /// What the tray answers.
@@ -94,6 +101,10 @@ pub struct Response {
     /// The shared sites (phase 13).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub shares: Vec<crate::web::share::ShareStatus>,
+    /// The version of the tray (phase 24), in the answer to `Ping`: the
+    /// guardian of an update waits for the new one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
 }
 
 impl Response {

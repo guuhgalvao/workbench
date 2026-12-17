@@ -84,6 +84,58 @@ pub fn file_version(exe: &Path) -> Result<Option<(u16, u16, u16, u16)>> {
     }
 }
 
+/// A text of the version resource of an executable (`ProductName`), in the
+/// first language it has. The file is only read, never run.
+pub fn version_string(exe: &Path, name: &str) -> Result<Option<String>> {
+    if !exe.is_file() {
+        return Err(Error::TargetMissing {
+            path: exe.to_path_buf(),
+        });
+    }
+    let file = wide(exe.as_os_str());
+    let file = PCWSTR(file.as_ptr());
+    // SAFETY: the names are NUL-terminated and outlive the calls; the buffer
+    // is sized by GetFileVersionInfoSizeW; what VerQueryValueW points at is
+    // inside the buffer, with the length it gives.
+    unsafe {
+        let size = GetFileVersionInfoSizeW(file, None);
+        if size == 0 {
+            return Ok(None);
+        }
+        let mut buf = vec![0u8; size as usize];
+        if GetFileVersionInfoW(file, None, size, buf.as_mut_ptr().cast()).is_err() {
+            return Ok(None);
+        }
+        let query = |block: &str| {
+            let block = wide(block.as_ref());
+            let mut ptr: *mut c_void = std::ptr::null_mut();
+            let mut len = 0u32;
+            let ok = VerQueryValueW(
+                buf.as_ptr().cast(),
+                PCWSTR(block.as_ptr()),
+                &mut ptr,
+                &mut len,
+            );
+            (ok.as_bool() && !ptr.is_null() && len > 0).then_some((ptr, len as usize))
+        };
+        let Some((lang, bytes)) = query(r"\VarFileInfo\Translation") else {
+            return Ok(None);
+        };
+        if bytes < 4 {
+            return Ok(None);
+        }
+        let lang = lang.cast::<u16>();
+        let (language, codepage) = (lang.read_unaligned(), lang.add(1).read_unaligned());
+        let block = format!(r"\StringFileInfo\{language:04x}{codepage:04x}\{name}");
+        Ok(query(&block).map(|(text, chars)| {
+            let text = std::slice::from_raw_parts(text.cast::<u16>(), chars);
+            String::from_utf16_lossy(text)
+                .trim_end_matches('\0')
+                .to_string()
+        }))
+    }
+}
+
 /// Broadcasts `WM_SETTINGCHANGE("Environment")` so that new processes started
 /// by Explorer see the updated environment.
 pub fn broadcast_environment_change() -> Result<()> {
