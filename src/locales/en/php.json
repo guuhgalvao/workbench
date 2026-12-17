@@ -1,0 +1,353 @@
+{
+  "deviations": {
+    "iniMissing": "php.ini does not exist",
+    "missingExtension": "extension {{name}} turned off",
+    "missingZendExtension": "zend_extension {{name}} turned off",
+    "builtInZendExtension": "zend_extension={{name}} left over ({{name}} is built in)",
+    "valueUnset": "{{key}} not set (profile: {{expected}})",
+    "valueDiffers": "{{key}} = {{found}} (profile: {{expected}})",
+    "shouldBeCommented": "{{key}} = {{value}} should be commented out",
+    "extraExtension": "extension {{name}} on, but not in the profile",
+    "overrideSettingNew": "{{key}} = {{value}} (the profile does not set it)",
+    "overrideSetting": "{{key}} = {{value}} (profile: {{profile}})",
+    "overrideExtensionOn": "extension {{name}} on",
+    "overrideExtensionOff": "extension {{name}} off",
+    "versionSetting": "version setting: {{text}}"
+  },
+  "issues": {
+    "badKey": "\"{{key}}\" is not a php.ini key",
+    "managedPath": "{{key}} is a path managed by Workbench",
+    "newline": "{{key}}: the value has a line break",
+    "badValue": "{{key}}: invalid value",
+    "absolutePath": "{{key}}: looks like an absolute path; use {root} (the Workbench folder)",
+    "unknownKey": "{{key}} is not in the php.ini-development of any installed version",
+    "postSmallerThanUpload": "post_max_size is smaller than upload_max_filesize: large uploads will fail",
+    "memorySmallerThanPost": "memory_limit is smaller than post_max_size"
+  },
+  "item": {
+    "extension": "extension {{name}}"
+  },
+  "notApplied": {
+    "dllMissing": "{{item}}: {{dll}} does not exist in ext\\",
+    "peclUnavailable": "{{item}}: there is no PECL build for this PHP version",
+    "peclFailed": "{{item}}: the PECL download failed ({{message}})",
+    "templateMissing": "php.ini: {{path}} does not exist",
+    "cacertMissing": "{{path}} does not exist; PHP HTTPS will fail"
+  },
+  "page": {
+    "active": "PHP {{version}} active",
+    "noActive": "No active version",
+    "installed": "Installed versions",
+    "none": "No NTS x64 version in bin\\php",
+    "integrated": "The user PATH has the Workbench entries, and COMPOSER_HOME points to data\\composer."
+  },
+  "card": {
+    "differences_one": "{{count}} difference from the profile",
+    "differences_other": "{{count}} differences from the profile",
+    "editIni": "Edit php.ini",
+    "terminalDescription": "Opens Windows Terminal with this version first in PATH, only in that window.",
+    "comparing": "Comparing with the profile…",
+    "extensions": "Extensions",
+    "removeActive": "It is the active version: to delete it, use another one first.",
+    "removeTrash": "The folder goes to the Windows Recycle Bin, with a confirmation.",
+    "iniMissing": "does not exist",
+    "sameAsProfile": "same as the profile",
+    "builtIn": "built in",
+    "builtInWithLine": "built in; the zend_extension line is left over",
+    "profileExtensions": "Profile extensions",
+    "activeOf": "{{ok}} of {{total}} active",
+    "outside": "Not in the profile: {{list}}",
+    "outsideNone": "none",
+    "settingsDiffer": "Settings different from the profile",
+    "none": "None"
+  },
+  "extensions": {
+    "cell": {
+      "enabled": "on",
+      "builtIn": "built in",
+      "builtInWithLine": "built in, but the zend_extension line is left over",
+      "missing": "off or missing"
+    },
+    "noProfileData": "No profile data",
+    "extension": "Extension",
+    "grid": "The profile extensions in each installed version",
+    "state": {
+      "enabled": "On",
+      "disabled": "Off",
+      "builtIn": "Built in (always on)",
+      "broken": "On in php.ini, but the DLL does not exist",
+      "unavailable": "The DLL does not exist in ext\\"
+    },
+    "overrideOn": "this version's setting (on only here)",
+    "overrideOff": "this version's setting (off only here)",
+    "profileWantsOn": "the profile wants it on",
+    "outsideProfile": "not in the profile",
+    "profileTag": "Profile",
+    "turnOn": "{{name}}: turn on",
+    "turnOff": "{{name}}: turn off",
+    "applyTitle": "Apply the profile to PHP {{version}}",
+    "applyDescription": "Generates the php.ini again from this version's php.ini-development and the profile. Shows first what changes and what cannot be applied.",
+    "apply": "Apply profile…",
+    "readFailed": "Could not read the extensions.",
+    "profileFailed": "The profile could not be read.",
+    "fromProfile": "From the profile",
+    "others": "Other extensions in ext\\",
+    "subtitle": "The profile (etc\\php\\profile.json) against each installed version. Turning one on or off here applies only to that version and stays as its setting.",
+    "editProfile": "Edit the profile…",
+    "gridTitle": "Profile × versions",
+    "ofVersion": "Extensions of one version"
+  },
+  "settings": {
+    "groups": {
+      "resources": "Resources",
+      "uploads": "File uploads",
+      "errors": "Errors",
+      "dateSession": "Date and session",
+      "opcache": "OPcache",
+      "others": "Other",
+      "mail": "E-mail"
+    },
+    "items": {
+      "memoryLimit": {
+        "label": "Memory limit",
+        "help": "Per script. -1 = no limit."
+      },
+      "maxExecutionTime": {
+        "label": "Maximum execution time",
+        "help": "0 = no limit (the CLI has no limit anyway)."
+      },
+      "maxInputTime": {
+        "label": "Maximum input parsing time",
+        "help": "-1 = the same as the execution."
+      },
+      "maxInputVars": {
+        "label": "Maximum input variables",
+        "help": "Form fields, per request."
+      },
+      "uploadMaxFilesize": {
+        "label": "Maximum size of one file"
+      },
+      "postMaxSize": {
+        "label": "Maximum POST size",
+        "help": "Must be larger than the size of one file."
+      },
+      "fileUploads": {
+        "label": "Allow file uploads"
+      },
+      "maxFileUploads": {
+        "label": "Maximum files per upload"
+      },
+      "displayErrors": {
+        "label": "Show errors"
+      },
+      "displayStartupErrors": {
+        "label": "Show startup errors"
+      },
+      "logErrors": {
+        "label": "Log errors",
+        "help": "In tmp\\php_errors.log (the path is set by Workbench)."
+      },
+      "errorReporting": {
+        "label": "Error level"
+      },
+      "zendAssertions": {
+        "label": "Assertions (assert)"
+      },
+      "dateTimezone": {
+        "label": "Time zone"
+      },
+      "sessionGcMaxlifetime": {
+        "label": "Session lifetime"
+      },
+      "sessionCookieLifetime": {
+        "label": "Session cookie lifetime",
+        "help": "0 = until the browser closes."
+      },
+      "opcacheEnable": {
+        "label": "OPcache on"
+      },
+      "opcacheEnableCli": {
+        "label": "OPcache on the command line"
+      },
+      "opcacheValidateTimestamps": {
+        "label": "Check file changes",
+        "help": "Off, code changes only apply after a restart."
+      },
+      "opcacheRevalidateFreq": {
+        "label": "Check interval"
+      },
+      "opcacheMemoryConsumption": {
+        "label": "OPcache memory"
+      },
+      "opcacheMaxAcceleratedFiles": {
+        "label": "Maximum cached files"
+      },
+      "opcacheJit": {
+        "label": "JIT"
+      },
+      "opcacheJitBufferSize": {
+        "label": "JIT memory"
+      },
+      "shortOpenTag": {
+        "label": "Accept <? (short_open_tag)"
+      },
+      "allowUrlFopen": {
+        "label": "Open URLs as files (allow_url_fopen)"
+      },
+      "defaultCharset": {
+        "label": "Default encoding"
+      },
+      "outputBuffering": {
+        "label": "Output buffer",
+        "help": "A size in bytes, or Off."
+      },
+      "realpathCacheSize": {
+        "label": "Path cache (realpath)"
+      },
+      "smtp": {
+        "label": "SMTP server",
+        "help": "On Windows, PHP's mail() sends through here. 127.0.0.1 is the Workbench Mailpit."
+      },
+      "smtpPort": {
+        "label": "SMTP port",
+        "help": "1025 is the Mailpit one."
+      }
+    },
+    "presets": {
+      "eAll": "All (E_ALL)",
+      "eAllNoDeprecated": "All, without deprecations",
+      "eAllNoNotice": "All, without notices",
+      "jitDisable": "Off (disable)",
+      "jitTracing": "Tracing",
+      "jitFunction": "Function"
+    },
+    "choices": {
+      "assertOn": "On (1)",
+      "assertOff": "Compiled, off (0)",
+      "assertRemoved": "Removed (-1)"
+    }
+  },
+  "profile": {
+    "unlimited": "no limit",
+    "notSetOption": "Not set in the profile",
+    "notSetPlaceholder": "not set",
+    "readFailed": "Could not read the profile.",
+    "subtitle": "<code>{{path}}</code> · applies to every version; each version can have its own settings.",
+    "migrate_one": "{{count}} version has profile differences in its php.ini.",
+    "migrate_other": "{{count}} versions have profile differences in their php.ini.",
+    "migrateAction": "Keep as settings…",
+    "migrateText": "Kept as the version's settings, they are not lost when the profile is applied.",
+    "overrideReplaced": "{{build}} has a setting ({{value}}) that the profile will replace.",
+    "overrideKept": "{{build}} has a setting: {{value}}.",
+    "notSet": "Not set in the profile.",
+    "notSetDefault": "Not set in the profile (PHP default: {{value}}).",
+    "useDefault": "Use the PHP default (remove from the profile)",
+    "removeKey": "Remove {{key}} from the profile",
+    "removeItem": "Remove {{key}}",
+    "otherSettings": "Other settings",
+    "keyPlaceholder": "key (e.g. realpath_cache_ttl)",
+    "valuePlaceholder": "value",
+    "add": "Add",
+    "extensions": "Profile extensions",
+    "extensionsCaption": "The profile extensions and the versions that have the DLL",
+    "fileIn": "{{file}} in {{rule}}",
+    "builtInFrom": "built in from {{version}}",
+    "newTag": "new",
+    "noDll": "The DLL does not exist in this version's ext\\",
+    "remove": "Remove",
+    "extensionsNote": "— = the DLL does not exist in that version's ext\\ (the line does not go into its php.ini). PECL extensions come from the profile and are downloaded when it is applied.",
+    "addExtension": "Add extension…",
+    "paths": "Paths (managed by Workbench)",
+    "pathsNote": "{root} is the Workbench folder and {versionDir}, the folder of each version.",
+    "commented": "Lines kept commented out",
+    "commentPlaceholder": "key (e.g. sendmail_path)",
+    "overrides": "Settings per version",
+    "noOverrides": "No version has settings of its own: all follow the profile. Turning an extension on or off on the Extensions page creates a version setting.",
+    "backToProfile": "Back to the profile",
+    "useInAll": "Use in all",
+    "unsaved_one": "{{count}} unsaved change",
+    "unsaved_other": "{{count}} unsaved changes",
+    "toFix_one": "{{count}} error to fix",
+    "toFix_other": "{{count}} errors to fix",
+    "saved": "The profile is saved.",
+    "discard": "Discard",
+    "save": "Save…",
+    "saveApply": "Save and apply to all…"
+  },
+  "dialogs": {
+    "warnings": "Warnings:",
+    "error": "Error: {{text}}",
+    "theProfile": "The profile.json",
+    "replaced": "The profile now applies over these settings, which go away:",
+    "replacedItem": "{{build}} · {{item}} = {{value}}",
+    "saveTitle": "Save the profile?",
+    "saveDescription": "Writes only the profile.json (and the settings the profile replaces). The php.ini files change when you apply the profile.",
+    "save": "Save",
+    "pending_one": "{{count}} version stays different from the profile until you apply it (Save and apply to all, or Apply profile in Extensions).",
+    "pending_other": "{{count}} versions stay different from the profile until you apply it (Save and apply to all, or Apply profile in Extensions).",
+    "saveBackup": "Before writing, the current profile.json is copied to data\\backup\\<date>-profile.",
+    "saveFailed": "Could not save.",
+    "saved": "Profile saved.",
+    "backupAt": "Backup in <code>{{dir}}</code>.",
+    "noChange": "no change",
+    "lines_one": "{{count}} line changes",
+    "lines_other": "{{count}} lines change",
+    "peclToInstall": "PECL to install",
+    "notApplicable_one": "{{count}} item cannot be applied",
+    "notApplicable_other": "{{count}} items cannot be applied",
+    "promoteTitle": "Use {{item}} from {{build}} in every version?",
+    "applyAllTitle": "Save the profile and apply it to every version?",
+    "applyAllDescription": "One plan per installed version, with a single confirmation. Nothing is written before Save and apply.",
+    "applyAll": "Save and apply",
+    "generatingAll": "Generating each version's php.ini (and downloading PECL, if missing)…",
+    "nothingAll": "The profile is already saved and every version follows it.",
+    "applyAllBackup": "Before writing: the profile.json, the settings and each php.ini go to data\\backup\\<date>-apply-all, and each php.ini also to php.ini.bak-<date> next to it. At the end, php -m in each version.",
+    "nothingWritten": "Nothing was written.",
+    "buildError": "{{build}}: error",
+    "buildUnchanged": "{{build}}: no change",
+    "buildWritten": "{{build}}: written",
+    "phpM": "php -m: {{warnings}}",
+    "phpMClean": "php -m with no warnings.",
+    "migrateTitle": "Keep the differences as settings?",
+    "migrateDescription": "Each php.ini difference becomes a setting of that version. The php.ini files do not change.",
+    "migrate": "Keep",
+    "comparing": "Comparing each php.ini with the profile…",
+    "become": "Become settings:",
+    "cannot": "Cannot become settings (they go away when the profile is applied):",
+    "overridesSaved": "Settings written.",
+    "nothingChanged": "Nothing changed.",
+    "addTitle": "Add an extension to the profile",
+    "addDescription": "The DLLs in ext\\ of the installed versions. In a version without the DLL, the extension stays out of its php.ini (it shows in \"cannot be applied\").",
+    "search": "Search…",
+    "noExtension": "No extension.",
+    "fromPecl": "Downloaded from PECL when applied",
+    "dllIn": "DLL in {{count}} of {{total}} versions",
+    "dllInAll": "DLL in every version"
+  },
+  "composer": {
+    "migrate": {
+      "title": "composer.phar is a loose file",
+      "text": "Workbench does not manage its version. Moving it keeps the same file, checked against the SHA-256 that getcomposer.org publishes, and adds versions, updates and the LTS line.",
+      "button": "Manage with Workbench…"
+    },
+    "noPhp": "There is no active PHP: Composer needs one to run.",
+    "globals": {
+      "title": "Global packages",
+      "description_one": "{{count}} package in COMPOSER_HOME",
+      "description_other": "{{count}} packages in COMPOSER_HOME",
+      "none": "No global package",
+      "bins": "Commands: {{list}}"
+    },
+    "cache": {
+      "title": "Cache",
+      "description": "{{size}} in the Composer cache. Clean it in Cleanup.",
+      "empty": "The cache is empty."
+    },
+    "auth": {
+      "title": "Authentication (auth.json)",
+      "description": "Only the kinds and the hosts are shown: the tokens never are.",
+      "none": "No auth.json, or nothing in it.",
+      "entry": "{{kind}} · {{host}}"
+    }
+  }
+}

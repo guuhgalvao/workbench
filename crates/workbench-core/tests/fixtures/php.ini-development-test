@@ -1,0 +1,90 @@
+[PHP]
+; Synthetic php.ini-development for the tests. Not copied from a PHP build:
+; it only keeps the layout of the real templates (which lines exist, which
+; are commented and in what order).
+
+engine = On
+short_open_tag = Off
+
+; Maximum execution time of each script, in seconds
+max_execution_time = 30
+max_input_time = 60
+;max_input_vars = 1000
+memory_limit = 128M
+
+error_reporting = E_ALL
+display_errors = On
+display_startup_errors = On
+log_errors = On
+; Example:
+;error_log = php_errors.log
+; Log errors to syslog (Event Log on Windows).
+;error_log = syslog
+
+post_max_size = 8M
+;include_path = ".;c:\php\includes"
+
+; Directory in which the loadable extensions (modules) reside.
+;extension_dir = "./"
+; On windows:
+;extension_dir = "ext"
+
+;sys_temp_dir = "/tmp"
+;upload_tmp_dir =
+upload_max_filesize = 2M
+
+;extension=bz2
+;extension=curl
+;extension=ffi
+;extension=ftp
+;extension=fileinfo
+;extension=gd
+;extension=gettext
+;extension=intl
+;extension=mbstring
+;extension=exif      ; Must be after mbstring as it depends on it
+;extension=mysqli
+;extension=openssl
+;extension=pdo_mysql
+;extension=pdo_pgsql
+;extension=pdo_sqlite
+;extension=pgsql
+;extension=sockets
+;extension=sodium
+;extension=sqlite3
+;extension=xsl
+;extension=zip
+
+;zend_extension=opcache
+
+[CLI Server]
+cli_server.color = On
+
+[Date]
+;date.timezone =
+
+[mail function]
+SMTP = localhost
+smtp_port = 25
+;sendmail_path =
+
+[Session]
+;session.save_path = "/tmp"
+session.gc_maxlifetime = 1440
+
+[Assertion]
+zend.assertions = 1
+
+[opcache]
+;opcache.enable=1
+;opcache.enable_cli=0
+;opcache.memory_consumption=128
+;opcache.max_accelerated_files=10000
+;opcache.validate_timestamps=1
+;opcache.revalidate_freq=2
+
+[curl]
+;curl.cainfo =
+
+[openssl]
+;openssl.cafile=

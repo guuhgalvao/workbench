@@ -1,0 +1,77 @@
+[PHP]
+; Synthetic php.ini for the tests. Not copied from a PHP build.
+; {root} and {versionDir} are replaced by the tests.
+
+engine = On
+short_open_tag = Off
+max_execution_time = 36000
+max_input_time = 600
+max_input_vars = 5000
+memory_limit = 2048M
+error_reporting = E_ALL
+display_errors = On
+display_startup_errors = On
+log_errors = On
+error_log = "{root}/data/logs/php_errors.log"
+post_max_size = 2G
+;include_path = ".;c:\php\includes"
+extension_dir = "{versionDir}/ext"
+sys_temp_dir = "{root}/tmp/php"
+upload_tmp_dir = "{root}/tmp/php"
+upload_max_filesize = 2G
+
+extension=curl
+;extension=ffi
+;extension=ftp
+extension=fileinfo
+extension=gd
+;extension=gettext
+extension=intl
+extension=mbstring
+extension=exif      ; Must be after mbstring as it depends on it
+extension=mysqli
+extension=openssl
+extension=pdo_mysql
+extension=pdo_pgsql
+extension=pdo_sqlite
+extension=pgsql
+extension=sodium
+extension=sqlite3
+;extension=sockets
+extension=xsl
+extension=zip
+extension=msgpack
+
+zend_extension=opcache
+
+[CLI Server]
+cli_server.color = On
+
+[Date]
+date.timezone = America/Sao_Paulo
+
+[mail function]
+SMTP = 127.0.0.1
+smtp_port = 1025
+;sendmail_path =
+
+[Session]
+session.save_path = "{root}/tmp/php"
+session.gc_maxlifetime = 36000
+
+[Assertion]
+zend.assertions = 1
+
+[curl]
+curl.cainfo = "{root}/etc/ssl/cacert-workbench.pem"
+
+[openssl]
+openssl.cafile = "{root}/etc/ssl/cacert-workbench.pem"
+
+[opcache]
+opcache.enable = 1
+opcache.enable_cli = 0
+opcache.memory_consumption = 256
+opcache.max_accelerated_files = 20000
+opcache.validate_timestamps = 1
+opcache.revalidate_freq = 0

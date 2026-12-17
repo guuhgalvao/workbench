@@ -1,0 +1,26 @@
+{
+  "page": {
+    "where": "SMTP 127.0.0.1:{{port}} · mailbox at {{url}}",
+    "intro": "Mailpit keeps the e-mails the projects send, without sending anything out.",
+    "open": "Open the mailbox",
+    "openFailed": "Could not open the browser.",
+    "mailbox": "Mailbox",
+    "unread_zero": "{{count}} new of {{total}}",
+    "unread_one": "{{count}} new of {{total}}",
+    "unread_other": "{{count}} new of {{total}}",
+    "reading": "Reading the mailbox…",
+    "refresh": "Refreshes every 5 seconds, through the Mailpit API on 127.0.0.1.",
+    "startToSee": "Start Mailpit to receive and see the e-mails."
+  },
+  "senders": {
+    "title": "Who sends to Mailpit",
+    "php": "PHP mail()",
+    "phpOk": "The PHP profile sends to 127.0.0.1:{{port}} (SMTP and smtp_port).",
+    "phpOther": "The PHP profile sends to {{host}}:{{phpPort}}, not to Mailpit (127.0.0.1:{{port}}).",
+    "fixProfile": "Adjust the profile…",
+    "projects": "Laravel and other projects",
+    "anyLogin": "user and password: any",
+    "messages": "Messages",
+    "keep": "up to 500; the oldest go"
+  }
+}

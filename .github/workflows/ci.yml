@@ -1,0 +1,128 @@
+name: CI
+
+# Every pull request runs, so the required checks always report: the
+# "changes" job skips the heavy jobs when only docs changed, and a skipped job
+# counts as passed. No paths-ignore: a pull request that never reports a
+# required check could not be merged.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One run per branch or PR: a new push cancels the previous run of a PR.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # What changed, and the public scan with the generic patterns only (the
+  # private terms never leave the maintainer's PC).
+  changes:
+    name: changes and public scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Files outside the docs
+        id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          from=""
+          case "$EVENT" in
+            pull_request) from="$BASE"; range="$BASE...HEAD" ;;
+            push) from="$BEFORE"; range="$BEFORE..HEAD" ;;
+          esac
+          if [ -z "$from" ] || ! git rev-parse -q --verify "$from^{commit}" >/dev/null; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "No range to compare: every job runs."
+            exit 0
+          fi
+          files=$(git diff --name-only "$range")
+          code=$(printf '%s\n' "$files" | grep -v -E '^(docs/|\.github/ISSUE_TEMPLATE/|\.github/pull_request_template\.md$|\.github/CODEOWNERS$)|\.md$' | grep -c . || true)
+          echo "Changed: $(printf '%s\n' "$files" | grep -c . || true) file(s), $code outside the docs."
+          if [ "$code" -gt 0 ]; then echo "code=true" >> "$GITHUB_OUTPUT"; else echo "code=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Public scan (generic patterns)
+        run: node scripts/phase24/public-scan.mjs --no-terms
+
+  # Cheap checks on Linux first, so a formatting or front-end error does not
+  # spend Windows minutes.
+  checks:
+    name: fmt, typecheck, front build
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Rust toolchain (from rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: cargo fmt
+        run: cargo fmt --all --check
+
+      - name: Version (Cargo.toml and package.json agree)
+        shell: pwsh
+        run: ./scripts/release/bump-version.ps1 -Check
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Front-end build (vite)
+        run: npm run build
+
+      # The release writes them from the same sources (the crates of the
+      # Windows target and the npm packages of the window).
+      - name: Third-party notices
+        run: |
+          cargo fetch --target x86_64-pc-windows-msvc --locked
+          node scripts/release/notices.mjs --check
+
+  windows:
+    name: clippy and tests (Windows)
+    needs: [changes, checks]
+    if: needs.changes.outputs.code == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Rust toolchain (from rust-toolchain.toml)
+        run: |
+          rustup show active-toolchain
+          if ($LASTEXITCODE -ne 0) { rustup toolchain install }
+          rustc -V
+          cargo -V
+
+      # Caches only the dependencies; saved from main, read by pull requests.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      # --no-fail-fast: one failing test binary does not hide the others.
+      - name: cargo test
+        run: cargo test --workspace --no-fail-fast

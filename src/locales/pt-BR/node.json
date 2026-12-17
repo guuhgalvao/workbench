@@ -1,0 +1,67 @@
+{
+  "project": {
+    "title": "Projeto",
+    "terminal": "Abrir terminal num projeto",
+    "terminalDescription": "Lê o .nvmrc, o .node-version ou o engines.node do package.json (na pasta ou acima dela) e abre o terminal com aquela versão, só naquela janela.",
+    "pick": "Escolher pasta…",
+    "noFile": "Nenhum arquivo pede uma versão: o terminal usa o Node ativo.",
+    "noFileActive": "Nenhum arquivo pede uma versão: o terminal usa o Node ativo ({{version}}).",
+    "notUnderstood": "{{source}}: \"{{raw}}\" não foi entendido; o terminal usa o Node ativo.",
+    "uses": "{{source}} pede {{raw}}: Node {{version}}.",
+    "suggest": "{{source}} pede {{raw}}: nenhuma versão instalada serve. A mais nova que serve é a {{version}}.",
+    "noneFits": "{{source}} pede {{raw}}: nenhuma versão instalada serve.",
+    "install": "Baixar e instalar {{version}}",
+    "failed": "Não deu certo."
+  },
+  "page": {
+    "npmCache": "Cache do npm",
+    "integrated": "O PATH do usuário tem bin\\node\\current."
+  },
+  "pnpm": {
+    "folders": "Pastas do pnpm",
+    "integrated": "O PATH do usuário tem bin\\pnpm\\current e data\\pnpm\\bin, e as variáveis do pnpm apontam para data\\."
+  },
+  "yarn": {
+    "launchers": "Lançadores em bin\\yarn",
+    "launchersText": "O yarn, o yarn.cmd e o yarnpkg.cmd escolhem o Yarn de cada projeto (o yarnPath do .yarnrc.yml, depois o packageManager do package.json) e nunca escrevem nele. O yarn self-update é recusado: troque as versões aqui.",
+    "folders": "Pastas do Yarn",
+    "paths": "Yarn 1: cache {{cache}} · globais {{global}} · programas {{bin}}. Yarn 2+: {{berry}}. Definidas só no processo do Yarn.",
+    "integrated": "O PATH do usuário tem bin\\yarn e data\\yarn\\bin.",
+    "project": {
+      "title": "Versão por projeto",
+      "pick": "Qual Yarn roda num projeto",
+      "pickText": "Escolha uma pasta para ver qual Yarn o lançador rodaria, e por quê. Nada é escrito no projeto."
+    },
+    "which": {
+      "yarnPath": "O projeto roda o próprio Yarn: {{script}} (yarnPath em {{rc}}).",
+      "pinned": "Yarn {{version}} (packageManager em {{package}}).",
+      "sameMajor": "O Yarn {{requested}} não está instalado: roda o mais novo da linha, {{version}}, com um aviso.",
+      "active": "O projeto não define versão: roda o Yarn ativo ({{version}}).",
+      "otherManager": "O projeto usa o {{manager}} (packageManager), não o Yarn.",
+      "notInstalled": "O projeto pede o Yarn {{requested}}, que não está instalado: nada roda. Instale-o na lista acima.",
+      "noVersion": "Nenhum Yarn está instalado."
+    }
+  },
+  "bun": {
+    "folders": "Pastas do Bun",
+    "paths": "BUN_INSTALL: {{home}} · cache: {{cache}} · programas globais: {{bin}}",
+    "upgradeText": "O bun upgrade não é bloqueado, mas troca o programa da versão: o Diagnóstico avisa quando o bun.exe não é o que foi instalado.",
+    "integrated": "O PATH do usuário tem bin\\bun\\current e data\\bun\\bin, e o BUN_INSTALL aponta para data\\bun."
+  },
+  "deno": {
+    "folders": "Pastas do Deno",
+    "paths": "DENO_INSTALL_ROOT: {{home}} · DENO_DIR: {{cache}} · programas instalados: {{bin}}",
+    "upgradeText": "O deno upgrade não é bloqueado, mas troca o programa da versão: o Diagnóstico avisa quando o deno.exe não é o que foi instalado.",
+    "integrated": "O PATH do usuário tem bin\\deno\\current e data\\deno\\bin, e o DENO_DIR e o DENO_INSTALL_ROOT apontam para data\\deno."
+  },
+  "runtime": {
+    "upgrade": "O upgrade dele"
+  },
+  "manager": {
+    "title": "Gerenciador de pacotes",
+    "default": "Gerenciador de pacotes padrão",
+    "auto": "Automático",
+    "autoText": "Automático: pnpm, Yarn ou Bun, o primeiro instalado (sem eles, npm), num projeto novo e no Rodar de um projeto sem lockfile.",
+    "chosenText": "Um app novo, um kit do Laravel e o Rodar de um projeto sem lockfile usam o {{manager}}."
+  }
+}

@@ -1,0 +1,118 @@
+{
+ "7.4": {
+  "version": "7.4.33",
+  "nts-vc15-x64": {
+   "mtime": "2024-07-10T21:09:01+00:00",
+   "zip": {
+    "path": "php-7.4.33-nts-Win32-vc15-x64.zip",
+    "size": "24.92MB",
+    "sha256": "14ae3250d4447c8ccfc4c45a70d90adfbcd61e728d85f0be56a7ddf8f9c8aace"
+   },
+   "debug_pack": {
+    "path": "php-debug-pack-7.4.33-nts-Win32-vc15-x64.zip",
+    "size": "22MB",
+    "sha256": "922f3338102601736c465b9815a254e0cadcd873d963c17671ace86b135b54b0"
+   }
+  }
+ },
+ "8.1": {
+  "version": "8.1.34",
+  "ts-vs16-x64": {
+   "mtime": "2025-12-16T19:03:40+00:00",
+   "zip": {
+    "path": "php-8.1.34-Win32-vs16-x64.zip",
+    "size": "29.5MB",
+    "sha256": "8e17e0804fe48d3a032c9bef16f0f922996e0b1b237061b7ce94485394db5d1b"
+   },
+   "debug_pack": {
+    "path": "php-debug-pack-8.1.34-Win32-vs16-x64.zip",
+    "size": "25.02MB",
+    "sha256": "c415eb61eb0efb42963a77f418ca9710662fbcc87fd2788c61618376b600f759"
+   }
+  },
+  "nts-vs16-x64": {
+   "mtime": "2025-12-16T19:03:38+00:00",
+   "zip": {
+    "path": "php-8.1.34-nts-Win32-vs16-x64.zip",
+    "size": "29.39MB",
+    "sha256": "9cfe246cb144076c16f5913a3ef88a474c3dd7e60f0f0c8bb95faf68674016cc"
+   },
+   "debug_pack": {
+    "path": "php-debug-pack-8.1.34-nts-Win32-vs16-x64.zip",
+    "size": "25.12MB",
+    "sha256": "272a670b62d0e89075cdad60ab5a51e7364e67edc7435166090dde80a7b924a7"
+   }
+  },
+  "nts-vs16-x86": {
+   "mtime": "2025-12-16T19:03:38+00:00",
+   "zip": {
+    "path": "php-8.1.34-nts-Win32-vs16-x86.zip",
+    "size": "26.44MB",
+    "sha256": "925f3b6b098cfc4b324056b8b8b8b870ad11cd22c15c2c29a03067a5eb14dc4c"
+   },
+   "debug_pack": {
+    "path": "php-debug-pack-8.1.34-nts-Win32-vs16-x86.zip",
+    "size": "25.26MB",
+    "sha256": "d28665d729a1e0ec841d86a3bd23e5402e2d731018bf9d8aa0060e34104d1466"
+   }
+  }
+ },
+ "8.3": {
+  "version": "8.3.36-1",
+  "ts-vs16-x64": {
+   "mtime": "2026-10-26T13:05:45+00:00",
+   "zip": {
+    "path": "php-8.3.36-1-Win32-vs16-x64.zip",
+    "size": "32.75MB",
+    "sha256": "126dd3cc8c19df5085b9420b2bc74ed591de3d98528858c52fc42739b7bba92e"
+   },
+   "debug_pack": {
+    "path": "php-debug-pack-8.3.36-1-Win32-vs16-x64.zip",
+    "size": "32.23MB",
+    "sha256": "bc39ee83af46be86f205245670878da72157b05c6819f9616f0c4e7ba2ad20df"
+   }
+  },
+  "nts-vs16-x64": {
+   "mtime": "2026-10-26T13:05:45+00:00",
+   "zip": {
+    "path": "php-8.3.36-1-nts-Win32-vs16-x64.zip",
+    "size": "32.6MB",
+    "sha256": "1a097d52b7a68622cdc723073b61cc70caf79c941218ff65b2d8441dbc6b10d4"
+   },
+   "debug_pack": {
+    "path": "php-debug-pack-8.3.36-1-nts-Win32-vs16-x64.zip",
+    "size": "32.27MB",
+    "sha256": "4e264fd807f4b4d2ad02fbc2ec1bc2291e7444c34cc89978a8bcf9fdfa8e03cb"
+   }
+  },
+  "nts-vs16-x86": {
+   "mtime": "2026-10-26T13:05:45+00:00",
+   "zip": {
+    "path": "php-8.3.36-1-nts-Win32-vs16-x86.zip",
+    "size": "29.45MB",
+    "sha256": "2dd0c25c136812d2b7fdca85cbdd442a28aee758bff938c973f644c1c9235b98"
+   },
+   "debug_pack": {
+    "path": "php-debug-pack-8.3.36-1-nts-Win32-vs16-x86.zip",
+    "size": "32.47MB",
+    "sha256": "29a5c6c5d05b611d26e163d8e12c78843cb02eeda06ef1f99847d7958769eb4d"
+   }
+  }
+ },
+ "8.5": {
+  "version": "8.5.12-1",
+  "nts-vs17-x64": {
+   "mtime": "2026-10-26T13:05:05+00:00",
+   "zip": {
+    "path": "php-8.5.12-1-nts-Win32-vs17-x64.zip",
+    "size": "34.63MB",
+    "sha256": "2a36a2edcb7a5b9252f638fd5e4cf84d7f6e066092654220dc0b63e5cf4e9723"
+   },
+   "debug_pack": {
+    "path": "php-debug-pack-8.5.12-1-nts-Win32-vs17-x64.zip",
+    "size": "41.34MB",
+    "sha256": "cbd367519ecf9f88028d9f4ff7a8a7ce2347177305380bd6121d4576b4a003ea"
+   }
+  }
+ }
+}

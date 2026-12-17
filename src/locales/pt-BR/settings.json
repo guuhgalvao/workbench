@@ -1,0 +1,76 @@
+{
+  "appearance": {
+    "language": "Idioma",
+    "languageDescription": "O idioma da janela, da bandeja e das mensagens do Workbench.",
+    "languageSystem": "Usar o idioma do Windows ({{name}})",
+    "theme": "Tema",
+    "themeDescription": "O tema da janela. O menu da bandeja e as caixas de mensagem seguem o tema do Windows.",
+    "themeSystem": "Usar o tema do Windows",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "group": "Aparência",
+    "accent": "Usar a cor de destaque do Windows",
+    "accentDescription": "Desligado, o Workbench usa a cor do ícone. Ligado, a cor escolhida em Configurações > Personalização > Cores.",
+    "error": "Não foi possível gravar o ajuste."
+  },
+  "test": {
+    "title": "Modo de teste.",
+    "body": "Esta janela usa uma pasta ou chaves de registro de teste ({{root}})."
+  },
+  "startup": {
+    "group": "Inicialização",
+    "title": "Iniciar com o Windows",
+    "description": "Abre o Workbench na bandeja quando você entra no Windows. Grava só no seu usuário.",
+    "other": "O início automático abre outro caminho.",
+    "useThis": "Usar este Workbench",
+    "remove": "Remover",
+    "error": "Não foi possível mudar o início automático.",
+    "where": "Valor <mono>Workbench</mono> em <path>{{key}}</path>, com <path>\"{{exe}}\"</path>.",
+    "dialog": {
+      "replaceTitle": "Trocar o início automático?",
+      "removeTitle": "Remover o início automático?",
+      "today": "Hoje o valor Workbench abre <path>{{command}}</path>.",
+      "replaceBody": "Ele passa a abrir <path>\"{{exe}}\"</path>.",
+      "removeBody": "Ele será apagado; os outros valores da chave ficam como estão.",
+      "replace": "Trocar"
+    }
+  },
+  "about": {
+    "group": "Sobre",
+    "version": "Versão {{version}}",
+    "root": "Pasta do Workbench",
+    "open": "Abertura da janela",
+    "openDescription": "Do clique em Abrir até a primeira tela com dados.",
+    "ms": "{{ms}} ms"
+  },
+  "terminal": {
+    "group": "Terminal",
+    "description": "Ao entrar na pasta de um projeto, o terminal usa as versões que ela pede, só naquela sessão.",
+    "notInstalled": "Não instalado",
+    "installed": "Instalado",
+    "outdated": "Instalado por uma versão anterior",
+    "install": "Instalar no perfil…",
+    "update": "Atualizar no perfil…",
+    "remove": "Remover do perfil…",
+    "installTitle": "Instalar o gancho no {{name}}",
+    "removeTitle": "Remover o gancho do {{name}}",
+    "dialog": "Só o bloco abaixo muda em {{path}}; o perfil de antes fica em data\\backup. Abra um terminal novo depois.",
+    "confirmInstall": "Instalar",
+    "confirmRemove": "Remover",
+    "blocked": "A política de execução ({{policy}}) impede o perfil de carregar. Mudar a política é com você.",
+    "promptAfter": "O prompt é redefinido depois do bloco, e o gancho não roda. Mova o bloco para o fim do perfil.",
+    "others": "O cmd e o Git Bash não têm gancho: use o wb shell env ou o Terminal do projeto.",
+    "failed": "Não foi possível mudar o perfil"
+  },
+  "root": {
+    "group": "Raiz",
+    "integrated": "Integrada neste usuário",
+    "other": "A integrada é {{dir}}",
+    "none": "Nenhuma raiz integrada",
+    "moved": "Movida de {{dir}}",
+    "copied": "Cópia de {{dir}}",
+    "otherPc": "Veio de outro PC ou usuário",
+    "repair": "Refazer a integração…",
+    "integrateHere": "Trocar para esta…"
+  }
+}

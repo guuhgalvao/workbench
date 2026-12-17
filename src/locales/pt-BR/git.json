@@ -1,0 +1,115 @@
+{
+  "none": {
+    "title": "O Workbench não tem um Git próprio",
+    "text": "Instale abaixo o Git for Windows mais novo. Ele traz o Bash, o git-lfs, o Git Credential Manager e o OpenSSH, e o Workbench o mantém atualizado."
+  },
+  "update": {
+    "title": "Atualizações",
+    "available": "O Git {{version}} está disponível. A atualização instala ao lado deste, passa a usá-lo e manda o antigo para a Lixeira.",
+    "upToDate": "Este é o Git for Windows mais novo que o Workbench conhece.",
+    "check": "Procurar atualização",
+    "failed": "Não foi possível procurar atualizações"
+  },
+  "integrated": "O Git está no PATH deste PC.",
+  "testProfile": "Este é um perfil de teste: a configuração do Git, o arquivo de exclusões e as chaves SSH abaixo estão numa pasta do teste, não na sua pasta de usuário.",
+  "user": {
+    "failed": "Não foi possível ler a configuração do Git"
+  },
+  "origin": {
+    "global": "o seu .gitconfig",
+    "workbench": "padrão do Workbench",
+    "other": "do próprio Git",
+    "none": "não definido"
+  },
+  "plan": {
+    "description": "Confira o que muda. Uma cópia datada do arquivo é guardada antes de ele ser trocado, e os segredos dele ficam escondidos aqui.",
+    "confirm": "Gravar",
+    "planning": "Planejando a mudança…",
+    "file": "Arquivo: <code>{{path}}</code>",
+    "backup": "Cópia antes de gravar: <code>{{dir}}</code>",
+    "failed": "Não foi possível gravar o arquivo",
+    "done": "Pronto. O arquivo foi gravado."
+  },
+  "settings": {
+    "title": "Configurações do Workbench para o Git",
+    "missing": "O Git do Workbench ainda não usa as configurações do Workbench",
+    "missingHint": "São as escolhas do instalador do Git for Windows (fim de linha, editor, branch padrão, gerenciador de credenciais, certificados do Windows), guardadas fora da pasta do Git para uma atualização não perdê-las.",
+    "review": "Conferir e gravar…"
+  },
+  "config": {
+    "save": "Salvar",
+    "useDefault": "Usar o padrão do Workbench"
+  },
+  "identity": {
+    "title": "Identidade",
+    "missing": "O Git não tem nome ou e-mail: os commits ficariam sem autor.",
+    "name": "Nome",
+    "nameHint": "user.name, nos commits que você faz",
+    "email": "E-mail",
+    "emailHint": "user.email, nos commits que você faz"
+  },
+  "defaults": {
+    "title": "Padrões",
+    "branch": "Branch padrão",
+    "branchHint": "init.defaultBranch, a primeira branch de um repositório novo (main é a mais usada)",
+    "autocrlf": "Fim de linha",
+    "autocrlfHint": "core.autocrlf: true troca LF por CRLF na pasta, input só corrige o CRLF no commit, false não mexe nas linhas",
+    "editor": "Editor",
+    "editorHint": "core.editor, para mensagens de commit e rebases (code --wait abre o VS Code)",
+    "pullRebase": "Pull com rebase",
+    "pullRebaseHint": "pull.rebase: true refaz os seus commits sobre os baixados em vez de fazer um merge"
+  },
+  "credentials": {
+    "title": "Credenciais",
+    "helper": "Gerenciador de credenciais",
+    "helperIs": "{{name}}: os logins ficam no Gerenciador de Credenciais do Windows, fora da pasta do Git (só mostrado, não editado aqui)",
+    "none": "Nenhum: o Git pede o login toda vez",
+    "ssl": "Certificados",
+    "sslIs": "http.sslBackend é {{name}}: o Git confia no repositório de certificados do Windows, onde está a CA do Workbench"
+  },
+  "signing": {
+    "title": "Assinatura de commits",
+    "sign": "Assinar os commits com uma chave SSH",
+    "signHint": "gpg.format = ssh, user.signingKey e commit.gpgSign, gravados juntos",
+    "key": "Chave usada para assinar",
+    "needKey": "Gere uma chave SSH abaixo para assinar os commits com ela."
+  },
+  "ssh": {
+    "title": "Chaves SSH",
+    "none": "Não há chaves SSH na sua pasta .ssh.",
+    "noPrivate": "sem a chave privada aqui",
+    "copy": "Copiar a chave pública",
+    "copied": "Copiada",
+    "copyFailed": "Não foi possível copiar a chave pública",
+    "addAgent": "Adicionar ao agente",
+    "addFailed": "Não foi possível adicionar a chave ao agente",
+    "new": "Gerar uma chave nova",
+    "newHint": "Uma chave ed25519 feita pelo ssh-keygen. Chaves que já existem nunca são sobrescritas.",
+    "newButton": "Gerar…",
+    "newTitle": "Nova chave SSH",
+    "newDescription": "O ssh-keygen abre numa janela de console própria e pede a frase-senha lá.",
+    "fileName": "Nome do arquivo em .ssh",
+    "comment": "Comentário (em geral o seu e-mail)",
+    "exists": "Já existe uma chave com esse nome. Escolha outro.",
+    "passphrase": "A frase-senha é digitada só nesse console: ela nunca passa pelo Workbench.",
+    "waitConsole": "Esperando o ssh-keygen… termine na janela de console que abriu.",
+    "generate": "Gerar",
+    "generated": "A chave foi gerada.",
+    "notGenerated": "A chave não foi gerada (o console foi fechado ou as frases-senha não conferiam).",
+    "failed": "Não foi possível gerar a chave",
+    "openFolder": "Abrir a pasta .ssh",
+    "windows": "Usar o OpenSSH do Windows",
+    "windowsHint": "core.sshCommand aponta para o ssh do Windows, e assim o Git usa o serviço ssh-agent (as chaves entram uma vez, até você sair do Windows)",
+    "agentOff": "O serviço ssh-agent do Windows não está rodando",
+    "agentOffHint": "Ele vem desligado por padrão. Rode <code>{{script}}</code> (o Windows pede o administrador), ou desligue a opção acima."
+  },
+  "ignore": {
+    "title": "Arquivo de exclusões global",
+    "file": "Padrões que todo repositório ignora",
+    "placeholder": "padrão, ex.: .idea/",
+    "add": "Adicionar um padrão",
+    "addButton": "Adicionar",
+    "remove": "Tirar {{pattern}}",
+    "removeTitle": "Tirar um padrão"
+  }
+}

@@ -1,0 +1,167 @@
+# Texts that stay in the code (phase 17): `texts.mjs check` skips them.
+# One per line, exact, or `re:<regex>`. Each group says why.
+
+# Names of products and programs (the same in every language).
+Node
+Yarn
+Bun
+Deno
+Java
+Python
+MySQL
+Mailpit
+Nginx
+Composer
+Git
+PostgreSQL
+Workbench
+Code.exe
+GlobalLock
+WorkbenchSessionWatcher
+Scripts
+re:^(Node|Python|PHP|Java) \{\}( · \{\})?$
+re:^\{\} · (PHP|Python) \{\}$
+re:^· (Node \{\}|DNS [●⚠])$
+
+# CSS selectors of the DOM (the right click keeps its own behaviour on them).
+input, textarea, a
+
+# Commands typed in the terminals (shell, wb, psql, mysql) and their
+# PowerShell lines.
+re:^(node -v; npm -v|python -V; pip -V|python -V|wb postgres status)$
+re:^wb postgres migrate (dump|restore) .* --apply$
+re:^psql -h 127\.0\.0\.1
+re:^mysql --host=127\.0\.0\.1
+re:^\$env:
+re:^Write-Host '\{\}'
+re:^venv: \{\}$
+# The execution policy of the terminals the app opens, and the command that
+# sets it for the user (run by the person).
+RemoteSigned
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+# Ids, prefixes, paths and protocol pieces (not shown as text).
+re:^(php|node|pnpm|yarn|bun|deno|python|uv|java|svc-start|svc-stop|svc-restart|svc-log|site-open|site-share|site-unshare|site-copy):$
+re:^db-(import|export|wipe)-\{\}-\{\}$
+http://127.0.0.1:
+Lib\site-packages
+access denied
+
+# The CLI and its pipe answer in English (outside the interface).
+{} is no longer shared
+{} was not shared
+{} needs a value
+not a job of the screen Bancos
+re:^node_modules
+re:^win-svc:\{\}$
+Path
+extra:
+re:^wb php profile ca-bundle on --all$
+re:^powershell\.exe -NoProfile 
+re:^etc.ginx.sites-enabled$
+re:^window\.__WB_START_PAGE
+re:^window\.__WB_LANG = 
+
+# The comment at the top of etc\nginx\extra\<site>.conf: a file the user
+# edits, written once (outside the interface, as the core's Nginx page).
+re:^# Regras extras do site
+
+# Version labels built from product names and numbers (phase 17, PR 3).
+Windows (nginx.org)
+Nginx {} · {}
+Composer {} · LTS
+Composer {}
+MySQL {} · LTS
+Node {} · LTS {}
+Node {} · Current
+Current
+PID {} · {}
+Gradle {}
+→ PHP
+php_{}.dll ({} {})
+· bin\php\current
+· NTS · x64
+Zend
+
+# php.ini values (the same in every language).
+On
+Off
+E_ALL & ~E_DEPRECATED & ~E_STRICT
+E_ALL & ~E_NOTICE
+
+# Catalog keys built in the code ("php.settings.items.{}.label").
+re:^[a-z]+(\.([a-zA-Z]+|\{\}))+$
+· bin\
+package.json (engines.node)
+PNPM_HOME:
+· store:
+· cache:
+PIP_CACHE_DIR:
+· PYTHONUSERBASE:
+MAIL_MAILER=smtp · MAIL_HOST=127.0.0.1 · MAIL_PORT=
+\mailpit.db (
+PostGIS {}
+1. wb postgres migrate dump --from-port 5432 --apply
+2. wb postgres migrate restore {} --apply
+{} {}: {}, PID {}{}{}
+Workbench:
+Windows:
+NODE_EXTRA_CA_CERTS = {}
+cloudflared {} · {}
+Laravel
+WordPress
+Next.js
+Expo
+Expo (React Native)
+Vite (React, Vue, Svelte)
+React
+Vue
+Svelte
+React (Inertia, shadcn/ui)
+Vue (Inertia, shadcn-vue)
+Svelte (Inertia)
+Livewire (Flux UI)
+· {}.test
+Starter kit
+Português (Brasil)
+English (US)
+Front
+Nuxt
+Astro
+Vite + React
+Vite + Vue
+Vite + Svelte
+Vite
+Django
+· PHP {}
+etc\sites.json:
+extra:{}
+Nginx {}
+Yarn {}
+Node/nvm
+COMPOSER_HOME:
+npm cache clean --force
+pnpm store prune
+yarn --version
+pip cache purge
+uv cache clean
+_archive: {}
+var(--area-{})
+
+# Pieces of the SVG drawings of the icons (AppIcon) and the media query of
+# the narrow pane (not shown as text).
+rgba(0, 0, 0, 0.16)
+url(#{})
+re:^(translate|rotate)\([0-9 .-]+\)$
+ZM{} {}A{} {} 0 1 0 {} {}A{} {} 0 1 0 {} {}Z
+(max-width: 759px)
+code --wait
+--home needs --root
+
+# The command of an elevated script, copied to the clipboard (phase 22).
+re:^\.\\\{\} -Name \{\}$
+
+# Commands of wb (phase 23): the same in every language.
+re:^wb admin run [a-z-]+( --apply)?$
+re:^\{\} --service \{\} --apply$
+re:^\$u = \[Environment\]::GetEnvironmentVariables

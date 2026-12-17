@@ -1,0 +1,90 @@
+{
+  "subtitle": "Os serviços do Workbench só escutam em 127.0.0.1 e param quando você sai pela bandeja.",
+  "open": "Abrir",
+  "openScreen": "Abrir a tela {{page}}",
+  "status": {
+    "ok": "Tudo certo",
+    "stopped": "Os serviços estão parados",
+    "noServices": "Nenhum serviço instalado ainda",
+    "errors_one": "{{count}} problema para resolver",
+    "errors_other": "{{count}} problemas para resolver",
+    "warnings_one": "{{count}} aviso no Diagnóstico",
+    "warnings_other": "{{count}} avisos no Diagnóstico",
+    "running": "Serviços ligados: {{running}} de {{total}}",
+    "jobs_one": "{{count}} trabalho na fila",
+    "jobs_other": "{{count}} trabalhos na fila",
+    "viewDoctor": "Abrir o Diagnóstico"
+  },
+  "quick": {
+    "newProject": "Novo projeto",
+    "terminal": "Terminal",
+    "terminalTitle": "Um terminal com o PHP, o Node e o Python ativos",
+    "doctor": "Diagnóstico",
+    "scan": "Analisar o espaço",
+    "mailbox": "Caixa de e-mails",
+    "failed": "Não foi possível."
+  },
+  "cards": {
+    "services": "Serviços do Workbench",
+    "versions": "Versões ativas",
+    "sites": "Sites",
+    "projects": "Projetos com pendências",
+    "downloads": "Na fila",
+    "doctor": "Diagnóstico",
+    "space": "Espaço",
+    "dns": "DNS dos domínios locais",
+    "windows": "Do Windows (só o estado)",
+    "conflicts": "Conflitos"
+  },
+  "services": {
+    "startAll": "Iniciar todos",
+    "stopAll": "Parar todos",
+    "toggle": "Ligar ou desligar {{name}}",
+    "installAction": "Instalar",
+    "readFailed": "Não foi possível ler os serviços.",
+    "notAllStarted": "Nem todos iniciaram.",
+    "pipeError": "O wb não consegue falar com esta bandeja:"
+  },
+  "versions": {
+    "noneActive": "Nenhuma versão ativa",
+    "noneInstalled": "Não instalado",
+    "readFailed": "Não foi possível ler as versões.",
+    "change": "Trocar a versão do {{name}}",
+    "failed": "Não foi possível trocar a versão."
+  },
+  "sites": {
+    "count_zero": "Nenhum site",
+    "count_one": "{{count}} site",
+    "count_other": "{{count}} sites",
+    "noNginx": "O Nginx ainda não está instalado.",
+    "allGood": "Nenhum com problema.",
+    "withProblems_one": "{{count}} com problema",
+    "withProblems_other": "{{count}} com problema",
+    "problems_one": "{{count}} problema",
+    "problems_other": "{{count}} problemas"
+  },
+  "projects": {
+    "none_zero": "Nenhum projeto em www ou apps.",
+    "none_one": "Nenhuma pendência no projeto.",
+    "none_other": "Nenhuma pendência nos {{count}} projetos.",
+    "all": "Ver todos ({{count}})"
+  },
+  "windows": {
+    "automatic": "inicia com o Windows",
+    "manual": "início manual",
+    "note": "Serviços do Windows, gerenciados fora do Workbench. Depois da migração conferida (tela PostgreSQL), wb admin run pg-service --apply (como administrador) deixa o do PostgreSQL em início manual e parado."
+  },
+  "edit": {
+    "start": "Personalizar",
+    "title": "Personalizar o Painel",
+    "description": "Escolha os cartões que o Painel mostra. A escolha fica guardada em data\\settings.json.",
+    "toggle": "Mostrar {{card}}",
+    "done": "Concluído",
+    "reset": "Restaurar padrão",
+    "failed": "Não foi possível guardar as escolhas do Painel."
+  },
+  "conflicts": {
+    "notes_one": "+ {{count}} nota no Diagnóstico",
+    "notes_other": "+ {{count}} notas no Diagnóstico"
+  }
+}

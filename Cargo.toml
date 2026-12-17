@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = ["crates/workbench-core", "crates/wb", "src-tauri"]
+
+[workspace.package]
+version = "0.23.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+workbench-core = { path = "crates/workbench-core" }
+windows = "0.62.2"
+winreg = "0.56.0"
+junction = "2.1.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+regex = "1.13.1"
+thiserror = "2.0.21"
+clap = { version = "4.6.7", features = ["derive"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "rustls"] }
+zip = { version = "9.6.1", default-features = false, features = ["deflate"] }
+sha2 = "0.11.1"
+sha3 = "0.11"
+trash = "5.4.0"
+rcgen = "0.14.10"
+# Phase 14 (2026-12-02): the python-build-standalone archives are .tar.gz.
+flate2 = "1.1.11"
+tar = { version = "0.4.46", default-features = false }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }

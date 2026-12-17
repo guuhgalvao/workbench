@@ -1,0 +1,417 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme inline {
+  --color-layer: var(--layer);
+  --color-layer-stroke: var(--layer-stroke);
+  --color-card: var(--card);
+  --color-card-secondary: var(--card-secondary);
+  --color-card-hover: var(--card-hover);
+  --color-card-stroke: var(--card-stroke);
+  --color-divider: var(--divider);
+  --color-subtle-hover: var(--subtle-hover);
+  --color-subtle-pressed: var(--subtle-pressed);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
+  --color-control-pressed: var(--control-pressed);
+  --color-control-stroke: var(--control-stroke);
+  --color-control-stroke-bottom: var(--control-stroke-bottom);
+  --color-control-strong: var(--control-strong);
+  --color-fg-1: var(--fg-1);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-disabled: var(--fg-disabled);
+  --color-dialog: var(--dialog);
+  --color-dialog-footer: var(--dialog-footer);
+  --color-smoke: var(--smoke);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-caution: var(--caution);
+  --color-caution-bg: var(--caution-bg);
+  --color-critical: var(--critical);
+  --color-critical-bg: var(--critical-bg);
+  --color-neutral-badge: var(--neutral-badge);
+
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-small: "Segoe UI Variable Small", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+  --font-icons: "Segoe Fluent Icons", "Segoe MDL2 Assets";
+
+  --radius-control: 4px;
+  --radius-overlay: 8px;
+}
+
+/* Fluent type ramp. */
+@utility text-caption {
+  font-family: var(--font-small);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+@utility text-body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+@utility text-body-strong {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+@utility text-subtitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+@utility text-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+}
+@utility text-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  /* Mica shows through: the window and the webview are transparent. */
+  background: transparent;
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+  overflow: hidden;
+}
+
+/* Outside Tauri (npm run dev in a browser) there is no Mica. */
+html.no-mica body {
+  background: var(--bg-fallback);
+}
+
+.selectable {
+  user-select: text;
+  cursor: text;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-outer);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--focus-inner);
+  border-radius: 4px;
+}
+
+/* "Pular para o conteudo": only seen with the keyboard focus. */
+.skip-link {
+  position: fixed;
+  inset-inline-start: 8px;
+  top: 8px;
+  z-index: 100;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--dialog);
+  color: var(--fg-1);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* The space around the pages (smaller in a narrow window). */
+.page-frame {
+  padding-inline: 56px 40px;
+}
+@media (max-width: 759px) {
+  .page-frame {
+    padding-inline: 20px;
+  }
+}
+
+/* The illustration of the header leaves when the window is narrow. */
+@media (max-width: 899px) {
+  .page-illustration {
+    display: none;
+  }
+}
+
+/* The breadcrumb chevron points the other way in a right-to-left language. */
+[dir="rtl"] .breadcrumb-chevron {
+  transform: scaleX(-1);
+}
+
+/* A group found by the search: a short highlight. */
+.section-found {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  transition: background 0.4s;
+}
+
+/* The gray blocks of a screen loading. */
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+.skeleton {
+  background: var(--control-strong);
+  opacity: 0.25;
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+/* Thin overlay-style scrollbar, like WinUI. */
+.scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control-strong) transparent;
+}
+
+/* Expander animation (Radix Collapsible exposes the content height). */
+@keyframes expand-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+}
+@keyframes expand-up {
+  from {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+.expander-content {
+  overflow: hidden;
+}
+.expander-content[data-state="open"] {
+  animation: expand-down 167ms cubic-bezier(0, 0, 0, 1);
+}
+.expander-content[data-state="closed"] {
+  animation: expand-up 100ms cubic-bezier(1, 0, 1, 1);
+}
+
+/* Only `scale`: the dialog is centered by the `translate` property
+   (Tailwind -translate-x/y-1/2). A `transform: translate(...)` here would add
+   a second offset while the animation runs, and the dialog would start off
+   center. */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    scale: 1.05;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes smoke-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.dialog-content[data-state="open"] {
+  animation: dialog-in 167ms cubic-bezier(0, 0, 0, 1);
+}
+.dialog-smoke[data-state="open"] {
+  animation: smoke-in 83ms linear;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Group titles become a thin divider in the narrow pane. */
+.nav-group-divider {
+  display: none;
+}
+
+/* Narrow window: the navigation pane shows only the icons. */
+@media (max-width: 759px) {
+  .nav {
+    width: 48px;
+  }
+  .nav .nav-label {
+    display: none;
+  }
+  .nav .nav-group-divider {
+    display: block;
+  }
+  .nav .nav-indent {
+    padding-inline-start: 0.75rem;
+  }
+  /* The groups open a flyout instead of folding in place. */
+  .nav .nav-fold {
+    display: none;
+  }
+  .nav .nav-badge {
+    position: absolute;
+    top: 2px;
+    inset-inline-end: 2px;
+  }
+  .nav .nav-search {
+    display: none;
+  }
+}
+
+/* High contrast: no Mica, solid system colors, the selection in Highlight. */
+@media (forced-colors: active) {
+  html,
+  body {
+    background: Canvas;
+  }
+  .nav-selected {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .area-icon {
+    color: currentColor !important;
+  }
+  .skeleton {
+    background: GrayText;
+  }
+  .section-found {
+    outline: 2px solid Highlight;
+  }
+  /* The state dots and the InfoBar badges: the circle in the text color, the
+     glyph cut out of it. The badge keeps its own colors: the backplate behind
+     the glyph would hide the circle. */
+  .status-dot {
+    background: CanvasText !important;
+  }
+  .status-icon {
+    forced-color-adjust: none;
+  }
+  .status-circle {
+    color: CanvasText !important;
+  }
+  .status-glyph {
+    color: Canvas !important;
+  }
+  /* The colored icons (AppIcon): the base in the text color, the detail cut
+     out of it, no shadow. */
+  .app-icon {
+    forced-color-adjust: none;
+  }
+  .app-icon .s {
+    display: none;
+  }
+  .app-icon .b {
+    fill: CanvasText;
+    stroke: Canvas;
+    stroke-opacity: 1;
+  }
+  .app-icon .d {
+    fill: Canvas;
+    stroke: Canvas;
+  }
+  .app-icon .d [fill="none"] {
+    fill: none;
+  }
+}
+
+/* WinUI TextBox / ComboBox (phase 6: the profile screen). */
+.textbox {
+  height: 32px;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid var(--control-stroke);
+  border-bottom-color: var(--control-strong);
+  border-radius: 4px;
+  background: var(--control);
+  color: var(--fg-1);
+  font: inherit;
+  font-size: 14px;
+  user-select: text;
+  cursor: text;
+  outline: none;
+}
+.textbox:hover {
+  background: var(--control-hover);
+}
+.textbox:focus {
+  background: var(--dialog);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0;
+}
+.textbox::placeholder {
+  color: var(--fg-3);
+}
+.textbox[aria-invalid="true"] {
+  border-bottom: 2px solid var(--critical);
+}
+select.textbox {
+  cursor: default;
+  padding-right: 6px;
+}
+select.textbox option {
+  background: var(--dialog);
+  color: var(--fg-1);
+}
+
+/* An indeterminate progress bar: a band that slides across (no total yet). */
+@keyframes progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.progress-indeterminate {
+  animation: progress-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-indeterminate {
+    animation: none;
+    transform: translateX(100%);
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "devBar": {
+    "label": "Browser mode",
+    "language": "Language",
+    "theme": "Theme",
+    "page": "Page",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "pages": {
+    "services": {
+      "title": "Dashboard",
+      "description": "The services, the active versions and what needs attention, at a glance.",
+      "keywords": "Quick access|Workbench services|Active versions|Sites|Projects with pending items|In the queue|Diagnostics|Space|From Windows (state only)|Start all|Stop all|Customize"
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "The folders of www and apps, with what each one needs and its actions.",
+      "keywords": "Sites (www)|Apps (apps)|Run|Delete project"
+    },
+    "newProject": {
+      "title": "New project",
+      "description": "A Laravel, WordPress or blank site, or a Next.js, Expo or Vite app.",
+      "keywords": "Laravel|WordPress|Next.js|Expo|Vite|Template"
+    },
+    "php": {
+      "title": "PHP",
+      "description": "PHP versions, the active one and the integration with this PC.",
+      "keywords": "Installed versions|Integration with this PC|Available to download|php.ini"
+    },
+    "extensions": {
+      "title": "Extensions",
+      "description": "The extensions of the profile and of each version.",
+      "keywords": "Profile × versions|Extensions of a version|PECL"
+    },
+    "composer": {
+      "title": "Composer",
+      "description": "Composer versions, global packages and the cache.",
+      "keywords": "Available to download|Global packages|Cache|auth.json|self-update|LTS"
+    },
+    "profile": {
+      "title": "PHP profile",
+      "description": "Extensions and settings of every version, and the overrides of each one.",
+      "keywords": "Other settings|Profile extensions|Paths|Lines kept commented|Overrides per version|memory_limit|upload_max_filesize"
+    },
+    "node": {
+      "title": "Node",
+      "description": "Node versions and the one of each project.",
+      "keywords": "Project|Available to download|npm|.nvmrc"
+    },
+    "pnpm": {
+      "title": "pnpm",
+      "description": "pnpm versions, apart from Node.",
+      "keywords": "Available to download|PNPM_HOME"
+    },
+    "yarn": {
+      "title": "Yarn",
+      "description": "Yarn 1 and Yarn 2+ side by side; each project runs the version it asks for.",
+      "keywords": "Available to download|Version per project|packageManager|yarnPath|Corepack"
+    },
+    "bun": {
+      "title": "Bun",
+      "description": "Bun versions, with the global packages and the cache in data\\bun.",
+      "keywords": "Available to download|BUN_INSTALL"
+    },
+    "deno": {
+      "title": "Deno",
+      "description": "Deno versions, with the cache and the installed programs in data\\deno.",
+      "keywords": "Available to download|DENO_DIR"
+    },
+    "python": {
+      "title": "Python",
+      "description": "Python versions, one junction per line, and the venvs.",
+      "keywords": "Available to download|venv|pip"
+    },
+    "uv": {
+      "title": "uv",
+      "description": "uv versions, which use the Workbench Pythons.",
+      "keywords": "Available to download"
+    },
+    "java": {
+      "title": "Java",
+      "description": "Temurin JDK versions, JAVA_HOME and what Android builds use.",
+      "keywords": "JDK|JAVA_HOME|Temurin|Gradle|Android"
+    },
+    "databases": {
+      "title": "Databases",
+      "description": "MySQL and PostgreSQL databases and the SQLite files of the projects, users and backups.",
+      "keywords": "Servers|Databases and users|Workbench user|Projects|Backups|Import|Export"
+    },
+    "mysql": {
+      "title": "MySQL",
+      "description": "The MySQL 8.4 server: its data, the root password and backups.",
+      "keywords": "Data|Root password|Backups|my.ini|Available to download"
+    },
+    "postgresql": {
+      "title": "PostgreSQL",
+      "description": "The PostgreSQL server: the cluster, the postgres password and backups.",
+      "keywords": "Cluster|postgres password|Migration|Backups|PostGIS|Available to download"
+    },
+    "mail": {
+      "title": "E-mail",
+      "description": "Mailpit, which receives the e-mails the projects send.",
+      "keywords": "Who sends to Mailpit|Mailbox|Available to download"
+    },
+    "sites": {
+      "title": "Sites",
+      "description": "Each folder of www becomes a .test site, with HTTPS and its PHP version.",
+      "keywords": "Roots|Share|Shared now|Apply"
+    },
+    "domains": {
+      "title": "Domains and HTTPS",
+      "description": "The DNS of the .test and .localhost domains, the local CA and the hosts file.",
+      "keywords": "DNS|HTTPS|Certificates|Hosts file|CA"
+    },
+    "nginx": {
+      "title": "Nginx",
+      "description": "The web server, the generated configuration and versions.",
+      "keywords": "Configuration|nginx -t|Available to download"
+    },
+    "doctor": {
+      "title": "Diagnostics",
+      "description": "What is out of place on this PC, with the fix for each item.",
+      "keywords": "PATH|Variables|Junctions|Fix"
+    },
+    "cleanup": {
+      "title": "Cleanup",
+      "description": "Caches, dependencies and leftovers that can go, with the space of each.",
+      "keywords": "Projects|Temporary files, logs and backups|Versions and leftovers|Scan"
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Startup, language, theme, color and terminal.",
+      "keywords": "Startup|Appearance|Language|Theme|Accent color|Terminal|PowerShell|About"
+    },
+    "git": {
+      "title": "Git",
+      "description": "Git version, updates and where it stands on this PC.",
+      "keywords": "Git|Available to download|PortableGit|System Git|Update"
+    },
+    "sqlite": {
+      "title": "SQLite",
+      "description": "The 64-bit sqlite3: its versions and the integration.",
+      "keywords": "sqlite3|Terminal|Available to download"
+    }
+  },
+  "groups": {
+    "languages": "Languages",
+    "services": "Services",
+    "web": "Web",
+    "system": "System"
+  },
+  "nav": {
+    "label": "Navigation",
+    "subtitle": "Local environment in {{root}}",
+    "search": "Find a setting",
+    "searchResults": "Results",
+    "noResults": "Nothing found for \"{{query}}\".",
+    "errors_one": "{{count}} error",
+    "errors_other": "{{count}} errors",
+    "skip": "Skip to content",
+    "breadcrumb": "Breadcrumb"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "applying": "Applying…",
+    "expand": "Expand",
+    "copy": "Copy",
+    "copied": "Copied",
+    "details": "Details",
+    "more": "More actions"
+  },
+  "states": {
+    "loading": "Loading…",
+    "loadingLabel": "Loading the content",
+    "readFailed": "Could not read the state."
+  },
+  "stages": {
+    "queued": "Queued",
+    "resolving": "Checking the published SHA-256",
+    "resolvingMysql": "Reading the .md5 from the MySQL CDN",
+    "downloading": "Downloading: {{done}} of {{total}}",
+    "downloadingNoTotal": "Downloading: {{done}}",
+    "verifying": "Checking the SHA-256 of {{file}}",
+    "verifyingMysql": "Checking the MD5 of {{file}}",
+    "extracting": "Extracting to tmp\\staging: {{done}} of {{total}} files",
+    "extractingBytes": "Extracting to tmp\\staging: {{done}} of {{total}}",
+    "extractingNoTotal": "Extracting to tmp\\staging",
+    "checking": {
+      "php": "Checking php.exe (NTS, version)",
+      "node": "Checking node.exe (version)",
+      "pnpm": "Checking pnpm.exe (pnpm -v)",
+      "mysql": "Checking mysqld.exe (version) and the clients",
+      "mailpit": "Checking mailpit.exe (version, options)",
+      "nginx": "Checking the zip size and nginx.exe (nginx -v)",
+      "postgresql": "Checking postgres.exe (version) and the clients",
+      "cloudflared": "Checking cloudflared.exe (signature, version)",
+      "python": "Checking python.exe (version, DLL)",
+      "uv": "Checking uv.exe (uv --version)",
+      "yarn": "Checking bin\\yarn.js (yarn --version)",
+      "bun": "Checking bun.exe (signature, version)",
+      "deno": "Checking deno.exe (signature, version)",
+      "java": "Checking java.exe (signature, version)",
+      "composer": "Checking composer.phar (composer --version)",
+      "git": "Checking git.exe (git --version, git lfs)",
+      "sqlite": "Checking sqlite3.exe (version, 64-bit)"
+    },
+    "configuring": "PECL and the profile's php.ini",
+    "configuringPython": "python3.exe and the pip shortcuts (Scripts)",
+    "configuringNode": "etc\\npmrc: the npm cache in data\\npm-cache",
+    "configuringTool": "Preparing",
+    "validating": "Checking the extensions (php -m)",
+    "validatingPython": "Checking ssl, sqlite3, venv and pip",
+    "validatingNode": "Checking npm (npm -v, cache)",
+    "validatingTool": "Checking",
+    "moving": "Moving to bin\\php",
+    "movingTool": "Moving to bin\\{{tool}}",
+    "scanning": "Measuring {{done}} of {{total}}: {{what}}",
+    "scanningNoTotal": "Measuring",
+    "cleaning": "Removing {{n}} of {{total}}: {{what}}",
+    "transferring": "{{what}}: {{done}} of {{total}}",
+    "transferringDone": "{{what}}: {{done}}",
+    "step": "Step {{n}} of {{total}}: {{step}}",
+    "stepLine": "Step {{n}} of {{total}}: {{step}} · {{line}}",
+    "done": "Done"
+  },
+  "steps": {
+    "create": "creating the project",
+    "download": "downloading WordPress",
+    "discover": "php artisan package:discover",
+    "database": "creating the database",
+    "env": "writing the .env",
+    "key": "php artisan key:generate",
+    "migrate": "php artisan migrate",
+    "front": "building the front end (Node)",
+    "move": "moving to the final folder (www or apps)",
+    "site": "serving the site",
+    "verify": "opening the site",
+    "unshare": "stopping the sharing",
+    "dropDatabase": "backing up and deleting the database",
+    "deps": "removing node_modules and vendor",
+    "trashFolder": "moving the folder to the Recycle Bin",
+    "unsite": "removing the site from Nginx",
+    "trashFiles": "moving certificates, rules and logs to the Recycle Bin"
+  },
+  "doctor": {
+    "problems": "There are problems in the environment.",
+    "checksFailed_one": "{{count}} check with an error",
+    "checksFailed_other": "{{count}} checks with an error"
+  },
+  "status": {
+    "ok": "OK",
+    "warning": "Warning",
+    "error": "Error",
+    "info": "Note"
+  },
+  "on": "On",
+  "off": "Off",
+  "service": {
+    "state": {
+      "stopped": "Stopped",
+      "starting": "Starting…",
+      "running": "Running",
+      "runningConflict": "Running, with a port conflict",
+      "stopping": "Stopping…",
+      "restarting": "Restarting ({{attempt}} of {{of}})",
+      "failed": "Failed"
+    },
+    "seconds": "{{s}} s",
+    "minutes": "{{m}} min",
+    "hours": "{{h}} h {{m}} min",
+    "since": "for {{time}}",
+    "ports_one": "port {{list}}",
+    "ports_other": "ports {{list}}",
+    "noLog": "No log yet.",
+    "notInstalled": "Not installed",
+    "stop": "Stop",
+    "restart": "Restart",
+    "start": "Start",
+    "starting": "Starting…",
+    "failedAction": "It did not work.",
+    "failed": "The service failed.",
+    "conflictTitle": "Another process also listens on port {{port}}.",
+    "conflict": "{{name}} (PID {{pid}}) on {{addr}}. Whoever connects through another address may reach it.",
+    "conflictExe": "{{name}} (PID {{pid}}, {{exe}}) on {{addr}}. Whoever connects through another address may reach it.",
+    "autostart": "Start with Workbench",
+    "autostartDescription": "Starts this service when Workbench opens in the tray.",
+    "log": "Log",
+    "openLog": "Open the log",
+    "restarts": "Automatic restarts",
+    "restartsText_one": "{{count}} in the last 10 minutes (at most 3; after that, the service is marked as failed).",
+    "restartsText_other": "{{count}} in the last 10 minutes (at most 3; after that, the service is marked as failed)."
+  }
+}

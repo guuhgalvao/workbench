@@ -1,0 +1,354 @@
+{
+  "deviations": {
+    "iniMissing": "php.ini não existe",
+    "missingExtension": "extensão {{name}} desativada",
+    "missingZendExtension": "zend_extension {{name}} desativada",
+    "builtInZendExtension": "zend_extension={{name}} sobrando ({{name}} já é embutido)",
+    "valueUnset": "{{key}} não definido (perfil: {{expected}})",
+    "valueDiffers": "{{key}} = {{found}} (perfil: {{expected}})",
+    "shouldBeCommented": "{{key}} = {{value}} deveria estar comentado",
+    "extraExtension": "extensão {{name}} ativa, mas fora do perfil",
+    "overrideSettingNew": "{{key}} = {{value}} (o perfil não define)",
+    "overrideSetting": "{{key}} = {{value}} (perfil: {{profile}})",
+    "overrideExtensionOn": "extensão {{name}} ligada",
+    "overrideExtensionOff": "extensão {{name}} desligada",
+    "versionSetting": "ajuste da versão: {{text}}"
+  },
+  "issues": {
+    "badKey": "\"{{key}}\" não é uma chave do php.ini",
+    "managedPath": "{{key}} é um caminho gerenciado pelo Workbench",
+    "newline": "{{key}}: o valor tem quebra de linha",
+    "badValue": "{{key}}: valor inválido",
+    "absolutePath": "{{key}}: parece um caminho absoluto; use {root} (a pasta do Workbench)",
+    "unknownKey": "{{key}} não aparece no php.ini-development de nenhuma versão instalada",
+    "postSmallerThanUpload": "post_max_size é menor que upload_max_filesize: envios grandes vão falhar",
+    "memorySmallerThanPost": "memory_limit é menor que post_max_size"
+  },
+  "item": {
+    "extension": "extensão {{name}}"
+  },
+  "notApplied": {
+    "dllMissing": "{{item}}: {{dll}} não existe em ext\\",
+    "peclUnavailable": "{{item}}: não há build PECL para esta versão do PHP",
+    "peclFailed": "{{item}}: o download do PECL falhou ({{message}})",
+    "templateMissing": "php.ini: {{path}} não existe",
+    "cacertMissing": "{{path}} não existe; o HTTPS do PHP vai falhar"
+  },
+  "page": {
+    "active": "PHP {{version}} ativo",
+    "noActive": "Nenhuma versão ativa",
+    "installed": "Versões instaladas",
+    "none": "Nenhuma versão NTS x64 em bin\\php",
+    "integrated": "O PATH do usuário tem as entradas do Workbench, e o COMPOSER_HOME aponta para data\\composer."
+  },
+  "card": {
+    "differences_zero": "0 diferenças do perfil",
+    "differences_one": "{{count}} diferença do perfil",
+    "differences_other": "{{count}} diferenças do perfil",
+    "editIni": "Editar php.ini",
+    "terminalDescription": "Abre o Windows Terminal com esta versão no início do PATH, só naquela janela.",
+    "comparing": "Comparando com o perfil…",
+    "extensions": "Extensões",
+    "removeActive": "É a versão ativa: para apagar, use outra antes.",
+    "removeTrash": "A pasta vai para a Lixeira do Windows, com confirmação.",
+    "iniMissing": "não existe",
+    "sameAsProfile": "igual ao perfil",
+    "builtIn": "embutida",
+    "builtInWithLine": "embutida; sobra a linha zend_extension",
+    "profileExtensions": "Extensões do perfil",
+    "activeOf": "{{ok}} de {{total}} ativas",
+    "outside": "Fora do perfil: {{list}}",
+    "outsideNone": "nenhuma",
+    "settingsDiffer": "Configurações diferentes do perfil",
+    "none": "Nenhuma"
+  },
+  "extensions": {
+    "cell": {
+      "enabled": "ativa",
+      "builtIn": "embutida",
+      "builtInWithLine": "embutida, mas sobra a linha zend_extension",
+      "missing": "desativada ou ausente"
+    },
+    "noProfileData": "Sem dados do perfil",
+    "extension": "Extensão",
+    "grid": "As extensões do perfil em cada versão instalada",
+    "state": {
+      "enabled": "Ativa",
+      "disabled": "Desativada",
+      "builtIn": "Embutida (sempre ativa)",
+      "broken": "Ativa no php.ini, mas a DLL não existe",
+      "unavailable": "A DLL não existe em ext\\"
+    },
+    "overrideOn": "ajuste desta versão (ligada só aqui)",
+    "overrideOff": "ajuste desta versão (desligada só aqui)",
+    "profileWantsOn": "o perfil pede esta ativa",
+    "outsideProfile": "fora do perfil",
+    "profileTag": "Perfil",
+    "turnOn": "{{name}}: ativar",
+    "turnOff": "{{name}}: desativar",
+    "applyTitle": "Aplicar o perfil em PHP {{version}}",
+    "applyDescription": "Gera o php.ini de novo a partir do php.ini-development desta versão e do perfil. Mostra antes o que muda e o que não pode ser aplicado.",
+    "apply": "Aplicar perfil…",
+    "readFailed": "Não foi possível ler as extensões.",
+    "profileFailed": "O perfil não pôde ser lido.",
+    "fromProfile": "Do perfil",
+    "others": "Outras extensões em ext\\",
+    "subtitle": "O perfil (etc\\php\\profile.json) contra cada versão instalada. Ligar ou desligar aqui vale só para a versão e fica como um ajuste dela.",
+    "editProfile": "Editar o perfil…",
+    "gridTitle": "Perfil × versões",
+    "ofVersion": "Extensões de uma versão"
+  },
+  "settings": {
+    "groups": {
+      "resources": "Recursos",
+      "uploads": "Envio de arquivos",
+      "errors": "Erros",
+      "dateSession": "Data e sessão",
+      "opcache": "OPcache",
+      "others": "Outros",
+      "mail": "E-mail"
+    },
+    "items": {
+      "memoryLimit": {
+        "label": "Limite de memória",
+        "help": "Por script. -1 = sem limite."
+      },
+      "maxExecutionTime": {
+        "label": "Tempo máximo de execução",
+        "help": "0 = sem limite (a CLI já não tem limite)."
+      },
+      "maxInputTime": {
+        "label": "Tempo máximo de leitura da entrada",
+        "help": "-1 = o mesmo da execução."
+      },
+      "maxInputVars": {
+        "label": "Máximo de variáveis de entrada",
+        "help": "Campos de formulário, por requisição."
+      },
+      "uploadMaxFilesize": {
+        "label": "Tamanho máximo de um arquivo"
+      },
+      "postMaxSize": {
+        "label": "Tamanho máximo do POST",
+        "help": "Precisa ser maior que o de um arquivo."
+      },
+      "fileUploads": {
+        "label": "Permitir envio de arquivos"
+      },
+      "maxFileUploads": {
+        "label": "Máximo de arquivos por envio"
+      },
+      "displayErrors": {
+        "label": "Mostrar erros"
+      },
+      "displayStartupErrors": {
+        "label": "Mostrar erros de inicialização"
+      },
+      "logErrors": {
+        "label": "Registrar erros",
+        "help": "Em tmp\\php_errors.log (o caminho é do Workbench)."
+      },
+      "errorReporting": {
+        "label": "Nível dos erros"
+      },
+      "zendAssertions": {
+        "label": "Asserções (assert)"
+      },
+      "dateTimezone": {
+        "label": "Fuso horário"
+      },
+      "sessionGcMaxlifetime": {
+        "label": "Duração da sessão"
+      },
+      "sessionCookieLifetime": {
+        "label": "Duração do cookie da sessão",
+        "help": "0 = até fechar o navegador."
+      },
+      "opcacheEnable": {
+        "label": "OPcache ligado"
+      },
+      "opcacheEnableCli": {
+        "label": "OPcache na linha de comando"
+      },
+      "opcacheValidateTimestamps": {
+        "label": "Conferir alterações nos arquivos",
+        "help": "Desligado, mudanças no código só valem depois de reiniciar."
+      },
+      "opcacheRevalidateFreq": {
+        "label": "Intervalo de conferência"
+      },
+      "opcacheMemoryConsumption": {
+        "label": "Memória do OPcache"
+      },
+      "opcacheMaxAcceleratedFiles": {
+        "label": "Máximo de arquivos em cache"
+      },
+      "opcacheJit": {
+        "label": "JIT"
+      },
+      "opcacheJitBufferSize": {
+        "label": "Memória do JIT"
+      },
+      "shortOpenTag": {
+        "label": "Aceitar <? (short_open_tag)"
+      },
+      "allowUrlFopen": {
+        "label": "Abrir URLs como arquivos (allow_url_fopen)"
+      },
+      "defaultCharset": {
+        "label": "Codificação padrão"
+      },
+      "outputBuffering": {
+        "label": "Buffer de saída",
+        "help": "Um tamanho em bytes, ou Off."
+      },
+      "realpathCacheSize": {
+        "label": "Cache de caminhos (realpath)"
+      },
+      "smtp": {
+        "label": "Servidor SMTP",
+        "help": "No Windows, o mail() do PHP envia por aqui. 127.0.0.1 é o Mailpit do Workbench."
+      },
+      "smtpPort": {
+        "label": "Porta SMTP",
+        "help": "1025 é a do Mailpit."
+      }
+    },
+    "presets": {
+      "eAll": "Todos (E_ALL)",
+      "eAllNoDeprecated": "Todos, sem obsoletos",
+      "eAllNoNotice": "Todos, sem avisos leves",
+      "jitDisable": "Desligado (disable)",
+      "jitTracing": "Tracing",
+      "jitFunction": "Function"
+    },
+    "choices": {
+      "assertOn": "Ativas (1)",
+      "assertOff": "Compiladas, desligadas (0)",
+      "assertRemoved": "Removidas (-1)"
+    }
+  },
+  "profile": {
+    "unlimited": "sem limite",
+    "notSetOption": "Não definido no perfil",
+    "notSetPlaceholder": "não definido",
+    "readFailed": "Não foi possível ler o perfil.",
+    "subtitle": "<code>{{path}}</code> · vale para todas as versões; cada versão pode ter ajustes próprios.",
+    "migrate_one": "{{count}} versão tem diferenças do perfil no php.ini.",
+    "migrate_other": "{{count}} versões têm diferenças do perfil no php.ini.",
+    "migrateAction": "Guardar como ajustes…",
+    "migrateText": "Guardadas como ajustes da versão, elas não se perdem ao aplicar o perfil.",
+    "overrideReplaced": "{{build}} tem um ajuste ({{value}}), que vai ser substituído pelo perfil.",
+    "overrideKept": "{{build}} tem um ajuste: {{value}}.",
+    "notSet": "Não definido no perfil.",
+    "notSetDefault": "Não definido no perfil (padrão do PHP: {{value}}).",
+    "useDefault": "Usar o padrão do PHP (tirar do perfil)",
+    "removeKey": "Tirar {{key}} do perfil",
+    "removeItem": "Tirar {{key}}",
+    "otherSettings": "Outras configurações",
+    "keyPlaceholder": "chave (ex.: realpath_cache_ttl)",
+    "valuePlaceholder": "valor",
+    "add": "Adicionar",
+    "extensions": "Extensões do perfil",
+    "extensionsCaption": "As extensões do perfil e as versões que têm a DLL",
+    "fileIn": "{{file}} em {{rule}}",
+    "builtInFrom": "embutida a partir da {{version}}",
+    "newTag": "nova",
+    "noDll": "A DLL não existe em ext\\ desta versão",
+    "remove": "Tirar",
+    "extensionsNote": "— = a DLL não existe em ext\\ daquela versão (a linha não entra no php.ini dela). As PECL vêm do perfil e são baixadas ao aplicar.",
+    "addExtension": "Adicionar extensão…",
+    "paths": "Caminhos (gerenciados pelo Workbench)",
+    "pathsNote": "{root} é a pasta do Workbench e {versionDir}, a pasta de cada versão.",
+    "commented": "Linhas mantidas comentadas",
+    "commentPlaceholder": "chave (ex.: sendmail_path)",
+    "overrides": "Ajustes por versão",
+    "noOverrides": "Nenhuma versão tem ajustes: todas seguem o perfil. Ligar ou desligar uma extensão na tela Extensões cria um ajuste da versão.",
+    "backToProfile": "Voltar ao perfil",
+    "useInAll": "Usar em todas",
+    "unsaved_one": "{{count}} mudança não salva",
+    "unsaved_other": "{{count}} mudanças não salvas",
+    "toFix_one": "{{count}} erro a corrigir",
+    "toFix_other": "{{count}} erros a corrigir",
+    "saved": "O perfil está salvo.",
+    "discard": "Descartar",
+    "save": "Salvar…",
+    "saveApply": "Salvar e aplicar a todas…"
+  },
+  "dialogs": {
+    "warnings": "Avisos:",
+    "error": "Erro: {{text}}",
+    "theProfile": "O profile.json",
+    "replaced": "O perfil passa a valer sobre estes ajustes, que saem:",
+    "replacedItem": "{{build}} · {{item}} = {{value}}",
+    "saveTitle": "Salvar o perfil?",
+    "saveDescription": "Grava só o profile.json (e os ajustes que o perfil substitui). Os php.ini mudam quando você aplicar o perfil.",
+    "save": "Salvar",
+    "pending_one": "{{count}} versão fica diferente do perfil até você aplicar (Salvar e aplicar a todas, ou Aplicar perfil em Extensões).",
+    "pending_other": "{{count}} versões ficam diferentes do perfil até você aplicar (Salvar e aplicar a todas, ou Aplicar perfil em Extensões).",
+    "saveBackup": "Antes de gravar, o profile.json atual é copiado para data\\backup\\<data>-profile.",
+    "saveFailed": "Não foi possível salvar.",
+    "saved": "Perfil salvo.",
+    "backupAt": "Backup em <code>{{dir}}</code>.",
+    "noChange": "não muda",
+    "lines_one": "{{count}} linha muda",
+    "lines_other": "{{count}} linhas mudam",
+    "peclToInstall": "PECL a instalar",
+    "notApplicable_one": "{{count}} item não pode ser aplicado",
+    "notApplicable_other": "{{count}} itens não podem ser aplicados",
+    "promoteTitle": "Usar {{item}} de {{build}} em todas as versões?",
+    "applyAllTitle": "Salvar o perfil e aplicar a todas as versões?",
+    "applyAllDescription": "Um plano por versão instalada, com uma confirmação só. Nada é gravado antes de Salvar e aplicar.",
+    "applyAll": "Salvar e aplicar",
+    "generatingAll": "Gerando o php.ini de cada versão (e baixando o PECL, se faltar)…",
+    "nothingAll": "O perfil já está salvo e todas as versões o seguem.",
+    "applyAllBackup": "Antes de gravar: o profile.json, os ajustes e cada php.ini vão para data\\backup\\<data>-apply-all, e cada php.ini também para php.ini.bak-<data> ao lado dele. No fim, php -m em cada versão.",
+    "nothingWritten": "Nada foi gravado.",
+    "buildError": "{{build}}: erro",
+    "buildUnchanged": "{{build}}: sem mudança",
+    "buildWritten": "{{build}}: gravado",
+    "phpM": "php -m: {{warnings}}",
+    "phpMClean": "php -m sem avisos.",
+    "migrateTitle": "Guardar as diferenças como ajustes?",
+    "migrateDescription": "Cada diferença do php.ini vira um ajuste daquela versão. Os php.ini não mudam.",
+    "migrate": "Guardar",
+    "comparing": "Comparando cada php.ini com o perfil…",
+    "become": "Viram ajustes:",
+    "cannot": "Não podem virar ajuste (somem ao aplicar o perfil):",
+    "overridesSaved": "Ajustes gravados.",
+    "nothingChanged": "Nada mudou.",
+    "addTitle": "Adicionar extensão ao perfil",
+    "addDescription": "As DLLs que existem em ext\\ das versões instaladas. Numa versão sem a DLL, a extensão fica de fora do php.ini dela (aparece em \"não pode ser aplicado\").",
+    "search": "Procurar…",
+    "noExtension": "Nenhuma extensão.",
+    "fromPecl": "Baixada do PECL ao aplicar",
+    "dllIn": "DLL em {{count}} de {{total}} versões",
+    "dllInAll": "DLL em todas as versões"
+  },
+  "composer": {
+    "migrate": {
+      "title": "O composer.phar é um arquivo solto",
+      "text": "O Workbench não gerencia a versão dele. Mover mantém o mesmo arquivo, conferido com o SHA-256 que o getcomposer.org publica, e traz versões, atualizações e a linha LTS.",
+      "button": "Gerenciar pelo Workbench…"
+    },
+    "noPhp": "Não há PHP ativo: o Composer precisa de um para rodar.",
+    "globals": {
+      "title": "Pacotes globais",
+      "description_one": "{{count}} pacote no COMPOSER_HOME",
+      "description_other": "{{count}} pacotes no COMPOSER_HOME",
+      "none": "Nenhum pacote global",
+      "bins": "Comandos: {{list}}"
+    },
+    "cache": {
+      "title": "Cache",
+      "description": "{{size}} no cache do Composer. Limpe na Limpeza.",
+      "empty": "O cache está vazio."
+    },
+    "auth": {
+      "title": "Autenticação (auth.json)",
+      "description": "Só os tipos e os hosts aparecem: os tokens nunca.",
+      "none": "Sem auth.json, ou sem nada nele.",
+      "entry": "{{kind}} · {{host}}"
+    }
+  }
+}

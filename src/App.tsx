@@ -1,0 +1,239 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+
+import {
+  type Accent,
+  type AppSettings,
+  getAccent,
+  getAppSettings,
+  getState,
+  inTauri,
+  onAccentChanged,
+  onNavigate,
+  onSettingsChanged,
+  onStateChanged,
+  showWindow,
+  windowReady,
+} from "./lib/api";
+import { runDoctor } from "./features/doctor/api";
+import { setAccentMode, setThemeMode } from "./lib/theme";
+import { setLanguage, settingLanguage, useLanguage, useT } from "./lib/i18n";
+import { isPage, type Page } from "./lib/pages";
+import { NavigationContext, scrollToSection } from "./lib/navigation";
+import { NavPane } from "./components/NavPane";
+import { IconDefs } from "./components/icons/AppIcon";
+import { DevBar } from "./components/DevBar";
+import { CleanupPage } from "./features/cleanup/CleanupPage";
+import { DoctorPage } from "./features/doctor/DoctorPage";
+import { ComposerPage } from "./features/php/ComposerPage";
+import { GitPage } from "./features/git/GitPage";
+import { ExtensionsPage } from "./features/php/ExtensionsPage";
+import { MailPage } from "./features/mail/MailPage";
+import { DomainsPage } from "./features/web/DomainsPage";
+import { NginxPage } from "./features/web/NginxPage";
+import { SitesPage } from "./features/web/SitesPage";
+import { NewProjectPage } from "./features/projects/NewProjectPage";
+import { PythonPage } from "./features/python/PythonPage";
+import { UvPage } from "./features/python/UvPage";
+import { JavaPage } from "./features/java/JavaPage";
+import { ProjectsPage } from "./features/projects/ProjectsPage";
+import { MysqlPage } from "./features/databases/MysqlPage";
+import { DatabasesPage } from "./features/databases/DatabasesPage";
+import { PostgresPage } from "./features/databases/PostgresPage";
+import { SqlitePage } from "./features/databases/SqlitePage";
+import { NodePage } from "./features/node/NodePage";
+import { PhpPage } from "./features/php/PhpPage";
+import { PnpmPage } from "./features/node/PnpmPage";
+import { YarnPage } from "./features/node/YarnPage";
+import { BunPage, DenoPage } from "./features/node/RuntimePages";
+import { ProfilePage } from "./features/php/ProfilePage";
+import { ServicesPage } from "./features/dashboard/ServicesPage";
+import { SettingsPage } from "./features/settings/SettingsPage";
+import { SetupPage } from "./features/setup/SetupPage";
+
+function applyAccent(a: Accent) {
+  const s = document.documentElement.style;
+  s.setProperty("--sys-accent", a.accent);
+  s.setProperty("--sys-accent-dark1", a.dark1);
+  s.setProperty("--sys-accent-dark2", a.dark2);
+  s.setProperty("--sys-accent-dark3", a.dark3);
+  s.setProperty("--sys-accent-light1", a.light1);
+  s.setProperty("--sys-accent-light2", a.light2);
+  s.setProperty("--sys-accent-light3", a.light3);
+}
+
+
+/** System accent color, live (accent-changed), the accent mode, and (phase
+ * 17) the theme and the language when Ajustes changes them. */
+function useAccent() {
+  useEffect(() => {
+    getAccent().then(applyAccent, () => {});
+    if (!document.documentElement.dataset.accent) setAccentMode("brand");
+    // The saved settings, also on opening: the app writes them before the
+    // page runs (init script), but that script can miss the first load.
+    const apply = (s: AppSettings) => {
+      setAccentMode(s.accent);
+      setThemeMode(s.theme ?? "system");
+      void setLanguage(settingLanguage(s.language));
+    };
+    // In the browser mode, the URL and the bar choose them.
+    getAppSettings().then((s) => (inTauri ? apply(s) : setAccentMode(s.accent)), () => {});
+    const off = onAccentChanged(applyAccent);
+    const offSettings = onSettingsChanged(apply);
+    return () => {
+      off.then((f) => f());
+      offSettings.then((f) => f());
+    };
+  }, []);
+}
+
+/** Changes made in the tray, by `wb` or by another tool. */
+function useStateEvents() {
+  const qc = useQueryClient();
+  useEffect(() => {
+    const off = onStateChanged(() => {
+      qc.invalidateQueries({ queryKey: ["state"] });
+      qc.invalidateQueries({ queryKey: ["doctor"] });
+      qc.invalidateQueries({ queryKey: ["build-details"] });
+      qc.invalidateQueries({ queryKey: ["catalog"] });
+      qc.invalidateQueries({ queryKey: ["tool-catalog"] });
+      qc.invalidateQueries({ queryKey: ["extensions"] });
+      qc.invalidateQueries({ queryKey: ["profile"] });
+      qc.invalidateQueries({ queryKey: ["migration"] });
+      qc.invalidateQueries({ queryKey: ["services"] });
+      qc.invalidateQueries({ queryKey: ["mysql-info"] });
+      qc.invalidateQueries({ queryKey: ["mail-info"] });
+    });
+    return () => {
+      off.then((f) => f());
+    };
+  }, [qc]);
+}
+
+if (!inTauri) document.documentElement.classList.add("no-mica");
+
+function startPage(): Page | "setup" {
+  const fromUrl = import.meta.env.DEV ? new URLSearchParams(location.search).get("page") : null;
+  const p = fromUrl ?? (window as unknown as { __WB_START_PAGE?: string }).__WB_START_PAGE;
+  if (p === "setup" || (import.meta.env.DEV && p?.startsWith("setup-"))) return "setup";
+  return isPage(p) ? p : "services";
+}
+
+export default function App() {
+  // "setup" is the assistant of a new root (phase 23): the whole window, not
+  // one of the pages of the pane.
+  const [page, setPage] = useState<Page | "setup">(startPage);
+  // A new language renders the screens again from the start (their texts
+  // are read at render).
+  const lang = useLanguage();
+  const t = useT();
+  useAccent();
+  useStateEvents();
+
+  // "Perfil do PHP…" in the tray with the window open.
+  useEffect(() => {
+    const off = onNavigate((p) => {
+      if (p === "setup" || isPage(p)) setPage(p);
+    });
+    return () => {
+      off.then((f) => f());
+    };
+  }, []);
+
+  const state = useQuery({ queryKey: ["state"], queryFn: getState });
+  const doctor = useQuery({ queryKey: ["doctor"], queryFn: runDoctor });
+  const doctorErrors = doctor.data?.filter((c) => c.state === "error").length ?? 0;
+
+  // The window is created hidden: shown with the first screen with data
+  // (or the error), so its empty transparent frame never shows. Also the
+  // opening time, from "Abrir" in the tray to that screen. A hidden page may
+  // get no animation frame: the timeout covers it.
+  const reported = useRef(false);
+  useEffect(() => {
+    if (state.isPending || reported.current) return;
+    reported.current = true;
+    let done = false;
+    const fire = () => {
+      if (done) return;
+      done = true;
+      showWindow().catch(() => {});
+      if (state.isSuccess) windowReady().catch(() => {});
+    };
+    requestAnimationFrame(fire);
+    setTimeout(fire, 50);
+  }, [state.isPending, state.isSuccess]);
+
+  // Opening a page from the search (or a card) with a section: scrolls to it
+  // once the page is drawn (a page that loads its data may draw it later).
+  const open = useCallback((p: Page, section?: string) => {
+    setPage(p);
+    if (!section) return;
+    let tries = 0;
+    const seek = () => {
+      if (scrollToSection(section) || ++tries > 10) return;
+      setTimeout(seek, 150);
+    };
+    setTimeout(seek, 50);
+  }, []);
+  const navigation = useMemo(() => ({ page: page === "setup" ? ("services" as const) : page, open }), [page, open]);
+
+  if (page === "setup")
+    return (
+      <NavigationContext.Provider value={{ page: "services", open }}>
+        <div className="flex h-full" key={lang}>
+          <IconDefs />
+          <SetupPage onClose={() => setPage("services")} />
+        </div>
+      </NavigationContext.Provider>
+    );
+
+  return (
+    <NavigationContext.Provider value={navigation}>
+    <div className="flex h-full">
+      <IconDefs />
+      <a href="#content" className="skip-link">
+        {t("common.nav.skip")}
+      </a>
+      <NavPane page={page} onSelect={setPage} onOpen={open} doctorErrors={doctorErrors} />
+      <main
+        id="content"
+        tabIndex={-1}
+        className="scroll min-w-0 flex-1 rounded-ss-overlay border-t border-s border-layer-stroke bg-layer outline-none"
+      >
+        <div key={lang} className="page-frame mx-auto max-w-[1000px]">
+          {page === "php" && <PhpPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "extensions" && <ExtensionsPage onShowProfile={() => setPage("profile")} />}
+          {page === "node" && <NodePage onShowDoctor={() => setPage("doctor")} />}
+          {page === "pnpm" && <PnpmPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "yarn" && <YarnPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "bun" && <BunPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "deno" && <DenoPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "python" && <PythonPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "uv" && <UvPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "java" && <JavaPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "composer" && <ComposerPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "git" && <GitPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "services" && <ServicesPage onOpen={setPage} />}
+          {page === "databases" && <DatabasesPage onOpen={setPage} />}
+          {page === "mysql" && <MysqlPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "postgresql" && <PostgresPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "sqlite" && <SqlitePage onShowDoctor={() => setPage("doctor")} />}
+          {page === "mail" && <MailPage onShowProfile={() => setPage("profile")} />}
+          {page === "sites" && (
+            <SitesPage onOpenDomains={() => setPage("domains")} onNewProject={() => setPage("new-project")} />
+          )}
+          {page === "projects" && <ProjectsPage onOpen={setPage} />}
+          {page === "new-project" && <NewProjectPage onOpen={setPage} />}
+          {page === "domains" && <DomainsPage />}
+          {page === "nginx" && <NginxPage />}
+          {page === "profile" && <ProfilePage />}
+          {page === "doctor" && <DoctorPage />}
+          {page === "cleanup" && <CleanupPage onOpen={setPage} />}
+          {page === "settings" && <SettingsPage />}
+        </div>
+      </main>
+      {!inTauri && import.meta.env.DEV && <DevBar page={page} onSelect={setPage} />}
+    </div>
+    </NavigationContext.Provider>
+  );
+}

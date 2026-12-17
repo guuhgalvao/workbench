@@ -1,0 +1,15 @@
+<!--
+  Windows Sandbox for the phase 23 test on a clean Windows (docs/reports/phase-23.md).
+  Before opening it, create C:\Users\Public\wb-sandbox on the PC and put in it
+  the release zip and, for the second session, the export.json of the real PC.
+  The folder is read-only inside the Sandbox; nothing runs on its own.
+-->
+<Configuration>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>C:\Users\Public\wb-sandbox</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\wb-sandbox</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+</Configuration>

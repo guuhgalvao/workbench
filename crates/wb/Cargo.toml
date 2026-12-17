@@ -1,0 +1,23 @@
+[package]
+name = "wb"
+description = "Workbench command line."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "wb"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+serde_json.workspace = true
+workbench-core.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+workbench-core = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

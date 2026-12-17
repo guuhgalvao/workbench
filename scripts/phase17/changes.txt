@@ -1,0 +1,255 @@
+# Texts of before (normalized: ${...} -> {}) that are not in the pt-BR catalog
+# as they were, with what took their place. One per line: before -> after.
+
+# Kept in the code, listed in allow.txt (names, paths, values; not translated)
+Windows (nginx.org) -> the same, in code (a name)
+Nginx {} · {} -> the same, in code (names and versions)
+MySQL {} · LTS -> the same, in code (names and versions)
+Node {} · LTS {} -> the same, in code (names and versions)
+Node {} · Current -> the same, in code (names and versions)
+→ PHP -> the same, in code
+php_{}.dll ({} {}) -> the same, in code (a file name)
+package.json (engines.node) -> the same, in code (a file and a key)
+PNPM_HOME: -> the same, in code (a variable)
+· store: -> the same, in code (a pnpm term)
+· cache: -> the same, in code
+PIP_CACHE_DIR: -> the same, in code (a variable)
+· PYTHONUSERBASE: -> the same, in code (a variable)
+E_ALL & ~E_DEPRECATED & ~E_STRICT -> the same, in code (a php.ini value)
+E_ALL & ~E_NOTICE -> the same, in code (a php.ini value)
+· NTS · x64 -> the same, in code (build names)
+
+# The separator " · " and the junction path left the text (composed in code)
+· bin\php\current -> " · bin\{tool}\current" in ToolHeader / PhpPage
+· bin\node\current -> " · bin\{tool}\current" in ToolHeader
+· bin\pnpm\current -> " · bin\{tool}\current" in ToolHeader
+· bin\python\current -> " · bin\{tool}\current" in ToolHeader
+· bin\uv\current -> " · bin\{tool}\current" in ToolHeader
+· baixada -> versions.available.downloadedTag "baixada"
+· ajuste desta versão ({} só aqui) -> php.extensions.state.overrideOn/overrideOff "ajuste desta versão (ligada|desligada só aqui)"
+· o perfil pede esta ativa -> php.extensions.state.profileWantsOn
+· fora do perfil -> php.extensions.state.outsideProfile
+· PECL a instalar -> php.dialogs.peclToInstall "PECL a instalar"
+· embutida a partir da {} -> php.profile "embutida a partir da {{version}}"
+· {} a corrigir -> php.profile.toFix_one/_other "{{count}} erro(s) a corrigir"
+
+# One template per tool, with the tool name as a parameter
+Nenhuma versão do pnpm ativa -> versions.tool.noneActive "Nenhuma versão do {{tool}} ativa"
+Nenhuma versão do Python ativa -> versions.tool.noneActive
+Nenhuma versão do uv ativa -> versions.tool.noneActive
+
+# Concatenated pieces became whole sentences or plural forms
+Pronto: {}{} -> versions.jobs ready / readyCheck / readyNoNginx
+Instalada ({}{}) -> versions.jobs installedOutput / installedOutputNpm
+{} patch{} disponíve{} -> versions.available.patches_one/_other
+Download de {} de downloads.php.net, com o SHA-256 {} conferido. -> versions.dialogs downloadSpdx / downloadReleases / downloadZipSpdx / downloadZipReleases
+Nenhum arquivo pede uma versão: o terminal usa o Node ativo{}. -> node.project.noFile / noFileActive
+{} diferenças do perfil no php.ini. -> php.profile.migrate_one/_other
+Não definido no perfil{}. -> php.profile notSet / notSetDefault
+extensão {} {} -> php.deviations overrideExtensionOn / overrideExtensionOff
+ajuste da versão: {} = {} (o perfil não define) -> php.deviations.versionSetting "ajuste da versão: {{text}}" + the setting text
+ajuste da versão: {} = {} (perfil: {}) -> php.deviations.versionSetting + the setting text
+ajuste da versão: extensão {} {} -> php.deviations.versionSetting + overrideExtensionOn/Off
+
+# HTML entities of JSX became plain characters in the catalog
+Antes de gravar, o php.ini atual é copiado para php.ini.bak-&lt;data&gt; ao lado dele e para data\backup -> versions.dialogs.backup / backupOverride (with "<data>")
+Antes de gravar, o profile.json atual é copiado para data\backup\&lt;data&gt;-profile. -> php.dialogs.saveBackup
+Antes de gravar: o profile.json, os ajustes e cada php.ini vão para data\backup\&lt;data&gt;-apply-all, e cada php.ini também para php.ini.bak-&lt;data&gt; ao lado dele. No fim, php -m em cada versão. -> php.dialogs.applyAllBackup
+
+# Loading texts became the skeleton (LoadingState)
+Lendo as extensões… -> LoadingState (no text)
+Lendo o perfil… -> LoadingState (no text)
+Passo {} de {}: {}{} -> common.stages step / stepLine
+
+# Services area (PR 4): concatenated pieces became whole sentences or plurals
+Senha {} do {} -> databases.password.label "Senha do {{user}} do {{server}}"
+Senha do root do MySQL -> databases.password.label (user root, server MySQL)
+Senha atual do postgres -> databases.password.current "Senha atual do {{user}}"
+Precisa da senha {} para listar os bancos. -> databases.engine.needsPassword "Precisa da senha do {{user}} para listar os bancos."
+Precisa da senha {}. -> databases.user.needsPassword "Precisa da senha do {{user}}."
+{} banco(s) · {} · 127.0.0.1:{} -> databases.engine.summary_one/_other
+{} tabela(s) · {}{} -> databases.engine.tables_one/_other, the size and owner joined by " · "
+· dono {} -> databases.engine.owner "dono {{owner}}"
+{} o banco {} -> databases.wipe.dropTitle / emptyTitle
+O banco {} do {} deixa de existir{}. Os usuários continuam. -> databases.wipe.dropMysql / dropPg
+Todas as tabelas, views, sequências, funções e tipos do banco {} são apagados. O banco, o dono e as permissões continuam{}. -> databases.wipe.emptyMysql / emptyPg
+{} · ainda não existe: o primeiro banco novo o cria -> databases.user.notYet, after the name and " · "
+Dar acesso a todos os bancos ({}) -> databases.user.grantMysql / grantPg
+Outro usuário{} -> databases.user.other, hosts, superuser, owns joined by " · "
+O usuário deixa de existir{}. Os bancos e os dados continuam; os .env que usam este usuário deixam de conectar. -> databases.user.dropMysql / dropMysqlHosts
+O que ele tem em cada banco{} passa antes para o usuário do Workbench, e nada se perde. Os .env e arquivos de teste que usam este usuário deixam de conectar. -> databases.user.dropPg / dropPgOwns
+O banco {}, {}, em 127.0.0.1:{}. -> databases.create.planSharedNew / planShared / planOwn
+As chaves foram gravadas no .env{}. -> databases.created.written / writtenBackup
+{} projeto(s) com banco local; {}. -> databases.check.allOk_* / someBad_*
+{} banco(s) em {} -> databases.backup.done_one/_other
+{} diferença(s): -> databases.compare.differences_one/_other
+Restaurado com {} diferença(s). -> databases.postgres.migration.withDifferences_one/_other
+O serviço do Windows {} está {}, com início {}. -> databases.postgres.windows runningAuto / runningManual / stoppedAuto / stoppedManual
+Versões do MySQL -> versions.tool.versionsOf "Versões do {{tool}}"
+· usada pelo MySQL {} -> databases.mysql.data.usedBy "usada pelo MySQL {{version}}" (the " · " in code)
+· criado na primeira vez que iniciar -> databases.mysql.data.iniLater (the " · " in code)
+· diferente do que o Workbench gera (wb mysql config mostra o diff) -> databases.mysql.data.iniOutdated (the " · " in code)
+· SMTP 127.0.0.1: -> mail.page.where "SMTP 127.0.0.1:{{port}} · caixa em {{url}}"
+(usuário e senha: qualquer um) -> mail.senders.anyLogin "usuário e senha: qualquer um" (the parentheses in code)
+\mailpit.db (até 500; as mais antigas saem) -> mail.senders.keep "até 500; as mais antigas saem" (the file name in code)
+MAIL_MAILER=smtp · MAIL_HOST=127.0.0.1 · MAIL_PORT= -> the same, in code (.env keys)
+1. wb postgres migrate dump --from-port 5432 --apply -> the same, in code (a command)
+2. wb postgres migrate restore <pasta> --apply -> the command in code, databases.postgres.migration.folder "<pasta>"
+
+# HTML entities of JSX became plain characters in the catalog
+O Laragon ainda inicia o MySQL dele no &quot;Iniciar tudo&quot;. -> databases.mysql.data.laragonTitle
+Restaura aqui (o PostGIS precisa estar instalado) e compara: tem de dar &quot;The same data&quot;. -> databases.postgres.migration.restore
+
+# Web and projects area (PR 5)
+{}{} arquivo(s) de certificado e regras, para a Lixeira -> projects.delete.siteFiles_one / _other
+. O site sai do Nginx de qualquer forma -> projects.delete.nginx / nginxShared (whole sentences)
+Expo (React Native) -> the same, in code (a proper name)
+Vite (React, Vue, Svelte) -> the same, in code (a proper name)
+React -> the same, in code (a proper name)
+Vue -> the same, in code (a proper name)
+Svelte -> the same, in code (a proper name)
+React (Inertia, shadcn/ui) -> the same, in code (a proper name)
+Vue (Inertia, shadcn-vue) -> the same, in code (a proper name)
+Svelte (Inertia) -> the same, in code (a proper name)
+Livewire (Flux UI) -> the same, in code (a proper name)
+Nuxt -> the same, in code (a proper name)
+Astro -> the same, in code (a proper name)
+Vite + React -> the same, in code (a proper name)
+Vite + Vue -> the same, in code (a proper name)
+Vite + Svelte -> the same, in code (a proper name)
+Django -> the same, in code (a proper name)
+Português (Brasil) -> the same, in code (WordPress package names, each in its own language)
+English (US) -> the same, in code (WordPress package names, each in its own language)
+Parou em "{}" ({} passo(s) feitos). -> projects.new.left.stopped_one / _other
+· {}.test -> the same, in code (a domain)
+· em apps -> projects.new.inApps (the " · " in code)
+· em www -> projects.new.inWww (the " · " in code)
+{} · {} · usuário workbench{} -> projects.new.dbUser, joined in code
+· o servidor está parado -> projects.new.dbStopped (the " · " in code)
+Node {} · {} · grava o .nvmrc -> projects.new.writesNvmrc, joined in code
+· DB_* do banco (a senha só no arquivo) -> projects.new.envDb (the " · " in code)
+{} arquivo(s) alterado(s) e não commitado(s) (branch {}). -> projects.issue.gitChanges_one / _other
+· {} alterado(s) -> projects.card.changed_one / _other (the " · " in code)
+{}{}. Compartilhar e as demais opções ficam na tela Sites. -> projects.card.siteMore
+· PHP {} -> the same, in code
+Pede {} ({}) · {} -> projects.card.nodeWants + nodeUses / nodeNone, joined in code
+A pasta vai para a Lixeira; o banco local do Workbench e a configuração do site vão junto, se você deixar marcado. -> web.sites.delete.description "…Lixeira, e o banco…" (one text for both screens)
+O arquivo {}\.nvmrc passa a pedir o Node {}.{} -> projects.nvmrc.description + projects.nvmrc.today
+(serviço {}) -> web.dns.service "serviço {{list}}" (the parentheses in code)
+{} {}: {}, PID {}{}{} -> the same, in code (a process line)
+Lendo o DNS… -> common.states.loading (the common loading state)
+Também na porta: {}{} -> web.dns.also / alsoHarmless
+· uma política de grupo tem regras NRPT: o Windows ignora as locais -> web.dns.policy (the " · " in code)
+· a regra só alcança a porta 53 -> web.dns.port53 (the " · " in code)
+· não é .test nem .localhost: o DNS do Workbench recusa -> web.dns.outOfZone (the " · " in code)
+{} certificado(s) a refazer -> web.domains.ca.toRenew_one / _other
+{} nome(s) faltando no hosts -> web.domains.hosts.missing_one / _other
+Só os nomes .test principais, sem subdomínios; serve se o DNS parar ou com o "DNS seguro" de um provedor no navegador.{} -> web.domains.hosts.reserveText
+{} nome(s) ainda fora do bloco. -> web.domains.hosts.outside_one / _other
+· 127.0.0.1 e [::1], portas -> web.nginx.listen "127.0.0.1 e [::1], portas {{http}} e {{https}} · {{sites}}"
+{} arquivo(s) diferentes do que os sites dão (aplicados quando o Nginx inicia, ou em Aplicar e recarregar) -> web.nginx.config.changes_one / _other
+Abrir nginx.conf -> web.nginx.config.open "Abrir {{file}}"
+cloudflared {} · Cloudflare Quick Tunnel: sem conta; um link novo a cada compartilhamento -> web.share.tunnel.* (the version line in code)
+etc\sites.json: -> the same, in code (a file name)
+O composer.json pede PHP {}. Cada versão usada é um grupo de php-cgi.exe na sua porta. -> web.sites.php.composer + web.sites.php.groups
+extra:{} -> the same, in code (a file id)
+{}: aplicar as regras -> web.sites.change.title "{{site}}: {{what}}" + web.sites.what.rules
+Não foi possível ler os sites. -> the common error state (ToolPending)
+· Nginx {} -> the same, in code (the " · " joined in code)
+· só em 127.0.0.1 -> web.sites.loopback (the " · " in code)
+· o Nginx está parado -> web.sites.nginxStopped (the " · " in code)
+{} nome(s) ainda não estão no arquivo hosts. -> web.sites.hostsMissing_one / _other
+{} site(s) com problema. -> web.sites.check.bad_one / _other
+
+# System area (PR 6): Diagnostics, fix dialog, Cleanup and Settings
+pip cache purge -> the same, in code (a command)
+uv cache clean -> the same, in code (a command)
+_archive: {} -> the same, in code (a folder name)
+Node/nvm -> the same, in code (names)
+{} · sai {} -> cleanup.frees "sai {{size}}" (the " · " joined in code)
+parado há 1 dia -> cleanup.idle.days_one / _other
+· {} itens -> cleanup.items_other (the " · " in code)
+· depois: -> cleanup.after (the " · " in code)
+Última limpeza ({}): {} removido(s){} -> cleanup.report.title_one / _other
+, {} ficou(aram) -> cleanup.report.kept_one / _other
+Estimado {} · o disco ganhou {}{}. O que foi para a Lixeira só libera espaço quando ela for esvaziada. -> cleanup.report.estimated + cleanup.report.bin
+· cancelada -> cleanup.report.cancelled (the " · " in code)
+Ficou: {}{} -> cleanup.report.stayed "Ficou: {{what}}"
+Não foi possível ler a última análise. -> the common error state (ToolPending)
+· sem git -> cleanup.noGit (the " · " in code)
+{} versão(ões) sem uso -> cleanup.cat.versionsCount_one / _other
+{} · não são as ativas nem as de um site · só sugestão: remova na tela de cada uma (Lixeira) -> cleanup.cat.versionsText (the size joined in code)
+{} pasta(s) tiradas de uso. Só medido: o Workbench nunca apaga nada ali. -> cleanup.cat.archive_one / _other
+Marcado: {} item(ns), estimado {} -> cleanup.bar.marked_one / _other
+· o cache da janela sai quando ela fechar -> cleanup.bar.later (the " · " in code)
+item(ns). O gerenciador de pacotes ou o build recria: -> cleanup.confirm.permanentText_one / _other (a whole sentence)
+item(ns) (logs, sessões, backups, sobras). Dá para restaurar; o espaço volta quando ela for esvaziada. -> cleanup.confirm.binText_one / _other (a whole sentence)
+temporário(s) do PHP vão de tmp para tmp\php (os que estão em uso ficam). -> doctor.dialog.layout.temp_one / _other
+(o link em si) -> doctor.dialog.migrate.link (the parentheses in code)
+1 versão NTS x64 em bin\php -> doctor.summary.builds_one / _other
+{} está definido no ambiente {} -> doctor.finding.pythonHomeSet.titleSystem / titleUser (whole sentences)
+
+# App texts of PR 2 (Rust), recorded with the dashboard: what the old
+# literals became. Commands, ids, Windows names, internal errors and the
+# generated file kept in code are listed as such.
+Code.exe -> the same, in code (a file name)
+http://127.0.0.1: -> the same, in code (an address)
+$env:Path = '{};' + $env:Path\r $Host.UI.RawUI.WindowTitle = '{}'\r Write-Host 'PATH desta sessão começa com {}'\r -> the PowerShell lines in code + app.terminal.pathFirst
+Write-Host '{}'\r -> the same, in code (a PowerShell line)
+GlobalLock -> the same, in code (a Windows API name)
+access denied -> the same, in code (matched in the MySQL output)
+not a job of the screen Bancos -> the same, in code (an internal error)
+Nada a fazer.{} -> app.dialog.nothing (the detail joined in code)
+db-import-{}-{} -> the same, in code (a job id)
+db-export-{}-{} -> the same, in code (a job id)
+db-wipe-{}-{} -> the same, in code (a job id)
+Baixando {} {}: {}% -> app.jobs.downloading (the percent joined in code)
+wb postgres migrate restore <pasta que o passo 1 mostrar> --apply -> the command in code + app.postgres.pgStep1Folder
+wb postgres status -> the same, in code (a command)
+psql -h 127.0.0.1 -p {} -U {} -d postgres -> the same, in code (a command)
+$env:VIRTUAL_ENV = '{}'\r -> the same, in code (a PowerShell line)
+venv: {} -> the same, in code (a name)
+python -V -> the same, in code (a command)
+{} · Python {} -> the same, in code (names and versions)
+{} {} excluído{} -> app.jobs.dbDeleted / dbDeletedUser
+{} is no longer shared -> the same, in code (an IPC answer of wb, in English)
+{} was not shared -> the same, in code (an IPC answer of wb, in English)
+mysql --host=127.0.0.1 --port={} --protocol=TCP --user=root --password -> the same, in code (a command)
+WorkbenchSessionWatcher -> the same, in code (a window class)
+{} needs a value -> the same, in code (an internal error)
+Lib\site-packages -> the same, in code (a path)
+node_modules pm\package.json -> the same, in code (node_modules\npm\package.json, a raw string; \n became a space)
+node -v; npm -v -> the same, in code (commands)
+python -V; pip -V -> the same, in code (commands)
+node: -> the same, in code (a menu id)
+pnpm: -> the same, in code (a menu id)
+python: -> the same, in code (a menu id)
+svc-start: -> the same, in code (a menu id)
+svc-stop: -> the same, in code (a menu id)
+svc-restart: -> the same, in code (a menu id)
+svc-log: -> the same, in code (a menu id)
+site-open: -> the same, in code (a menu id)
+site-share: -> the same, in code (a menu id)
+site-unshare: -> the same, in code (a menu id)
+site-copy: -> the same, in code (a menu id)
+win-svc:{} -> the same, in code (a menu id)
+· Node {} -> the same, in code (names and versions)
+· DNS ● -> the same, in code (a state mark)
+· DNS ⚠ -> the same, in code (a state mark)
+PHP {} · {} -> the same, in code (names and versions)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"{}\" -Root \"{}\" -Apply -> the same, in code (a command)
+etc ginx\sites-enabled -> the same, in code (etc\nginx\sites-enabled, a raw string; \n became a space)
+{} · PHP {} -> the same, in code (names and versions)
+extra: -> the same, in code (a file id)
+\# Regras extras do site {}: entram dentro do server {{}} dele.\r # Exemplos: client_max_body_size 50M; location /api {{}}\r # Não valem aqui: include, listen, server_name, root, ssl_certificate (esses vêm da tela Sites).\r # Depois de salvar: Sites ▸ Aplicar (o nginx -t confere antes).\r -> the same, in code (the comment of a generated file, outside the interface, like the page "Site não configurado" of the core)
+window.__WB_START_PAGE = \"{}\"; -> the same, in code (a script)
+document.documentElement.dataset.accent = \"{}\";{} -> the same, in code (a script)
+Ambiente local em C:\workbench -> common.nav.subtitle "Ambiente local em {{root}}"
+
+# Dashboard (PR 7): the cards, quick actions and Personalizar
+serviço do Windows, gerenciado fora do Workbench -> dashboard.windows.note (one note below the list)
+Os serviços do Workbench (só em 127.0.0.1, param quando você sai pela bandeja) e as versões ativas. -> dashboard.subtitle + common.pages.services.description
+O wb não consegue falar com esta bandeja. -> dashboard.services.pipeError "O wb não consegue falar com esta bandeja:"
+Iniciar o Nginx inicia antes os grupos do PHP que os sites usam; parar o Nginx para os grupos. -> removed: the Sites card of the dashboard opens the screen, which says it
+Abrir a tela Sites -> dashboard.openScreen "Abrir a tela {{page}}" + the "Abrir" of the Sites card
+Depois da migração conferida (tela PostgreSQL), o script elevado scripts\phase12\pg-service-ADMIN.ps1 o deixa em início manual e parado. -> dashboard.windows.note

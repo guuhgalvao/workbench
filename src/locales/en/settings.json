@@ -1,0 +1,76 @@
+{
+  "appearance": {
+    "language": "Language",
+    "languageDescription": "The language of the window, the tray and the Workbench messages.",
+    "languageSystem": "Use the Windows language ({{name}})",
+    "theme": "Theme",
+    "themeDescription": "The theme of the window. The tray menu and the message boxes follow the Windows theme.",
+    "themeSystem": "Use the Windows theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "group": "Appearance",
+    "accent": "Use the Windows accent color",
+    "accentDescription": "Off, Workbench uses the color of its icon. On, the color chosen in Settings > Personalization > Colors.",
+    "error": "Could not save the setting."
+  },
+  "test": {
+    "title": "Test mode.",
+    "body": "This window uses a test folder or test registry keys ({{root}})."
+  },
+  "startup": {
+    "group": "Startup",
+    "title": "Start with Windows",
+    "description": "Opens Workbench in the tray when you sign in to Windows. Writes only to your user.",
+    "other": "Automatic start opens another path.",
+    "useThis": "Use this Workbench",
+    "remove": "Remove",
+    "error": "Could not change the automatic start.",
+    "where": "Value <mono>Workbench</mono> in <path>{{key}}</path>, with <path>\"{{exe}}\"</path>.",
+    "dialog": {
+      "replaceTitle": "Replace the automatic start?",
+      "removeTitle": "Remove the automatic start?",
+      "today": "Today the Workbench value opens <path>{{command}}</path>.",
+      "replaceBody": "It will open <path>\"{{exe}}\"</path> instead.",
+      "removeBody": "It will be deleted; the other values of the key stay as they are.",
+      "replace": "Replace"
+    }
+  },
+  "about": {
+    "group": "About",
+    "version": "Version {{version}}",
+    "root": "Workbench folder",
+    "open": "Window opening",
+    "openDescription": "From the click on Open to the first screen with data.",
+    "ms": "{{ms}} ms"
+  },
+  "terminal": {
+    "group": "Terminal",
+    "description": "When you enter the folder of a project, the terminal uses the versions it asks for, in that session only.",
+    "notInstalled": "Not installed",
+    "installed": "Installed",
+    "outdated": "Installed by an earlier version",
+    "install": "Install in the profile…",
+    "update": "Update in the profile…",
+    "remove": "Remove from the profile…",
+    "installTitle": "Install the hook in {{name}}",
+    "removeTitle": "Remove the hook from {{name}}",
+    "dialog": "Only the block below changes in {{path}}; the previous profile is kept in data\\backup. Open a new terminal afterwards.",
+    "confirmInstall": "Install",
+    "confirmRemove": "Remove",
+    "blocked": "The execution policy ({{policy}}) keeps the profile from loading. Changing the policy is up to you.",
+    "promptAfter": "The prompt is set again after the block, so the hook does not run. Move the block to the end of the profile.",
+    "others": "cmd and Git Bash have no hook: use wb shell env or the Terminal of the project.",
+    "failed": "Could not change the profile"
+  },
+  "root": {
+    "group": "Root",
+    "integrated": "Integrated for this user",
+    "other": "The integrated one is {{dir}}",
+    "none": "No root is integrated",
+    "moved": "Moved from {{dir}}",
+    "copied": "A copy of {{dir}}",
+    "otherPc": "From another PC or user",
+    "repair": "Repair the integration…",
+    "integrateHere": "Switch to this one…"
+  }
+}

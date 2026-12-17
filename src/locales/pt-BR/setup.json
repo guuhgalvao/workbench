@@ -1,0 +1,110 @@
+{
+  "title": "Configurar o Workbench",
+  "subtitle": "Raiz: {{root}}",
+  "failed": "Não foi possível continuar",
+  "back": "Voltar",
+  "next": "Continuar",
+  "welcome": {
+    "title": "Começar do zero",
+    "text": "Escolha as ferramentas, e o Workbench baixa e configura. Nada muda antes de você aplicar, e o que já está no PC fica como está.",
+    "skip": "Pular por agora: a raiz fica vazia",
+    "question": "Como você quer começar?",
+    "importTitle": "Importar configurações",
+    "importText": "Use o arquivo exportado de outro Workbench: as versões, o perfil do PHP, os sites e os ajustes. Você confere tudo antes."
+  },
+  "stopped": {
+    "title": "Uma configuração parou no meio",
+    "text": "O que já foi instalado continua.",
+    "resume": "Retomar",
+    "discard": "Descartar"
+  },
+  "groups": {
+    "languages": "Linguagens",
+    "services": "Serviços",
+    "web": "Web",
+    "tools": "Ferramentas"
+  },
+  "items": {
+    "php": "PHP",
+    "composer": "Composer",
+    "node": "Node.js",
+    "pnpm": "pnpm",
+    "yarn": "Yarn",
+    "bun": "Bun",
+    "deno": "Deno",
+    "python": "Python",
+    "uv": "uv",
+    "java": "Java (JDK)",
+    "git": "Git",
+    "sqlite": "SQLite",
+    "nginx": "Nginx",
+    "mysql": "MySQL",
+    "postgresql": "PostgreSQL",
+    "postgis": "PostGIS",
+    "mailpit": "Mailpit",
+    "share": "Compartilhar (cloudflared)"
+  },
+  "stack": {
+    "found": "Neste PC: {{version}} ({{folder}})",
+    "requires": "Precisa de {{name}}",
+    "keptTitle": "O que já está no PC fica como está",
+    "kept": "Depois de integrar, a versão do Workbench passa à frente no PATH do usuário.",
+    "marked": "Também marcado: {{names}}, porque {{by}} precisa.",
+    "unmarked": "Também desmarcado: {{names}}, que precisa de {{by}}."
+  },
+  "integration": {
+    "title": "Integração",
+    "path": "Pôr no PATH do usuário",
+    "pathNote": "Com backup antes. O PATH do sistema não muda.",
+    "autostart": "Iniciar com o Windows",
+    "dns": "Domínios .test",
+    "dnsNote": "Um DNS local e uma regra do Windows, que pede administrador.",
+    "https": "HTTPS local",
+    "httpsNote": "Uma autoridade certificadora própria; o Windows pede a confirmação.",
+    "terminal": "O gancho do terminal (a versão de cada projeto no PowerShell) é ligado depois, em Ajustes > Terminal."
+  },
+  "summary": {
+    "title": "O que será instalado",
+    "installed": "{{version}} · já instalado",
+    "download": "{{version}} · baixar",
+    "added": "{{name}} foi marcado porque {{by}} precisa dele.",
+    "adminTitle": "O Windows vai pedir administrador",
+    "admin": "Uma vez, para o Visual C++ e a regra dos domínios .test.",
+    "scriptsTitle": "O PowerShell não vai rodar o npm (política de execução {{policy}})",
+    "scripts": "O Windows bloqueia o npm.ps1 e os .ps1 dos pacotes globais. Os terminais que o Workbench abre já rodam; nos outros, rode no PowerShell, sem administrador: {{command}}",
+    "password": "Senha dos bancos",
+    "passwordNote": "Vale para o root do MySQL e o postgres do PostgreSQL e fica lembrada neste PC. A tela Bancos mostra e troca.",
+    "apply": "Aplicar",
+    "passwordShow": "Mostrar",
+    "passwordHide": "Ocultar",
+    "passwordNew": "Gerar outra",
+    "passwordRule": "De 8 a 128 caracteres, sem espaços nem acentos."
+  },
+  "progress": {
+    "running": "Configurando",
+    "failed": "A configuração parou",
+    "resume": "Volte e escolha Retomar: o que já foi feito não se repete.",
+    "cancelled": "Configuração cancelada",
+    "done": "Pronto",
+    "doneText": "Abra um terminal novo para usar as ferramentas.",
+    "open": "Abrir o Workbench",
+    "title": "Configurando o Workbench",
+    "importTitle": "Importando as configurações",
+    "overall": "Passo {{n}} de {{total}} · {{percent}}%"
+  },
+  "job": {
+    "title": "Configurar o Workbench",
+    "done": "Configuração concluída"
+  },
+  "steps": {
+    "prepare": "Preparar as pastas",
+    "admin": "Pedir o administrador",
+    "install": "Instalar",
+    "integrate": "Integrar a este PC",
+    "autostart": "Iniciar com o Windows",
+    "https": "Criar o HTTPS local",
+    "database": "Criar o banco de dados",
+    "services": "Iniciar os serviços",
+    "rootPassword": "Pôr a senha do MySQL"
+  }
+}

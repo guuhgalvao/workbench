@@ -1,0 +1,90 @@
+{
+  "subtitle": "The Workbench services listen only on 127.0.0.1 and stop when you exit from the tray.",
+  "open": "Open",
+  "openScreen": "Open the {{page}} screen",
+  "status": {
+    "ok": "All good",
+    "stopped": "Services are stopped",
+    "noServices": "No service installed yet",
+    "errors_one": "{{count}} problem to fix",
+    "errors_other": "{{count}} problems to fix",
+    "warnings_one": "{{count}} warning in Diagnostics",
+    "warnings_other": "{{count}} warnings in Diagnostics",
+    "running": "Services running: {{running}} of {{total}}",
+    "jobs_one": "{{count}} job in the queue",
+    "jobs_other": "{{count}} jobs in the queue",
+    "viewDoctor": "Open Diagnostics"
+  },
+  "quick": {
+    "newProject": "New project",
+    "terminal": "Terminal",
+    "terminalTitle": "A terminal with the active PHP, Node and Python",
+    "doctor": "Diagnostics",
+    "scan": "Analyze the space",
+    "mailbox": "Mailbox",
+    "failed": "It could not be done."
+  },
+  "cards": {
+    "services": "Workbench services",
+    "versions": "Active versions",
+    "sites": "Sites",
+    "projects": "Projects with pending items",
+    "downloads": "In the queue",
+    "doctor": "Diagnostics",
+    "space": "Space",
+    "dns": "DNS of the local domains",
+    "windows": "From Windows (state only)",
+    "conflicts": "Conflicts"
+  },
+  "services": {
+    "startAll": "Start all",
+    "stopAll": "Stop all",
+    "toggle": "Turn {{name}} on or off",
+    "installAction": "Install",
+    "readFailed": "Could not read the services.",
+    "notAllStarted": "Not all of them started.",
+    "pipeError": "wb cannot talk to this tray:"
+  },
+  "versions": {
+    "noneActive": "No active version",
+    "noneInstalled": "Not installed",
+    "readFailed": "Could not read the versions.",
+    "change": "Change the {{name}} version",
+    "failed": "Could not switch the version."
+  },
+  "sites": {
+    "count_zero": "No sites",
+    "count_one": "{{count}} site",
+    "count_other": "{{count}} sites",
+    "noNginx": "Nginx is not installed yet.",
+    "allGood": "None with problems.",
+    "withProblems_one": "{{count}} with problems",
+    "withProblems_other": "{{count}} with problems",
+    "problems_one": "{{count}} problem",
+    "problems_other": "{{count}} problems"
+  },
+  "projects": {
+    "none_zero": "No projects in www or apps.",
+    "none_one": "Nothing pending in the project.",
+    "none_other": "Nothing pending in the {{count}} projects.",
+    "all": "See all ({{count}})"
+  },
+  "windows": {
+    "automatic": "starts with Windows",
+    "manual": "manual start",
+    "note": "Windows services, managed outside Workbench. After the checked migration (PostgreSQL screen), wb admin run pg-service --apply (as administrator) sets the PostgreSQL one to manual start and stopped."
+  },
+  "edit": {
+    "start": "Customize",
+    "title": "Customize the Dashboard",
+    "description": "Choose which cards the Dashboard shows. The choice is kept in data\\settings.json.",
+    "toggle": "Show {{card}}",
+    "done": "Done",
+    "reset": "Restore default",
+    "failed": "Could not save the choices of the Dashboard."
+  },
+  "conflicts": {
+    "notes_one": "+ {{count}} note in Diagnostics",
+    "notes_other": "+ {{count}} notes in Diagnostics"
+  }
+}

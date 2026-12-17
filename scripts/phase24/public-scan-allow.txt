@@ -1,0 +1,10 @@
+# Generic findings of scripts/phase24/public-scan.mjs that are accepted.
+# One "<regex of the path> <kind>" per line. Never for a private term.
+
+# The decoys of the scan's own self-test.
+^scripts/phase24/public-scan\.mjs$ user-path
+^scripts/phase24/public-scan\.mjs$ email
+^scripts/phase24/public-scan\.mjs$ private-key
+
+# A URL with user info, refused by the download origins test.
+^crates/workbench-core/src/install/download/tests\.rs$ email

@@ -1,0 +1,916 @@
+{
+  "check": {
+    "builds": "PHP versions",
+    "junction": "bin\\php\\current junction",
+    "systemPath": "System PATH",
+    "userPath": "User PATH",
+    "composerHome": "COMPOSER_HOME",
+    "vcRuntime": "Visual C++ (x64)",
+    "profile": "PHP profile",
+    "node": "Node, pnpm, Yarn, Bun and Deno",
+    "python": "Python and uv",
+    "java": "Java and Android",
+    "sqlite": "SQLite",
+    "services": "Services (MySQL and Mailpit)",
+    "web": "Web (Nginx, sites and HTTPS)",
+    "composer": "Composer",
+    "git": "Git",
+    "conflicts": "Conflicts"
+  },
+  "summary": {
+    "errors_one": "{{count}} error",
+    "errors_other": "{{count}} errors",
+    "warnings_one": "{{count}} warning",
+    "warnings_other": "{{count}} warnings",
+    "allGood": "All good",
+    "builds_one": "{{count}} NTS x64 version in bin\\php",
+    "builds_other": "{{count}} NTS x64 versions in bin\\php",
+    "junction": "Points to PHP {{version}}",
+    "systemPath": "No PHP and no old Composer",
+    "userPath": "Has the Workbench entries, with bin\\php\\current before other PHPs",
+    "vcVersion": "Version {{version}}",
+    "vcInstalled": "Installed",
+    "profile_one": "The version follows the profile",
+    "profile_other": "The {{count}} versions follow the profile",
+    "node": "Node {{version}} active",
+    "noNode": "No Node version in bin\\node",
+    "python": "Python {{version}} active",
+    "noPython": "No Python version in bin\\python",
+    "java": "Java {{version}} active",
+    "noJava": "No Java version in bin\\java",
+    "sqlite": "SQLite {{version}} active",
+    "noSqlite": "No SQLite version in bin\\sqlite",
+    "noServices": "No MySQL or Mailpit installed",
+    "composer": "Composer {{version}} active",
+    "noComposer": "No Composer version managed by Workbench",
+    "git": "Git {{version}} active",
+    "noGit": "No Git managed by Workbench",
+    "conflicts": "Nothing comes before the Workbench"
+  },
+  "fix": {
+    "addCurrentToUserPath": "Add to PATH",
+    "integrate": "Integrate this PC…",
+    "migrateNvm": "Take out nvm-windows…",
+    "migrateLayout": "Move to the new place…",
+    "migrateComposer": "Let Workbench manage it…",
+    "repairGit": "Write the settings of Workbench for Git",
+    "repairRoot": "Repair the integration…",
+    "integrateRootHere": "Use this root…"
+  },
+  "finding": {
+    "discoveryFailed": {
+      "title": "Could not read bin\\php"
+    },
+    "noBuilds": {
+      "title": "No NTS x64 version in bin\\php"
+    },
+    "noVersionResource": {
+      "title": "{{subject}}: php.exe has no version information"
+    },
+    "versionMismatch": {
+      "title": "{{subject}}: php.exe reports another version"
+    },
+    "ignoredFolder": {
+      "title": "bin\\php\\{{subject}} was ignored"
+    },
+    "junctionUnreadable": {
+      "title": "Could not read the junction"
+    },
+    "junctionMissing": {
+      "title": "bin\\php\\current does not exist"
+    },
+    "notJunction": {
+      "title": "bin\\php\\current exists, but it is not a junction",
+      "hint": "Move that folder out of the way by hand (to _archive). {{choose}}"
+    },
+    "junctionDangling": {
+      "title": "bin\\php\\current points to a folder that does not exist"
+    },
+    "junctionNotNts": {
+      "title": "bin\\php\\current points to a version that is not NTS x64"
+    },
+    "junctionUnknownTarget": {
+      "title": "bin\\php\\current points outside bin\\php"
+    },
+    "junctionLeftover": {
+      "title": "A current.new was left by an interrupted switch",
+      "hint": "Check it and move it to _archive by hand."
+    },
+    "systemPathUnreadable": {
+      "title": "Could not read the system PATH"
+    },
+    "systemPathPhp": {
+      "title": "The system PATH has a PHP folder",
+      "hint": "It comes before bin\\php\\current. {{elevated}}"
+    },
+    "systemPathComposer": {
+      "title": "The system PATH has the old Composer"
+    },
+    "userPathUnreadable": {
+      "title": "Could not read the user PATH"
+    },
+    "wbMissing": {
+      "title": "wb.exe is not in bin\\wb",
+      "hint": "Extract the release zip into the root: it has Workbench.exe and bin\\wb\\wb.exe."
+    },
+    "userPathMissingCurrent": {
+      "title": "bin\\php\\current is not in the user PATH",
+      "hint": "Without it, the php command does not find the active version."
+    },
+    "userPathShadowed": {
+      "title": "A folder with php.exe comes before bin\\php\\current in the user PATH",
+      "hint": "It comes before the active version."
+    },
+    "userPathMissingComposer": {
+      "title": "bin\\composer is not in the user PATH",
+      "hint": "Without it, the composer command does not work."
+    },
+    "userPathMissingComposerVendor": {
+      "title": "data\\composer\\vendor\\bin is not in the user PATH",
+      "hint": "It is where the global Composer packages live."
+    },
+    "userPathMissingWb": {
+      "title": "bin\\wb is not in the user PATH",
+      "hint": "Without it, the wb command does not work."
+    },
+    "layoutOld": {
+      "title": "There are caches, temporary files or logs in the old place",
+      "hint": "Since version 0.16, each tool has its own folder in data, the PHP temporary files are in tmp\\php and the logs in data\\logs."
+    },
+    "composerHomeUnreadable": {
+      "title": "Could not read COMPOSER_HOME"
+    },
+    "composerHomeMissing": {
+      "title": "COMPOSER_HOME is not set",
+      "hint": "It should be:"
+    },
+    "composerHomeOther": {
+      "title": "COMPOSER_HOME points to another folder"
+    },
+    "vcredistMissing": {
+      "title": "Visual C++ 2015-2022 (x64) is not installed",
+      "hint": "Install it with: winget install --id Microsoft.VCRedist.2015+.x64 -e"
+    },
+    "vcredistOld": {
+      "title": "{{subject}} needs a newer Visual C++"
+    },
+    "profileMissing": {
+      "title": "The profile was not found"
+    },
+    "profileInvalid": {
+      "title": "The profile is invalid"
+    },
+    "profileCheckFailed": {
+      "title": "{{subject}}: could not compare with the profile"
+    },
+    "overrideInvalid": {
+      "title": "{{subject}}: the overrides file is invalid"
+    },
+    "systemPathNode": {
+      "title": "The system PATH has nvm or another Node",
+      "hint": "It comes before bin\\node\\current. Remove it with {{script}} (Windows asks for administrator)."
+    },
+    "systemPathNvmVars": {
+      "title": "The system environment still has the nvm variables",
+      "hint": "Remove them with {{script}} (Windows asks for administrator)."
+    },
+    "nodeVersionMismatch": {
+      "title": "{{subject}}: the executable reports another version"
+    },
+    "nodeIgnoredFolder": {
+      "title": "bin\\node\\{{subject}} was ignored"
+    },
+    "pnpmIgnoredFolder": {
+      "title": "bin\\pnpm\\{{subject}} was ignored"
+    },
+    "nodeJunctionMissing": {
+      "title": "bin\\node\\current does not exist",
+      "hint": "Choose a version on the Node screen (Use this one)."
+    },
+    "nodeJunctionBroken": {
+      "title": "bin\\node\\current has a problem",
+      "hint": "Choose a version on the Node screen (Use this one)."
+    },
+    "pnpmJunctionMissing": {
+      "title": "bin\\pnpm\\current does not exist",
+      "hint": "Choose a version on the pnpm screen (Use this one)."
+    },
+    "pnpmJunctionBroken": {
+      "title": "bin\\pnpm\\current has a problem",
+      "hint": "Choose a version on the pnpm screen (Use this one)."
+    },
+    "nodePathMissing": {
+      "title": "bin\\node\\current is not in the user PATH",
+      "hint": "Without it, the node and npm commands do not find the active version."
+    },
+    "nodePathShadowed": {
+      "title": "A folder with node.exe comes before bin\\node\\current in the user PATH",
+      "hint": "It comes before the active version."
+    },
+    "nodeNvmLeftover": {
+      "title": "nvm-windows is still here",
+      "hint": "The fix moves the folders to _archive\\nvm and takes out the user variables (nothing is deleted)."
+    },
+    "pnpmPathMissing": {
+      "title": "A pnpm folder is not in the user PATH"
+    },
+    "pnpmEnvMissing": {
+      "title": "{{subject}} is not set",
+      "hint": "Without it, pnpm keeps folders in %LOCALAPPDATA%."
+    },
+    "pnpmEnvOther": {
+      "title": "{{subject}} points to another folder"
+    },
+    "pnpmPathObsolete": {
+      "title": "The user PATH has data\\pnpm, which pnpm no longer uses",
+      "hint": "The global pnpm shortcuts are in data\\pnpm\\bin. Integrate replaces the entry."
+    },
+    "pnpmLegacyPath": {
+      "title": "The user PATH still has the standalone pnpm",
+      "hint": "The fix takes the entry out of the PATH; the folder stays where it is."
+    },
+    "pythonIgnoredFolder": {
+      "title": "bin\\python\\{{subject}} was ignored"
+    },
+    "uvIgnoredFolder": {
+      "title": "bin\\uv\\{{subject}} was ignored"
+    },
+    "pythonJunctionMissing": {
+      "title": "bin\\python\\current does not exist",
+      "hint": "Choose a version on the Python screen (Use this one)."
+    },
+    "pythonJunctionBroken": {
+      "title": "bin\\python\\current has a problem",
+      "hint": "Choose a version on the Python screen (Use this one)."
+    },
+    "uvJunctionMissing": {
+      "title": "bin\\uv\\current does not exist",
+      "hint": "Choose a version on the uv screen (Use this one)."
+    },
+    "uvJunctionBroken": {
+      "title": "bin\\uv\\current has a problem",
+      "hint": "Choose a version on the uv screen (Use this one)."
+    },
+    "pythonLineStale": {
+      "title": "The junction of a Python line does not point to the newest patch",
+      "hint": "The venvs it created would use another version. Integrate fixes the junctions and the registry."
+    },
+    "pythonPathMissing": {
+      "title": "A Python folder is not in the user PATH",
+      "hint": "Without bin\\python\\current and its Scripts, python and pip do not find the active version."
+    },
+    "pythonPathShadowed": {
+      "title": "Another python.exe comes before bin\\python\\current",
+      "hint": "In the system PATH (which comes first) or earlier in the user one: it comes before the active version."
+    },
+    "pythonStoreAlias": {
+      "title": "The Windows python.exe shortcuts come before bin\\python\\current",
+      "hint": "Turn them off in Settings > Apps > Advanced app settings > App execution aliases."
+    },
+    "pythonPipMissing": {
+      "title": "{{subject}} has no pip.exe",
+      "hint": "python -m pip still works; reinstall the version to get the shortcuts."
+    },
+    "pythonEnvMissing": {
+      "title": "{{subject}} is not set",
+      "hint": "Without it, pip keeps the cache and the user packages in AppData."
+    },
+    "pythonEnvOther": {
+      "title": "{{subject}} has another value"
+    },
+    "uvEnvMissing": {
+      "title": "{{subject}} is not set",
+      "hint": "Without it, uv may download Pythons and keep folders in AppData."
+    },
+    "uvPathMissing": {
+      "title": "A uv folder is not in the user PATH"
+    },
+    "pythonRegistryStale": {
+      "title": "The Python registry (PEP 514) does not match the installed versions",
+      "hint": "py.exe and uv find the versions through the registry. Integrate writes it again."
+    },
+    "pythonVenvOnCurrent": {
+      "title": "A venv was created by bin\\python\\current",
+      "hint": "It breaks when the active version changes line. Point it to the junction of the line with wb python venv fix."
+    },
+    "pythonVenvOnPatch": {
+      "title": "A venv uses the folder of a Python patch",
+      "hint": "It breaks when the patch is updated. Point it to the junction of the line with wb python venv fix."
+    },
+    "pythonVenvBroken": {
+      "title": "A venv points to a Python that does not exist",
+      "hint": "Recreate the venv (uv sync, or python -m venv and pip install -r)."
+    },
+    "pythonOtherInstalls": {
+      "title": "There are other Pythons on this PC",
+      "hint": "py.exe and uv may find them too; Workbench does not touch them."
+    },
+    "mysqlVersionMismatch": {
+      "title": "{{subject}}: the executable reports another version"
+    },
+    "mysqlIgnoredFolder": {
+      "title": "bin\\mysql\\{{subject}} was ignored"
+    },
+    "mailpitIgnoredFolder": {
+      "title": "bin\\mailpit\\{{subject}} was ignored"
+    },
+    "mysqlJunctionMissing": {
+      "title": "bin\\mysql\\current does not exist",
+      "hint": "The integration creates the junction to the newest version."
+    },
+    "mailpitJunctionMissing": {
+      "title": "bin\\mailpit\\current does not exist",
+      "hint": "The integration creates the junction to the newest version."
+    },
+    "mysqlJunctionBroken": {
+      "title": "The current junction does not point to an installed version",
+      "hint": "Choose a version (Use this one)."
+    },
+    "mysqlPathMissing": {
+      "title": "The user PATH does not have the Workbench MySQL clients",
+      "hint": "Without it, mysql and mysqldump in the terminals are others (scoop's, for example)."
+    },
+    "mysqlPathShadowed": {
+      "title": "Another mysql.exe comes before the Workbench MySQL in the user PATH",
+      "hint": "The terminals use that other one. Take the entry out of the PATH, or put the Workbench one before it."
+    },
+    "postgresJunctionMissing": {
+      "title": "bin\\postgresql\\current does not exist",
+      "hint": "The integration creates the junction to the newest version."
+    },
+    "postgresJunctionBroken": {
+      "title": "The PostgreSQL junction does not point to an installed version",
+      "hint": "Choose a version (Use this one)."
+    },
+    "postgresPathMissing": {
+      "title": "The user PATH does not have the Workbench PostgreSQL clients",
+      "hint": "Without it, psql and pg_dump in the terminals are others (the PostgreSQL 17 ones)."
+    },
+    "postgresPathShadowed": {
+      "title": "Another psql.exe comes before the Workbench PostgreSQL in the PATH",
+      "hint": "The terminals use that other one. An entry of the system PATH comes before all the user ones."
+    },
+    "postgresNotInitialized": {
+      "title": "PostgreSQL has no cluster yet",
+      "hint": "Create the cluster on the PostgreSQL screen (with the postgres password); the PostgreSQL 17 data comes later, through the migration."
+    },
+    "postgresPortConflict": {
+      "title": "The port of the Workbench PostgreSQL is taken",
+      "hint": "While the Windows service is on 5432, use another port on the PostgreSQL screen (5433)."
+    },
+    "postgresNotMigrated": {
+      "title": "The Windows PostgreSQL still has data outside Workbench",
+      "hint": "In your terminal: wb postgres migrate dump --from-port 5432 --apply, then wb postgres migrate restore."
+    },
+    "postgresWindowsServiceAuto": {
+      "title": "The migration was checked, and the Windows PostgreSQL still starts with Windows",
+      "hint": "Run wb admin run pg-service --apply: manual start and stopped, nothing uninstalled."
+    },
+    "mysqlDatadirMissing": {
+      "title": "MySQL has no data yet",
+      "hint": "Copy the Laragon data (MySQL screen, \"Copy from Laragon…\") or create an empty folder."
+    },
+    "mysqlDataNewer": {
+      "title": "The data was already used by MySQL {{subject}}, newer than the active one",
+      "hint": "An older MySQL does not open upgraded data. Use that version or a newer one."
+    },
+    "mysqlUncleanShutdown": {
+      "title": "The last MySQL shutdown was not clean",
+      "hint": "InnoDB recovers on its own the next time MySQL starts; the committed data is kept."
+    },
+    "laragonMysqlEnabled": {
+      "title": "Laragon's \"Start All\" still starts its MySQL",
+      "hint": "The Laragon data stopped on the day of the copy. In Laragon: Preferences ▸ Services & Ports, uncheck MySQL."
+    },
+    "mysqlConfigOutdated": {
+      "title": "my.ini is different from what Workbench generates",
+      "hint": "wb mysql config shows the diff; wb mysql config --apply writes the generated one, with a backup."
+    },
+    "mysqlPortConflict": {
+      "title": "Another process uses the MySQL port"
+    },
+    "mailpitPortConflict": {
+      "title": "Another process uses a Mailpit port"
+    },
+    "phpSmtpNotMailpit": {
+      "title": "PHP mail() sends to {{subject}}, not to Mailpit",
+      "hint": "Set SMTP and smtp_port in the PHP profile (E-mail group) and save for every version."
+    },
+    "nginxNotInstalled": {
+      "title": "There are sites defined, but Nginx is not installed",
+      "hint": "Install Nginx on the Nginx screen."
+    },
+    "nginxJunctionMissing": {
+      "title": "bin\\nginx\\current does not exist",
+      "hint": "The integration creates the junction to the newest version."
+    },
+    "nginxJunctionBroken": {
+      "title": "The Nginx junction does not point to an installed version",
+      "hint": "Choose a version (Use this one) on the Nginx screen."
+    },
+    "webPortConflict": {
+      "title": "Another program uses port 80 or 443"
+    },
+    "phpCgiPortConflict": {
+      "title": "Another program uses the port of a PHP group"
+    },
+    "nginxConfigOutdated": {
+      "title": "The Nginx configuration is not the same as the sites'",
+      "hint": "It is applied when Nginx starts; with it running, use Apply and reload on the Nginx screen."
+    },
+    "dnsDisabled": {
+      "title": "The DNS of the local domains is off",
+      "hint": "Only the hosts names resolve outside the browser, without subdomains. Turn it on in Domains and HTTPS ▸ DNS."
+    },
+    "dnsAddressInvalid": {
+      "title": "The DNS address does not work"
+    },
+    "dnsNotResponding": {
+      "title": "Nothing answers on {{subject}}",
+      "hint": "The DNS is part of the tray: with Workbench open it answers. See Domains and HTTPS ▸ DNS."
+    },
+    "dnsPortConflict": {
+      "title": "Another program is on the DNS address ({{subject}})"
+    },
+    "dnsNrptMissing": {
+      "title": "Windows does not send {{subject}} to the Workbench DNS",
+      "hint": "In Domains and HTTPS ▸ DNS, copy the command of the rule (NRPT) and run it once in an elevated PowerShell."
+    },
+    "dnsNrptOtherServer": {
+      "title": "The Windows rule sends the local names to another address"
+    },
+    "dnsNrptGpo": {
+      "title": "A group policy has NRPT rules",
+      "hint": "While it exists, Windows ignores the local Workbench rule."
+    },
+    "dnsNrptPort": {
+      "title": "The DNS is not on port 53",
+      "hint": "The Windows rule only reaches 53: wb dns config --port 53 --apply."
+    },
+    "dnsWindowsResolveFailed": {
+      "title": "Windows does not resolve {{subject}} to the loopback"
+    },
+    "phpCaBundleMissing": {
+      "title": "The PHP profile points to the bundle with the CA, which does not exist",
+      "hint": "Without it, every PHP HTTPS call fails. In Domains and HTTPS ▸ HTTPS, use Rewrite (it needs etc\\ssl\\cacert.pem)."
+    },
+    "phpCaBundleOutdated": {
+      "title": "The PHP bundle is behind cacert.pem or the CA",
+      "hint": "In Domains and HTTPS ▸ HTTPS, use Rewrite."
+    },
+    "phpCaProfileOld": {
+      "title": "PHP does not trust the sites over HTTPS yet",
+      "hint": "Run wb php profile ca-bundle on --all (shows the diff of each php.ini; --apply writes, with a backup)."
+    },
+    "nodeCaEnvMissing": {
+      "title": "Node does not trust the sites over HTTPS yet",
+      "hint": "The integration sets NODE_EXTRA_CA_CERTS (with a backup)."
+    },
+    "nodeCaEnvOther": {
+      "title": "NODE_EXTRA_CA_CERTS points to another file"
+    },
+    "hostsNamesMissing": {
+      "title": "Site names are missing from the hosts file",
+      "hint": "With the Workbench DNS, hosts is only the reserve. To update it: Domains and HTTPS ▸ hosts file, copy the command and run it in an elevated PowerShell."
+    },
+    "hostsBlockMissing": {
+      "title": "The names are in hosts, but outside the Workbench block (they come from Laragon)",
+      "hint": "Run the hosts script (Domains and HTTPS screen) so Workbench has its own block before Laragon goes."
+    },
+    "hostsWritable": {
+      "title": "Any program of yours can change the hosts file",
+      "hint": "Laragon gave that permission. After turning it off: wb admin run hosts --restore-acl --apply."
+    },
+    "sslCaMissing": {
+      "title": "There is no local CA yet: the sites open only over HTTP",
+      "hint": "Create the CA in Domains and HTTPS ▸ HTTPS."
+    },
+    "sslCaForeign": {
+      "title": "The CA {{subject}} is from another PC or user",
+      "hint": "Its key does not open here. Create a new one in Domains and HTTPS ▸ HTTPS (the sites get new certificates)."
+    },
+    "sslCaNotTrusted": {
+      "title": "Windows does not trust the Workbench CA yet",
+      "hint": "The browsers warn. In Domains and HTTPS ▸ HTTPS, use Trust (Windows asks first)."
+    },
+    "sslCaExpiring": {
+      "title": "The local CA is close to expiring"
+    },
+    "sslCertMissing": {
+      "title": "{{subject}}: no certificate yet",
+      "hint": "It is created when the configuration is applied."
+    },
+    "sslCertExpiring": {
+      "title": "{{subject}}: the certificate expires soon",
+      "hint": "It is renewed on its own on the next apply."
+    },
+    "sslCertExpired": {
+      "title": "{{subject}}: the certificate expired",
+      "hint": "Use Renew certificates in Domains and HTTPS ▸ HTTPS."
+    },
+    "sslCertNames": {
+      "title": "{{subject}}: the certificate does not have every domain",
+      "hint": "It is renewed on the next apply."
+    },
+    "sslCertOtherCa": {
+      "title": "{{subject}}: the certificate is from another CA",
+      "hint": "Use Renew certificates in Domains and HTTPS ▸ HTTPS."
+    },
+    "shareCloudflaredUnsigned": {
+      "title": "{{subject}}: cloudflared does not have the Cloudflare signature",
+      "hint": "Remove this version and install it again (Sites ▸ Tunnel). Share does not use a program without the signature."
+    },
+    "shareDown": {
+      "title": "{{subject}}: the tunnel dropped, and the link no longer opens",
+      "hint": "Share again on the Sites screen (the link will be another one)."
+    },
+    "newProjectStopped": {
+      "title": "{{subject}}: the New project stopped halfway",
+      "hint": "{{message}} Resume or discard it on the New project screen."
+    },
+    "siteRootMissing": {
+      "title": "{{subject}}: the site folder does not exist"
+    },
+    "sitePhpMissing": {
+      "title": "{{subject}}: the site's PHP version is not installed"
+    },
+    "sitePhpMismatch": {
+      "title": "{{subject}}: composer.json asks for another PHP"
+    },
+    "siteDomainDuplicate": {
+      "title": "{{subject}}: a domain already belongs to another site"
+    },
+    "siteBadName": {
+      "title": "{{subject}}: the folder name does not work as a domain",
+      "hint": "Only lowercase letters, digits, - and _."
+    },
+    "webLaragonNginx": {
+      "title": "Laragon still starts its Nginx when it opens",
+      "hint": "Keep Laragon closed: when it starts or stops, it also takes down any mysqld and rewrites its lines in hosts."
+    },
+    "overrideOrphan": {
+      "title": "Overrides file with no version in bin\\php",
+      "hint": "It is not used. It can go to _archive or to the Recycle Bin by hand."
+    },
+    "pythonHomeSet": {
+      "titleSystem": "{{name}} is set in the system environment",
+      "titleUser": "{{name}} is set in the user environment",
+      "hint": "It makes every Python read another library folder. Remove the variable."
+    },
+    "elevated": "Remove it with {{script}} (Windows asks for administrator).",
+    "choose": "Choose a version on the PHP screen (Use this one).",
+    "composerUnmanaged": {
+      "title": "composer.phar is a loose file: Workbench does not manage its version",
+      "hint": "Moving it keeps the same file and adds versions, updates and the LTS line."
+    },
+    "composerCurrentMissing": {
+      "title": "Composer versions are installed, but none is active"
+    },
+    "composerCurrentBroken": {
+      "title": "The Composer junction does not point to a version",
+      "hint": "Choose a version in the Composer page, or run: wb composer use <version> --apply"
+    },
+    "composerLauncherOther": {
+      "title": "The composer launchers are not Workbench's: they do not refuse self-update",
+      "hint": "Choosing a version again writes them (the old ones are saved first)."
+    },
+    "composerModified": {
+      "title": "The composer.phar of {{subject}} is not the one that was verified",
+      "hint": "It was changed after the download (a self-update, for example). Use another version, then remove this one and install it again."
+    },
+    "systemPathGit": {
+      "title": "The system PATH has the Git of the system",
+      "hint": "It comes before bin\\git\\current\\cmd. Take it out of the system PATH with {{script}} (Windows asks for administrator). The program stays installed."
+    },
+    "userPathMissingGit": {
+      "title": "bin\\git\\current\\cmd is not in the user PATH",
+      "hint": "Without it, a terminal does not find the Git of Workbench."
+    },
+    "gitCurrentMissing": {
+      "title": "The bin\\git\\current junction is missing"
+    },
+    "gitCurrentBroken": {
+      "title": "bin\\git\\current does not work",
+      "hint": "Run wb integrate --apply, or update Git in the Git page."
+    },
+    "gitSystemConfigMissing": {
+      "title": "The Git of Workbench does not include the settings of Workbench",
+      "hint": "Run wb git repair --apply: it writes the [include] and etc\\git\\gitconfig, with the diff shown first."
+    },
+    "gitUpdateAvailable": {
+      "title": "Git {{version}} is available",
+      "hint": "Update it in the Git page, or with wb git update --apply."
+    },
+    "gitIdentityMissing": {
+      "title": "Git has no user.name or user.email",
+      "hint": "Without them, commits have no author. Set them in the Git page."
+    },
+    "gitSshAgentOff": {
+      "title": "Git uses the OpenSSH of Windows, but its ssh-agent is not running",
+      "hint": "Run wb admin run ssh-agent --apply, or turn the option off in the Git page."
+    },
+    "yarnIgnoredFolder": {
+      "title": "bin\\yarn\\{{subject}} was ignored"
+    },
+    "bunIgnoredFolder": {
+      "title": "bin\\bun\\{{subject}} was ignored"
+    },
+    "denoIgnoredFolder": {
+      "title": "bin\\deno\\{{subject}} was ignored"
+    },
+    "toolJunctionMissing": {
+      "title": "bin\\{{tool}}\\current does not exist",
+      "hint": "Choose a version on the {{tool}} screen (Use this one)."
+    },
+    "toolJunctionBroken": {
+      "title": "bin\\{{tool}}\\current has a problem",
+      "hint": "Choose a version on the {{tool}} screen (Use this one)."
+    },
+    "toolPathMissing": {
+      "title": "A {{tool}} folder is not in the user PATH"
+    },
+    "runtimeEnvMissing": {
+      "title": "{{subject}} is not set",
+      "hint": "Without it, the tool keeps its folders in the profile."
+    },
+    "runtimeModified": {
+      "title": "{{subject}}: the program is not the one that was installed",
+      "hint": "Probably its own upgrade. Use another version, then remove this one and install it again (wb {{tool}} use, remove, install)."
+    },
+    "yarnLauncherMissing": {
+      "title": "The Yarn launchers are missing",
+      "hint": "Integrate writes yarn.cmd, yarnpkg.cmd and yarn in bin\\yarn."
+    },
+    "yarnLauncherOther": {
+      "title": "A Yarn launcher was not written by Workbench",
+      "hint": "It may not pick the Yarn of each project. Integrate writes it again, with a backup of the old one."
+    },
+    "yarnAppdataLeftover": {
+      "title": "The user PATH has the global folder of the Yarn of the system",
+      "hint": "It stays as it is (it is outside Workbench). The Yarn globals of Workbench are in data\\yarn\\bin."
+    },
+    "nodeCorepackShims": {
+      "title": "{{subject}} has the shims of corepack enable",
+      "hint": "Workbench never creates them, and its own Yarn and pnpm come first in the PATH."
+    },
+    "nodeManagerMissing": {
+      "title": "The default package manager ({{subject}}) is not installed",
+      "hint": "Automatic is used meanwhile. Choose another one on the Node screen, or install it again."
+    },
+    "nodeScriptsBlocked": {
+      "title": "PowerShell does not run npm (execution policy {{subject}})",
+      "hint": "Windows blocks npm.ps1 and the .ps1 of the global packages. The terminals Workbench opens already run them; for the others, run this in PowerShell, without administrator: {{command}}"
+    },
+    "systemPathYarn": {
+      "title": "The system PATH has the Yarn of the system",
+      "hint": "It comes before bin\\yarn. Take it out of the system PATH with {{script}} (Windows asks for administrator). The program stays installed."
+    },
+    "javaIgnoredFolder": {
+      "title": "bin\\java\\{{subject}} was ignored"
+    },
+    "systemPathJava": {
+      "title": "The system PATH has a Java of the system",
+      "hint": "It comes before bin\\java\\current\\bin. Take it out with {{script}} (Windows asks for administrator). The program stays installed."
+    },
+    "javaHomeMissing": {
+      "title": "JAVA_HOME is not set",
+      "hint": "Integrate points it at the JDK of Workbench."
+    },
+    "javaHomeOther": {
+      "title": "The user JAVA_HOME is another JDK",
+      "hint": "To switch: wb integrate --replace JAVA_HOME --apply."
+    },
+    "javaSystemHome": {
+      "title": "The system has a JAVA_HOME too",
+      "hint": "The one of the user wins. To remove the system one, use {{script}} (Windows asks for administrator)."
+    },
+    "javaOptionsSet": {
+      "title": "{{subject}} is set",
+      "hint": "Every Java program reads it and says so (Picked up…). Remove it if you do not need it."
+    },
+    "javaDaemonStale": {
+      "title": "Java processes of {{subject}} are running, and it is not the active JDK",
+      "hint": "A Gradle daemon keeps its JDK until it stops: gradlew --stop."
+    },
+    "androidHomeMissing": {
+      "title": "{{subject}} is an Android app and ANDROID_HOME is not set",
+      "hint": "Point it at the Android SDK folder (usually C:\\Android\\Sdk)."
+    },
+    "androidHomeInvalid": {
+      "title": "ANDROID_HOME is not an Android SDK",
+      "hint": "The folder has no platform-tools nor platforms."
+    },
+    "androidSdkRootDiffers": {
+      "title": "ANDROID_SDK_ROOT and ANDROID_HOME differ",
+      "hint": "Remove ANDROID_SDK_ROOT (the old name) or make them equal."
+    },
+    "androidAdbPath": {
+      "title": "The adb of the Android SDK is not the one in the PATH",
+      "hint": "Put the platform-tools folder of the SDK in the PATH."
+    },
+    "androidCmdlineTools": {
+      "title": "The Android SDK has no cmdline-tools",
+      "hint": "Install the cmdline-tools (latest) if you need them."
+    },
+    "phpSqliteOff": {
+      "title": "{{subject}}: pdo_sqlite or sqlite3 is turned off",
+      "hint": "Turn on both extensions in the PHP profile or in the Extensions of the version."
+    },
+    "phpSqliteDllMissing": {
+      "title": "{{subject}}: a SQLite DLL is missing in the ext folder"
+    },
+    "sqliteSystemShadowed": {
+      "title": "In a new terminal, another sqlite3 comes first",
+      "hint": "It is in the system PATH and stays as it is. Workbench runs its own by the full path."
+    },
+    "conflictWindowsService": {
+      "title": "The Windows service {{name}} can take the ports of the Workbench",
+      "hint": "In an elevated PowerShell, in the folder of the Workbench repository, {{command}} -Apply sets it to manual and stops it. Without -Apply it only shows the plan. Nothing is uninstalled."
+    },
+    "conflictWindowsServiceManual": {
+      "title": "The Windows service {{name}} is installed (manual, stopped)"
+    },
+    "conflictLaragonRunning": {
+      "title": "Laragon is open",
+      "hint": "It starts its own Nginx and MySQL. Close it (Quit) before starting the services of the Workbench."
+    },
+    "conflictLaragonAutostart": {
+      "title": "Laragon still starts with Windows",
+      "hint": "Turn it off in Preferences > General, in Laragon."
+    },
+    "conflictChocolatey": {
+      "title": "Chocolatey puts programs before the Workbench"
+    },
+    "conflictChocolateyNote": {
+      "title": "Chocolatey is on this PC"
+    },
+    "conflictScoop": {
+      "title": "Scoop puts programs before the Workbench"
+    },
+    "conflictScoopNote": {
+      "title": "Scoop is on this PC"
+    },
+    "conflictPackageManager": {
+      "hint": "Remove the program through it, or take that folder out of the PATH."
+    },
+    "conflictPortReserved": {
+      "title": "Windows has reserved port {{port}}",
+      "hint": "The port is free but refused: a range of Hyper-V or WinNAT. Check with netsh int ipv4 show excludedportrange protocol=tcp; in an elevated PowerShell, net stop winnat; net start winnat usually frees it."
+    },
+    "conflictPathShadowed": {
+      "title": "Another program comes before the Workbench in the PATH",
+      "hint": "Take that folder out of the PATH, or use the terminal hook."
+    },
+    "copyCommand": "Copy the command",
+    "resolve": "Resolve…",
+    "rootMoved": {
+      "title": "The Workbench folder was moved",
+      "hint": "The files, the junctions and your PATH still point at the old folder."
+    },
+    "rootCopied": {
+      "title": "This root is a copy of another",
+      "hint": "The files and junctions still point at the original. Repairing fixes this copy only; the integration stays with the other one until you switch it."
+    },
+    "rootOtherPc": {
+      "title": "This root comes from another PC or user",
+      "hint": "The CA, the database passwords and the DNS rule belong there."
+    },
+    "rootNotIntegrated": {
+      "title": "This root is not the integrated one",
+      "hint": "The user PATH and variables point at {{root}}. Terminals use that one; switch the integration to use this one."
+    }
+  },
+  "page": {
+    "nothing": "Nothing to fix.",
+    "notes": "Notes",
+    "checking": "Checking…",
+    "allGood": "All good: the settings Workbench needs are in order.",
+    "errors_one": "{{count}} check with an error",
+    "errors_other": "{{count}} checks with an error",
+    "warnings_one": "{{count}} with a warning",
+    "warnings_other": "{{count}} with a warning",
+    "again": "Check again",
+    "failed": "The diagnosis failed.",
+    "cli": "The same checks as <code>wb doctor</code>."
+  },
+  "dialog": {
+    "title": {
+      "addCurrentToUserPath": "Add to the user PATH",
+      "integrate": "Integrate this PC with Workbench",
+      "migrateNvm": "Take nvm-windows off this PC",
+      "migrateLayout": "Move the folders to the new place",
+      "migrateComposer": "Move composer.phar to a managed version",
+      "repairGit": "Settings of Workbench for Git",
+      "repairRoot": "Repair the integration",
+      "integrateRootHere": "Switch the integration to this root"
+    },
+    "blocked": "It cannot be done yet:",
+    "userVars": "User variables:",
+    "becomes": "becomes <code>{{value}}</code>",
+    "layout": {
+      "conflicts": "{{list}}. Move one of them out of the way by hand.",
+      "both": "{{from}} and {{to}} both exist",
+      "moves": "They move (nothing is deleted):",
+      "temp_one": "{{count}} PHP temporary file goes from tmp to tmp\\php (the ones in use stay).",
+      "temp_other": "{{count}} PHP temporary files go from tmp to tmp\\php (the ones in use stay).",
+      "npmrc": "The npm cache changes in:",
+      "kept": "They stay as you left them in the profile:",
+      "keptItem": "{{key}} = {{value}} (the new default is {{default}})",
+      "profile": "PHP profile:",
+      "profileJson": "The profile.json"
+    },
+    "migrate": {
+      "moves": "They go to <code>{{dir}}</code> (nothing is deleted):",
+      "link": "the link itself",
+      "vars": "They leave the user environment:",
+      "path": "They leave the user PATH (the other entries stay the same and in the same order):",
+      "pnpmKept": "The standalone pnpm ({{path}}) stays in the PATH until the Workbench pnpm is installed.",
+      "system": "In the system: {{list}}. First run {{script}} (Windows asks for administrator)."
+    },
+    "path": {
+      "keyKept": "{{key}}, Path value ({{kind}}, the type is kept)",
+      "keyNew": "{{key}}, Path value (it does not exist; it will be created as REG_EXPAND_SZ)",
+      "done": "User PATH: it already has the Workbench entries.",
+      "added": "They go at the start of the user PATH:",
+      "inPlace": "replaced in place"
+    },
+    "integrate": {
+      "oldComposer": "old Composer",
+      "varOk": "already right",
+      "varMoves": "changes from <code>{{from}}</code> (the old place) to <code>{{to}}</code>",
+      "varOther": "today it is <code>{{value}}</code> (it only changes with the box below)",
+      "replaceVars": "Replace {{list}} with the Workbench values",
+      "toolJunction": "Junction <code>{{link}}</code>: it does not exist and will be created for <code>{{version}}</code>.",
+      "yarnLaunchers": "The <code>yarn.cmd</code>, <code>yarnpkg.cmd</code> and <code>yarn</code> launchers will be written in <code>bin\\yarn</code>.",
+      "homeBecomes": "becomes <code>{{value}}</code>.",
+      "homeOk": "already right.",
+      "homeOther": "today it is <code>{{value}}</code>. It is only replaced if you check the box below.",
+      "replaceHome": "Replace with <code>{{value}}</code>",
+      "alsoVars": "(and also {{list}})",
+      "junction": "Junction <code>{{link}}</code>:",
+      "junctionPresent": "already exists ({{version}}).",
+      "junctionCreate": "does not exist and will be created for the chosen version:",
+      "junctionNoBuilds": "does not exist, and there are no versions in bin\\php to create it.",
+      "junctionBroken": "has a problem and is not fixed here (see the junction in the diagnosis).",
+      "systemTitle": "The system PATH also has:",
+      "system": "{{list}}. Workbench never changes the system PATH: remove it with {{script}} (Windows asks for administrator).",
+      "nvmScript": "{{script}} (nvm)"
+    },
+    "noop": "Nothing to do: it is already right.",
+    "backupBefore": "Before writing, the current values go to a backup in <code>{{dir}}</code>.",
+    "ready": "Done.",
+    "description": "Check what will change. Nothing is written before Apply.",
+    "planning": "Building the plan…",
+    "planFailed": "Could not build the plan.",
+    "failed": "The fix failed.",
+    "applied": "Applied.",
+    "backupDone": "Backup in <code>{{dir}}</code>. Terminals opened from now on already see the change.",
+    "nothingWritten": "Nothing needed to be written.",
+    "apply": "Apply",
+    "composer": {
+      "intro": "The loose composer.phar (Composer {{version}}) becomes a version managed by Workbench.",
+      "sha": "SHA-256 <code>{{sha}}</code>, the same one getcomposer.org publishes for this version.",
+      "moves": "<code>{{from}}</code> moves to <code>{{to}}</code>.",
+      "launchers_one": "{{count}} launcher is replaced by Workbench's, which refuses self-update; the old one is saved first.",
+      "launchers_other": "{{count}} launchers are replaced by Workbench's, which refuse self-update; the old ones are saved first.",
+      "nothing": "Nothing is downloaded or deleted. To undo it: wb composer migrate --undo <backup folder>."
+    },
+    "repairGit": {
+      "file": "<code>{{path}}</code> is written with the choices of the Git for Windows installer (kept outside the Git folder):",
+      "theFile": "the file",
+      "include": "The <code>etc\\gitconfig</code> of <code>{{dir}}</code> gets an <code>[include]</code> pointing at it."
+    },
+    "root": {
+      "running": "Stop the services first: {{list}}.",
+      "from": "From {{from}} to {{to}}.",
+      "links": "Junctions:",
+      "pips": "pip launchers written again in:",
+      "autostart": "Start with Windows will open this root.",
+      "pep514": "Python in the registry: {{list}}.",
+      "profile": "PowerShell profile (the Workbench block):",
+      "left": "Left for you",
+      "followup": {
+        "junctionFolder": "{{subject}} is a folder, not a junction: rename it and activate the version again.",
+        "junctionTarget": "{{subject}} points at a folder that is not in this root.",
+        "nodeModules": "{{subject}}: node_modules links into the old folder; run the install again.",
+        "uvTool": "uv tool {{subject}}: uv tool install --reinstall {{subject}}",
+        "pnpmGlobals": "pnpm global packages: install them again (pnpm add -g).",
+        "pythonScript": "{{subject}} names the old folder: install its package again.",
+        "venvs": "Python virtual environments: see Diagnostics.",
+        "otherPc": "Create the CA again, type the database passwords and redo the DNS and VC++."
+      }
+    }
+  },
+  "admin": {
+    "title": "Run as administrator",
+    "description": "This is what would change. Nothing is written yet.",
+    "planning": "Reading what would change…",
+    "planFailed": "Could not read what would change.",
+    "stopped": "The script stopped: there is nothing to apply.",
+    "apply": "Apply",
+    "ran": "What the script did.",
+    "done": "Applied.",
+    "failed": "It did not work. Read the output.",
+    "refused": "The request to Windows was refused; nothing changed."
+  }
+}

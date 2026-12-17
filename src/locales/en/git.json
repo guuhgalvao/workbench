@@ -1,0 +1,115 @@
+{
+  "none": {
+    "title": "Workbench has no Git of its own",
+    "text": "Install the newest Git for Windows below. It brings Bash, git-lfs, the Git Credential Manager and OpenSSH, and Workbench keeps it up to date."
+  },
+  "update": {
+    "title": "Updates",
+    "available": "Git {{version}} is available. The update installs it next to this one, switches to it and moves the old one to the Recycle Bin.",
+    "upToDate": "This is the newest Git for Windows Workbench knows of.",
+    "check": "Check for updates",
+    "failed": "Could not check for updates"
+  },
+  "integrated": "Git is in this PC's PATH.",
+  "testProfile": "This is a test profile: the Git config, the ignore file and the SSH keys below are in a folder of the test, not in your user folder.",
+  "user": {
+    "failed": "Could not read the Git config"
+  },
+  "origin": {
+    "global": "your .gitconfig",
+    "workbench": "default of Workbench",
+    "other": "Git's own",
+    "none": "not set"
+  },
+  "plan": {
+    "description": "Review what changes. A dated copy of the file is saved before it is replaced, and secrets in it are hidden here.",
+    "confirm": "Write",
+    "planning": "Planning the change…",
+    "file": "File: <code>{{path}}</code>",
+    "backup": "Backup before writing: <code>{{dir}}</code>",
+    "failed": "Could not write the file",
+    "done": "Done. The file was written."
+  },
+  "settings": {
+    "title": "Settings of Workbench for Git",
+    "missing": "The Git of Workbench is not using the settings of Workbench yet",
+    "missingHint": "They are the choices of the Git for Windows installer (line endings, editor, default branch, credential manager, Windows certificates), kept outside the Git folder so an update does not lose them.",
+    "review": "Review and write…"
+  },
+  "config": {
+    "save": "Save",
+    "useDefault": "Use the default of Workbench"
+  },
+  "identity": {
+    "title": "Identity",
+    "missing": "Git has no name or e-mail: commits would not have an author.",
+    "name": "Name",
+    "nameHint": "user.name, in the commits you make",
+    "email": "E-mail",
+    "emailHint": "user.email, in the commits you make"
+  },
+  "defaults": {
+    "title": "Defaults",
+    "branch": "Default branch",
+    "branchHint": "init.defaultBranch, the first branch of a new repository (main is the usual one)",
+    "autocrlf": "Line endings",
+    "autocrlfHint": "core.autocrlf: true turns LF into CRLF in the folder, input only fixes CRLF on commit, false leaves the lines alone",
+    "editor": "Editor",
+    "editorHint": "core.editor, for commit messages and rebases (code --wait opens VS Code)",
+    "pullRebase": "Pull with rebase",
+    "pullRebaseHint": "pull.rebase: true rebases your commits on the pulled ones instead of merging"
+  },
+  "credentials": {
+    "title": "Credentials",
+    "helper": "Credential helper",
+    "helperIs": "{{name}}: logins are kept in the Windows Credential Manager, outside the Git folder (shown only, not edited here)",
+    "none": "None: Git asks for the login every time",
+    "ssl": "Certificates",
+    "sslIs": "http.sslBackend is {{name}}: Git trusts the Windows certificate store, where the CA of Workbench is"
+  },
+  "signing": {
+    "title": "Signing commits",
+    "sign": "Sign commits with an SSH key",
+    "signHint": "gpg.format = ssh, user.signingKey and commit.gpgSign, written together",
+    "key": "Key used to sign",
+    "needKey": "Generate an SSH key below to sign commits with it."
+  },
+  "ssh": {
+    "title": "SSH keys",
+    "none": "There are no SSH keys in your .ssh folder.",
+    "noPrivate": "no private key here",
+    "copy": "Copy the public key",
+    "copied": "Copied",
+    "copyFailed": "Could not copy the public key",
+    "addAgent": "Add to the agent",
+    "addFailed": "Could not add the key to the agent",
+    "new": "Generate a new key",
+    "newHint": "An ed25519 key made by ssh-keygen. Existing keys are never overwritten.",
+    "newButton": "Generate…",
+    "newTitle": "New SSH key",
+    "newDescription": "ssh-keygen opens in a console window of its own and asks for a passphrase there.",
+    "fileName": "File name in .ssh",
+    "comment": "Comment (usually your e-mail)",
+    "exists": "A key with this name already exists. Choose another one.",
+    "passphrase": "The passphrase is typed only in that console: it never passes through Workbench.",
+    "waitConsole": "Waiting for ssh-keygen… finish in the console window that opened.",
+    "generate": "Generate",
+    "generated": "The key was generated.",
+    "notGenerated": "The key was not generated (the console was closed or the passphrases did not match).",
+    "failed": "Could not generate the key",
+    "openFolder": "Open the .ssh folder",
+    "windows": "Use the OpenSSH of Windows",
+    "windowsHint": "core.sshCommand points at the ssh of Windows, so Git uses the ssh-agent service (keys added once, until you sign out)",
+    "agentOff": "The ssh-agent service of Windows is not running",
+    "agentOffHint": "It is turned off by default. Run <code>{{script}}</code> (Windows asks for administrator), or turn the option above off."
+  },
+  "ignore": {
+    "title": "Global ignore file",
+    "file": "Patterns every repository ignores",
+    "placeholder": "pattern, e.g. .idea/",
+    "add": "Add a pattern",
+    "addButton": "Add",
+    "remove": "Remove {{pattern}}",
+    "removeTitle": "Remove a pattern"
+  }
+}

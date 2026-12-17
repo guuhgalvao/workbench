@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "root": "C:/workbench",
+  "build": {
+    "threadSafety": "nts",
+    "arch": "x64"
+  },
+  "paths": {
+    "extension_dir": "{versionDir}/ext",
+    "error_log": "{root}/data/logs/php_errors.log",
+    "session.save_path": "{root}/tmp/php",
+    "upload_tmp_dir": "{root}/tmp/php",
+    "sys_temp_dir": "{root}/tmp/php",
+    "curl.cainfo": "{root}/etc/ssl/cacert-workbench.pem",
+    "openssl.cafile": "{root}/etc/ssl/cacert-workbench.pem"
+  },
+  "extensions": [
+    "curl",
+    "fileinfo",
+    "gd",
+    "intl",
+    "mbstring",
+    "exif",
+    "mysqli",
+    "openssl",
+    "pdo_mysql",
+    "pdo_pgsql",
+    "pdo_sqlite",
+    "pgsql",
+    "sodium",
+    "sqlite3",
+    "xsl",
+    "zip"
+  ],
+  "extensionNameByVersion": {
+    "gd": { "<8.0": "gd2" }
+  },
+  "zendExtensions": [
+    { "name": "opcache", "builtInFrom": "8.5", "note": "From PHP 8.5 on, OPcache is compiled in: do NOT add zend_extension=opcache." }
+  ],
+  "pecl": [
+    {
+      "name": "msgpack",
+      "version": "3.0.1",
+      "urlTemplate": "https://downloads.php.net/~windows/pecl/releases/msgpack/{peclVersion}/php_msgpack-{peclVersion}-{phpMinor}-{ts}-{compiler}-{arch}.zip"
+    }
+  ],
+  "settings": {
+    "memory_limit": "2048M",
+    "upload_max_filesize": "2G",
+    "post_max_size": "2G",
+    "max_execution_time": "36000",
+    "max_input_time": "600",
+    "max_input_vars": "5000",
+    "session.gc_maxlifetime": "36000",
+    "date.timezone": "America/Sao_Paulo",
+    "display_errors": "On",
+    "display_startup_errors": "On",
+    "log_errors": "On",
+    "error_reporting": "E_ALL",
+    "zend.assertions": "1",
+    "opcache.enable": "1",
+    "opcache.enable_cli": "0",
+    "opcache.validate_timestamps": "1",
+    "opcache.revalidate_freq": "0",
+    "opcache.memory_consumption": "256",
+    "opcache.max_accelerated_files": "20000",
+    "SMTP": "127.0.0.1",
+    "smtp_port": "1025"
+  },
+  "commentOut": [
+    "sendmail_path"
+  ],
+  "iniBase": "php.ini-development"
+}

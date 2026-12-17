@@ -1,0 +1,41 @@
+{
+  "yes": "yes",
+  "no": "no",
+  "none": "none",
+  "builds": "Android and Gradle builds",
+  "home": {
+    "title": "JAVA_HOME",
+    "used": "What Gradle uses",
+    "notSet": "JAVA_HOME is not set",
+    "system": "System JAVA_HOME",
+    "userWins": "The one of the user wins over the system one.",
+    "systemPath": "The system PATH has a Java that comes before Workbench",
+    "openDoctor": "See in the Doctor",
+    "ours": "of Workbench",
+    "other": "another JDK",
+    "noJava": "no java.exe in that folder",
+    "unknownVersion": "unknown version"
+  },
+  "android": {
+    "title": "Android SDK",
+    "readOnly": "Read only: Workbench does not install or move the SDK.",
+    "notSet": "ANDROID_HOME is not set",
+    "notSetText": "Android builds need it.",
+    "invalid": "The folder is not an Android SDK",
+    "homeUser": "ANDROID_HOME (user)",
+    "homeSystem": "ANDROID_HOME (system)",
+    "adb": "Present: {{present}} · adb in the PATH: {{path}}"
+  },
+  "gradle": {
+    "title": "Gradle",
+    "readOnly": "Read only: the Gradle folder stays where it is.",
+    "default": "User folder (default)",
+    "dists": "Downloaded distributions",
+    "sizes": "Space",
+    "sizesText": "Measuring can take a while.",
+    "measure": "Measure",
+    "measuring": "Measuring…",
+    "running": "Java running"
+  },
+  "integrated": "JAVA_HOME and bin\\java\\current\\bin are in the user environment."
+}

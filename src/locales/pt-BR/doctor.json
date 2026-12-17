@@ -1,0 +1,916 @@
+{
+  "check": {
+    "builds": "Versões do PHP",
+    "junction": "Junção bin\\php\\current",
+    "systemPath": "PATH do sistema",
+    "userPath": "PATH do usuário",
+    "composerHome": "COMPOSER_HOME",
+    "vcRuntime": "Visual C++ (x64)",
+    "profile": "Perfil do PHP",
+    "node": "Node, pnpm, Yarn, Bun e Deno",
+    "python": "Python e uv",
+    "java": "Java e Android",
+    "sqlite": "SQLite",
+    "services": "Serviços (MySQL e Mailpit)",
+    "web": "Web (Nginx, sites e HTTPS)",
+    "composer": "Composer",
+    "git": "Git",
+    "conflicts": "Conflitos"
+  },
+  "summary": {
+    "errors_one": "{{count}} erro",
+    "errors_other": "{{count}} erros",
+    "warnings_one": "{{count}} aviso",
+    "warnings_other": "{{count}} avisos",
+    "allGood": "Tudo certo",
+    "builds_one": "{{count}} versão NTS x64 em bin\\php",
+    "builds_other": "{{count}} versões NTS x64 em bin\\php",
+    "junction": "Aponta para o PHP {{version}}",
+    "systemPath": "Sem PHP nem o Composer antigo",
+    "userPath": "Tem as entradas do Workbench, com bin\\php\\current antes de outros PHP",
+    "vcVersion": "Versão {{version}}",
+    "vcInstalled": "Instalado",
+    "profile_one": "A versão segue o perfil",
+    "profile_other": "As {{count}} versões seguem o perfil",
+    "node": "Node {{version}} ativo",
+    "noNode": "Nenhuma versão do Node em bin\\node",
+    "python": "Python {{version}} ativo",
+    "noPython": "Nenhuma versão do Python em bin\\python",
+    "java": "Java {{version}} ativo",
+    "noJava": "Nenhuma versão do Java em bin\\java",
+    "sqlite": "SQLite {{version}} ativo",
+    "noSqlite": "Nenhuma versão do SQLite em bin\\sqlite",
+    "noServices": "Nenhum MySQL nem Mailpit instalado",
+    "composer": "Composer {{version}} ativo",
+    "noComposer": "Nenhuma versão do Composer gerenciada pelo Workbench",
+    "git": "Git {{version}} ativo",
+    "noGit": "Nenhum Git gerenciado pelo Workbench",
+    "conflicts": "Nada passa na frente do Workbench"
+  },
+  "fix": {
+    "addCurrentToUserPath": "Adicionar ao PATH",
+    "integrate": "Integrar este PC…",
+    "migrateNvm": "Tirar o nvm-windows…",
+    "migrateLayout": "Levar para o lugar novo…",
+    "migrateComposer": "Passar a gerenciar…",
+    "repairGit": "Gravar as configurações do Workbench para o Git",
+    "repairRoot": "Refazer a integração…",
+    "integrateRootHere": "Usar esta raiz…"
+  },
+  "finding": {
+    "discoveryFailed": {
+      "title": "Não foi possível ler bin\\php"
+    },
+    "noBuilds": {
+      "title": "Nenhuma versão NTS x64 em bin\\php"
+    },
+    "noVersionResource": {
+      "title": "{{subject}}: o php.exe não tem informação de versão"
+    },
+    "versionMismatch": {
+      "title": "{{subject}}: o php.exe informa outra versão"
+    },
+    "ignoredFolder": {
+      "title": "bin\\php\\{{subject}} foi ignorada"
+    },
+    "junctionUnreadable": {
+      "title": "Não foi possível ler a junção"
+    },
+    "junctionMissing": {
+      "title": "bin\\php\\current não existe"
+    },
+    "notJunction": {
+      "title": "bin\\php\\current existe, mas não é uma junção",
+      "hint": "Tire essa pasta do caminho à mão (para _archive). {{choose}}"
+    },
+    "junctionDangling": {
+      "title": "bin\\php\\current aponta para uma pasta que não existe"
+    },
+    "junctionNotNts": {
+      "title": "bin\\php\\current aponta para uma versão que não é NTS x64"
+    },
+    "junctionUnknownTarget": {
+      "title": "bin\\php\\current aponta para fora de bin\\php"
+    },
+    "junctionLeftover": {
+      "title": "Sobrou um current.new de uma troca interrompida",
+      "hint": "Confira e mova para _archive à mão."
+    },
+    "systemPathUnreadable": {
+      "title": "Não foi possível ler o PATH do sistema"
+    },
+    "systemPathPhp": {
+      "title": "O PATH do sistema tem uma pasta do PHP",
+      "hint": "Ela passa na frente de bin\\php\\current. {{elevated}}"
+    },
+    "systemPathComposer": {
+      "title": "O PATH do sistema tem o Composer antigo"
+    },
+    "userPathUnreadable": {
+      "title": "Não foi possível ler o PATH do usuário"
+    },
+    "wbMissing": {
+      "title": "O wb.exe não está em bin\\wb",
+      "hint": "Extraia o zip da release na raiz: ele traz o Workbench.exe e o bin\\wb\\wb.exe."
+    },
+    "userPathMissingCurrent": {
+      "title": "bin\\php\\current não está no PATH do usuário",
+      "hint": "Sem ele, o comando php não acha a versão ativa."
+    },
+    "userPathShadowed": {
+      "title": "Uma pasta com php.exe vem antes de bin\\php\\current no PATH do usuário",
+      "hint": "Ela passa na frente da versão ativa."
+    },
+    "userPathMissingComposer": {
+      "title": "bin\\composer não está no PATH do usuário",
+      "hint": "Sem ele, o comando composer não funciona."
+    },
+    "userPathMissingComposerVendor": {
+      "title": "data\\composer\\vendor\\bin não está no PATH do usuário",
+      "hint": "É onde ficam os pacotes globais do Composer."
+    },
+    "userPathMissingWb": {
+      "title": "bin\\wb não está no PATH do usuário",
+      "hint": "Sem ele, o comando wb não funciona."
+    },
+    "layoutOld": {
+      "title": "Há caches, temporários ou logs no lugar antigo",
+      "hint": "Desde a versão 0.16, cada ferramenta tem a sua pasta em data, os temporários do PHP ficam em tmp\\php e os logs em data\\logs."
+    },
+    "composerHomeUnreadable": {
+      "title": "Não foi possível ler o COMPOSER_HOME"
+    },
+    "composerHomeMissing": {
+      "title": "COMPOSER_HOME não está definido",
+      "hint": "Deveria ser:"
+    },
+    "composerHomeOther": {
+      "title": "COMPOSER_HOME aponta para outra pasta"
+    },
+    "vcredistMissing": {
+      "title": "O Visual C++ 2015-2022 (x64) não está instalado",
+      "hint": "Instale com: winget install --id Microsoft.VCRedist.2015+.x64 -e"
+    },
+    "vcredistOld": {
+      "title": "{{subject}} precisa de um Visual C++ mais novo"
+    },
+    "profileMissing": {
+      "title": "O perfil não foi encontrado"
+    },
+    "profileInvalid": {
+      "title": "O perfil é inválido"
+    },
+    "profileCheckFailed": {
+      "title": "{{subject}}: não foi possível comparar com o perfil"
+    },
+    "overrideInvalid": {
+      "title": "{{subject}}: o arquivo de ajustes é inválido"
+    },
+    "systemPathNode": {
+      "title": "O PATH do sistema tem o nvm ou outro Node",
+      "hint": "Ele passa na frente de bin\\node\\current. Remova com {{script}} (o Windows pede o administrador)."
+    },
+    "systemPathNvmVars": {
+      "title": "O ambiente do sistema ainda tem as variáveis do nvm",
+      "hint": "Remova com {{script}} (o Windows pede o administrador)."
+    },
+    "nodeVersionMismatch": {
+      "title": "{{subject}}: o executável informa outra versão"
+    },
+    "nodeIgnoredFolder": {
+      "title": "bin\\node\\{{subject}} foi ignorada"
+    },
+    "pnpmIgnoredFolder": {
+      "title": "bin\\pnpm\\{{subject}} foi ignorada"
+    },
+    "nodeJunctionMissing": {
+      "title": "bin\\node\\current não existe",
+      "hint": "Escolha uma versão na tela Node (Usar esta)."
+    },
+    "nodeJunctionBroken": {
+      "title": "bin\\node\\current está com problema",
+      "hint": "Escolha uma versão na tela Node (Usar esta)."
+    },
+    "pnpmJunctionMissing": {
+      "title": "bin\\pnpm\\current não existe",
+      "hint": "Escolha uma versão na tela pnpm (Usar esta)."
+    },
+    "pnpmJunctionBroken": {
+      "title": "bin\\pnpm\\current está com problema",
+      "hint": "Escolha uma versão na tela pnpm (Usar esta)."
+    },
+    "nodePathMissing": {
+      "title": "bin\\node\\current não está no PATH do usuário",
+      "hint": "Sem ele, os comandos node e npm não acham a versão ativa."
+    },
+    "nodePathShadowed": {
+      "title": "Uma pasta com node.exe vem antes de bin\\node\\current no PATH do usuário",
+      "hint": "Ela passa na frente da versão ativa."
+    },
+    "nodeNvmLeftover": {
+      "title": "O nvm-windows ainda está aqui",
+      "hint": "A correção move as pastas para _archive\\nvm e tira as variáveis do usuário (nada é apagado)."
+    },
+    "pnpmPathMissing": {
+      "title": "Uma pasta do pnpm não está no PATH do usuário"
+    },
+    "pnpmEnvMissing": {
+      "title": "{{subject}} não está definido",
+      "hint": "O pnpm guarda pastas em %LOCALAPPDATA% sem ele."
+    },
+    "pnpmEnvOther": {
+      "title": "{{subject}} aponta para outra pasta"
+    },
+    "pnpmPathObsolete": {
+      "title": "O PATH do usuário tem data\\pnpm, que o pnpm não usa mais",
+      "hint": "Os atalhos globais do pnpm ficam em data\\pnpm\\bin. Integrar troca a entrada."
+    },
+    "pnpmLegacyPath": {
+      "title": "O PATH do usuário ainda tem o pnpm avulso",
+      "hint": "A correção tira a entrada do PATH; a pasta fica onde está."
+    },
+    "pythonIgnoredFolder": {
+      "title": "bin\\python\\{{subject}} foi ignorada"
+    },
+    "uvIgnoredFolder": {
+      "title": "bin\\uv\\{{subject}} foi ignorada"
+    },
+    "pythonJunctionMissing": {
+      "title": "bin\\python\\current não existe",
+      "hint": "Escolha uma versão na tela Python (Usar esta)."
+    },
+    "pythonJunctionBroken": {
+      "title": "bin\\python\\current está com problema",
+      "hint": "Escolha uma versão na tela Python (Usar esta)."
+    },
+    "uvJunctionMissing": {
+      "title": "bin\\uv\\current não existe",
+      "hint": "Escolha uma versão na tela uv (Usar esta)."
+    },
+    "uvJunctionBroken": {
+      "title": "bin\\uv\\current está com problema",
+      "hint": "Escolha uma versão na tela uv (Usar esta)."
+    },
+    "pythonLineStale": {
+      "title": "A junção de uma linha do Python não aponta para o patch mais novo",
+      "hint": "Os venvs criados por ela usariam outra versão. Integrar acerta as junções e o registro."
+    },
+    "pythonPathMissing": {
+      "title": "Uma pasta do Python não está no PATH do usuário",
+      "hint": "Sem bin\\python\\current e o Scripts dela, python e pip não acham a versão ativa."
+    },
+    "pythonPathShadowed": {
+      "title": "Outro python.exe vem antes de bin\\python\\current",
+      "hint": "No PATH do sistema (que vem primeiro) ou antes no do usuário: ele passa na frente da versão ativa."
+    },
+    "pythonStoreAlias": {
+      "title": "Os atalhos python.exe do Windows vêm antes de bin\\python\\current",
+      "hint": "Desligue em Configurações > Aplicativos > Configurações avançadas de aplicativos > Aliases de execução de aplicativo."
+    },
+    "pythonPipMissing": {
+      "title": "{{subject}} não tem o pip.exe",
+      "hint": "O python -m pip continua funcionando; reinstale a versão para ter os atalhos."
+    },
+    "pythonEnvMissing": {
+      "title": "{{subject}} não está definido",
+      "hint": "Sem ele, o pip guarda o cache e os pacotes do usuário no AppData."
+    },
+    "pythonEnvOther": {
+      "title": "{{subject}} tem outro valor"
+    },
+    "uvEnvMissing": {
+      "title": "{{subject}} não está definido",
+      "hint": "Sem ele, o uv pode baixar Pythons e guardar pastas no AppData."
+    },
+    "uvPathMissing": {
+      "title": "Uma pasta do uv não está no PATH do usuário"
+    },
+    "pythonRegistryStale": {
+      "title": "O registro do Python (PEP 514) não bate com as versões instaladas",
+      "hint": "O py.exe e o uv acham as versões pelo registro. Integrar grava de novo."
+    },
+    "pythonVenvOnCurrent": {
+      "title": "Um venv foi criado por bin\\python\\current",
+      "hint": "Ele quebra quando a versão ativa muda de linha. Aponte para a junção da linha com wb python venv fix."
+    },
+    "pythonVenvOnPatch": {
+      "title": "Um venv usa a pasta de um patch do Python",
+      "hint": "Ele quebra quando o patch é atualizado. Aponte para a junção da linha com wb python venv fix."
+    },
+    "pythonVenvBroken": {
+      "title": "Um venv aponta para um Python que não existe",
+      "hint": "Recrie o venv (uv sync, ou python -m venv e pip install -r)."
+    },
+    "pythonOtherInstalls": {
+      "title": "Há outros Pythons neste PC",
+      "hint": "O py.exe e o uv também podem achá-los; o Workbench não mexe neles."
+    },
+    "mysqlVersionMismatch": {
+      "title": "{{subject}}: o executável informa outra versão"
+    },
+    "mysqlIgnoredFolder": {
+      "title": "bin\\mysql\\{{subject}} foi ignorada"
+    },
+    "mailpitIgnoredFolder": {
+      "title": "bin\\mailpit\\{{subject}} foi ignorada"
+    },
+    "mysqlJunctionMissing": {
+      "title": "bin\\mysql\\current não existe",
+      "hint": "A integração cria a junção para a versão mais nova."
+    },
+    "mailpitJunctionMissing": {
+      "title": "bin\\mailpit\\current não existe",
+      "hint": "A integração cria a junção para a versão mais nova."
+    },
+    "mysqlJunctionBroken": {
+      "title": "A junção current não aponta para uma versão instalada",
+      "hint": "Escolha uma versão (Usar esta)."
+    },
+    "mysqlPathMissing": {
+      "title": "O PATH do usuário não tem os clientes do MySQL do Workbench",
+      "hint": "Sem isso, mysql e mysqldump nos terminais são outros (o do scoop, por exemplo)."
+    },
+    "mysqlPathShadowed": {
+      "title": "Outro mysql.exe vem antes do MySQL do Workbench no PATH do usuário",
+      "hint": "Os terminais usam esse outro. Tire a entrada do PATH, ou deixe a do Workbench antes dela."
+    },
+    "postgresJunctionMissing": {
+      "title": "bin\\postgresql\\current não existe",
+      "hint": "A integração cria a junção para a versão mais nova."
+    },
+    "postgresJunctionBroken": {
+      "title": "A junção do PostgreSQL não aponta para uma versão instalada",
+      "hint": "Escolha uma versão (Usar esta)."
+    },
+    "postgresPathMissing": {
+      "title": "O PATH do usuário não tem os clientes do PostgreSQL do Workbench",
+      "hint": "Sem isso, psql e pg_dump nos terminais são outros (os do PostgreSQL 17)."
+    },
+    "postgresPathShadowed": {
+      "title": "Outro psql.exe vem antes do PostgreSQL do Workbench no PATH",
+      "hint": "Os terminais usam esse outro. Uma entrada do PATH do sistema vem antes de todas as do usuário."
+    },
+    "postgresNotInitialized": {
+      "title": "O PostgreSQL ainda não tem cluster",
+      "hint": "Crie o cluster na tela PostgreSQL (com a senha do postgres); os dados do PostgreSQL 17 vêm depois, pela migração."
+    },
+    "postgresPortConflict": {
+      "title": "A porta do PostgreSQL do Workbench está ocupada",
+      "hint": "Enquanto o serviço do Windows estiver na 5432, use outra porta na tela PostgreSQL (5433)."
+    },
+    "postgresNotMigrated": {
+      "title": "O PostgreSQL do Windows ainda tem dados fora do Workbench",
+      "hint": "No seu terminal: wb postgres migrate dump --from-port 5432 --apply, depois wb postgres migrate restore."
+    },
+    "postgresWindowsServiceAuto": {
+      "title": "A migração foi conferida, e o PostgreSQL do Windows ainda inicia com ele",
+      "hint": "Rode wb admin run pg-service --apply: início manual e parado, nada desinstalado."
+    },
+    "mysqlDatadirMissing": {
+      "title": "O MySQL ainda não tem dados",
+      "hint": "Copie os dados do Laragon (tela MySQL, \"Copiar do Laragon…\") ou crie uma pasta vazia."
+    },
+    "mysqlDataNewer": {
+      "title": "Os dados já foram usados pelo MySQL {{subject}}, mais novo que o ativo",
+      "hint": "Um MySQL mais antigo não abre dados atualizados. Use essa versão ou uma mais nova."
+    },
+    "mysqlUncleanShutdown": {
+      "title": "O último desligamento do MySQL não foi limpo",
+      "hint": "O InnoDB se recupera sozinho na próxima vez que o MySQL iniciar; os dados confirmados ficam guardados."
+    },
+    "laragonMysqlEnabled": {
+      "title": "O \"Iniciar tudo\" do Laragon ainda inicia o MySQL dele",
+      "hint": "Os dados do Laragon ficaram parados no dia da cópia. No Laragon: Preferências ▸ Serviços e portas, desmarque o MySQL."
+    },
+    "mysqlConfigOutdated": {
+      "title": "O my.ini é diferente do que o Workbench gera",
+      "hint": "wb mysql config mostra o diff; wb mysql config --apply grava o gerado, com backup."
+    },
+    "mysqlPortConflict": {
+      "title": "Outro processo usa a porta do MySQL"
+    },
+    "mailpitPortConflict": {
+      "title": "Outro processo usa uma porta do Mailpit"
+    },
+    "phpSmtpNotMailpit": {
+      "title": "O mail() do PHP envia para {{subject}}, não para o Mailpit",
+      "hint": "Ajuste SMTP e smtp_port no Perfil do PHP (grupo E-mail) e salve para todas as versões."
+    },
+    "nginxNotInstalled": {
+      "title": "Há sites definidos, mas o Nginx não está instalado",
+      "hint": "Instale o Nginx na tela Nginx."
+    },
+    "nginxJunctionMissing": {
+      "title": "bin\\nginx\\current não existe",
+      "hint": "A integração cria a junção para a versão mais nova."
+    },
+    "nginxJunctionBroken": {
+      "title": "A junção do Nginx não aponta para uma versão instalada",
+      "hint": "Escolha uma versão (Usar esta) na tela Nginx."
+    },
+    "webPortConflict": {
+      "title": "Outro programa usa a porta 80 ou 443"
+    },
+    "phpCgiPortConflict": {
+      "title": "Outro programa usa a porta de um grupo do PHP"
+    },
+    "nginxConfigOutdated": {
+      "title": "A configuração do Nginx não está igual à dos sites",
+      "hint": "Ela é aplicada quando o Nginx inicia; com ele rodando, use Aplicar e recarregar na tela Nginx."
+    },
+    "dnsDisabled": {
+      "title": "O DNS dos domínios locais está desligado",
+      "hint": "Só os nomes do hosts resolvem fora do navegador, sem subdomínios. Ligue-o na tela Domínios e HTTPS ▸ DNS."
+    },
+    "dnsAddressInvalid": {
+      "title": "O endereço do DNS não serve"
+    },
+    "dnsNotResponding": {
+      "title": "Nada responde em {{subject}}",
+      "hint": "O DNS é parte da bandeja: com o Workbench aberto ele responde. Veja a tela Domínios e HTTPS ▸ DNS."
+    },
+    "dnsPortConflict": {
+      "title": "Outro programa está no endereço do DNS ({{subject}})"
+    },
+    "dnsNrptMissing": {
+      "title": "O Windows não manda {{subject}} para o DNS do Workbench",
+      "hint": "Na tela Domínios e HTTPS ▸ DNS, copie o comando da regra (NRPT) e rode uma vez num PowerShell elevado."
+    },
+    "dnsNrptOtherServer": {
+      "title": "A regra do Windows manda os nomes locais para outro endereço"
+    },
+    "dnsNrptGpo": {
+      "title": "Uma política de grupo tem regras NRPT",
+      "hint": "Enquanto ela existir, o Windows ignora a regra local do Workbench."
+    },
+    "dnsNrptPort": {
+      "title": "O DNS não está na porta 53",
+      "hint": "A regra do Windows só alcança a 53: wb dns config --port 53 --apply."
+    },
+    "dnsWindowsResolveFailed": {
+      "title": "O Windows não resolve {{subject}} para o loopback"
+    },
+    "phpCaBundleMissing": {
+      "title": "O perfil do PHP aponta para o bundle com a CA, que não existe",
+      "hint": "Sem ele, todo HTTPS do PHP falha. Na tela Domínios e HTTPS ▸ HTTPS, use Regravar (precisa do etc\\ssl\\cacert.pem)."
+    },
+    "phpCaBundleOutdated": {
+      "title": "O bundle do PHP está atrás do cacert.pem ou da CA",
+      "hint": "Na tela Domínios e HTTPS ▸ HTTPS, use Regravar."
+    },
+    "phpCaProfileOld": {
+      "title": "O PHP ainda não confia nos sites por HTTPS",
+      "hint": "Rode wb php profile ca-bundle on --all (mostra o diff de cada php.ini; --apply grava, com backup)."
+    },
+    "nodeCaEnvMissing": {
+      "title": "O Node ainda não confia nos sites por HTTPS",
+      "hint": "A integração põe NODE_EXTRA_CA_CERTS (com backup)."
+    },
+    "nodeCaEnvOther": {
+      "title": "NODE_EXTRA_CA_CERTS aponta para outro arquivo"
+    },
+    "hostsNamesMissing": {
+      "title": "Faltam nomes dos sites no arquivo hosts",
+      "hint": "Com o DNS do Workbench, o hosts é só a reserva. Para atualizá-lo: tela Domínios e HTTPS ▸ Arquivo hosts, copie o comando e rode num PowerShell elevado."
+    },
+    "hostsBlockMissing": {
+      "title": "Os nomes estão no hosts, mas fora do bloco do Workbench (vêm do Laragon)",
+      "hint": "Rode o script do hosts (tela Domínios e HTTPS) para o Workbench ter o bloco dele antes de o Laragon sair."
+    },
+    "hostsWritable": {
+      "title": "Qualquer programa seu pode alterar o arquivo hosts",
+      "hint": "O Laragon deu essa permissão. Depois de desligá-lo: wb admin run hosts --restore-acl --apply."
+    },
+    "sslCaMissing": {
+      "title": "Ainda não há uma CA local: os sites abrem só em HTTP",
+      "hint": "Crie a CA na tela Domínios e HTTPS ▸ HTTPS."
+    },
+    "sslCaForeign": {
+      "title": "A CA {{subject}} é de outro PC ou usuário",
+      "hint": "A chave dela não abre aqui. Crie uma nova na tela Domínios e HTTPS ▸ HTTPS (os sites ganham certificados novos)."
+    },
+    "sslCaNotTrusted": {
+      "title": "O Windows ainda não confia na CA do Workbench",
+      "hint": "Os navegadores avisam. Na tela Domínios e HTTPS ▸ HTTPS, use Confiar (o Windows pergunta antes)."
+    },
+    "sslCaExpiring": {
+      "title": "A CA local está perto de vencer"
+    },
+    "sslCertMissing": {
+      "title": "{{subject}}: ainda sem certificado",
+      "hint": "Ele é criado quando a configuração é aplicada."
+    },
+    "sslCertExpiring": {
+      "title": "{{subject}}: o certificado vence logo",
+      "hint": "Ele é refeito sozinho na próxima aplicação."
+    },
+    "sslCertExpired": {
+      "title": "{{subject}}: o certificado venceu",
+      "hint": "Use Refazer certificados na tela Domínios e HTTPS ▸ HTTPS."
+    },
+    "sslCertNames": {
+      "title": "{{subject}}: o certificado não tem todos os domínios",
+      "hint": "Ele é refeito na próxima aplicação."
+    },
+    "sslCertOtherCa": {
+      "title": "{{subject}}: o certificado é de outra CA",
+      "hint": "Use Refazer certificados na tela Domínios e HTTPS ▸ HTTPS."
+    },
+    "shareCloudflaredUnsigned": {
+      "title": "{{subject}}: o cloudflared não tem a assinatura da Cloudflare",
+      "hint": "Remova esta versão e instale de novo (Sites ▸ Túnel). O Compartilhar não usa um programa sem a assinatura."
+    },
+    "shareDown": {
+      "title": "{{subject}}: o túnel caiu, e o link não abre mais",
+      "hint": "Compartilhe de novo na tela Sites (o link será outro)."
+    },
+    "newProjectStopped": {
+      "title": "{{subject}}: o Novo projeto parou no meio",
+      "hint": "{{message}} Retome ou descarte na tela Novo projeto."
+    },
+    "siteRootMissing": {
+      "title": "{{subject}}: a pasta do site não existe"
+    },
+    "sitePhpMissing": {
+      "title": "{{subject}}: a versão do PHP do site não está instalada"
+    },
+    "sitePhpMismatch": {
+      "title": "{{subject}}: o composer.json pede outro PHP"
+    },
+    "siteDomainDuplicate": {
+      "title": "{{subject}}: um domínio já é de outro site"
+    },
+    "siteBadName": {
+      "title": "{{subject}}: o nome da pasta não serve como domínio",
+      "hint": "Só letras minúsculas, números, - e _."
+    },
+    "webLaragonNginx": {
+      "title": "O Laragon ainda inicia o Nginx dele quando abre",
+      "hint": "Deixe o Laragon fechado: ao iniciar ou parar, ele também derruba qualquer mysqld e regrava as linhas dele no hosts."
+    },
+    "overrideOrphan": {
+      "title": "Arquivo de ajustes sem versão em bin\\php",
+      "hint": "Ele não é usado. Pode ir para _archive ou para a Lixeira à mão."
+    },
+    "pythonHomeSet": {
+      "titleSystem": "{{name}} está definido no ambiente do sistema",
+      "titleUser": "{{name}} está definido no ambiente do usuário",
+      "hint": "Ele faz todo Python ler outra pasta de bibliotecas. Tire a variável."
+    },
+    "elevated": "Remova com {{script}} (o Windows pede o administrador).",
+    "choose": "Escolha uma versão na tela PHP (Usar esta).",
+    "composerUnmanaged": {
+      "title": "O composer.phar é um arquivo solto: o Workbench não gerencia a versão dele",
+      "hint": "Mover mantém o mesmo arquivo e traz versões, atualizações e a linha LTS."
+    },
+    "composerCurrentMissing": {
+      "title": "Há versões do Composer instaladas, mas nenhuma está ativa"
+    },
+    "composerCurrentBroken": {
+      "title": "A junção do Composer não aponta para uma versão",
+      "hint": "Escolha uma versão na tela Composer, ou rode: wb composer use <versão> --apply"
+    },
+    "composerLauncherOther": {
+      "title": "Os lançadores do composer não são os do Workbench: eles não recusam o self-update",
+      "hint": "Escolher uma versão de novo os grava (os antigos são guardados antes)."
+    },
+    "composerModified": {
+      "title": "O composer.phar de {{subject}} não é o que foi conferido",
+      "hint": "Ele mudou depois do download (um self-update, por exemplo). Use outra versão, depois remova esta e instale de novo."
+    },
+    "systemPathGit": {
+      "title": "O PATH do sistema tem o Git do sistema",
+      "hint": "Ele passa na frente de bin\\git\\current\\cmd. Tire-o do PATH do sistema com {{script}} (o Windows pede o administrador). O programa continua instalado."
+    },
+    "userPathMissingGit": {
+      "title": "bin\\git\\current\\cmd não está no PATH do usuário",
+      "hint": "Sem ele, um terminal não acha o Git do Workbench."
+    },
+    "gitCurrentMissing": {
+      "title": "Falta a junção bin\\git\\current"
+    },
+    "gitCurrentBroken": {
+      "title": "bin\\git\\current não funciona",
+      "hint": "Rode wb integrate --apply, ou atualize o Git na página Git."
+    },
+    "gitSystemConfigMissing": {
+      "title": "O Git do Workbench não inclui as configurações do Workbench",
+      "hint": "Rode wb git repair --apply: ele grava o [include] e o etc\\git\\gitconfig, com o diff antes."
+    },
+    "gitUpdateAvailable": {
+      "title": "O Git {{version}} está disponível",
+      "hint": "Atualize na página Git, ou com wb git update --apply."
+    },
+    "gitIdentityMissing": {
+      "title": "O Git não tem user.name nem user.email",
+      "hint": "Sem eles, os commits ficam sem autor. Defina na página Git."
+    },
+    "gitSshAgentOff": {
+      "title": "O Git usa o OpenSSH do Windows, mas o ssh-agent dele não está rodando",
+      "hint": "Rode wb admin run ssh-agent --apply, ou desligue a opção na página Git."
+    },
+    "yarnIgnoredFolder": {
+      "title": "bin\\yarn\\{{subject}} foi ignorada"
+    },
+    "bunIgnoredFolder": {
+      "title": "bin\\bun\\{{subject}} foi ignorada"
+    },
+    "denoIgnoredFolder": {
+      "title": "bin\\deno\\{{subject}} foi ignorada"
+    },
+    "toolJunctionMissing": {
+      "title": "bin\\{{tool}}\\current não existe",
+      "hint": "Escolha uma versão na tela do {{tool}} (Usar esta)."
+    },
+    "toolJunctionBroken": {
+      "title": "bin\\{{tool}}\\current tem um problema",
+      "hint": "Escolha uma versão na tela do {{tool}} (Usar esta)."
+    },
+    "toolPathMissing": {
+      "title": "Uma pasta do {{tool}} não está no PATH do usuário"
+    },
+    "runtimeEnvMissing": {
+      "title": "{{subject}} não está definida",
+      "hint": "Sem ela, a ferramenta guarda as pastas dela no perfil."
+    },
+    "runtimeModified": {
+      "title": "{{subject}}: o programa não é o que foi instalado",
+      "hint": "Provavelmente o upgrade dele. Use outra versão, depois remova esta e instale-a de novo (wb {{tool}} use, remove, install)."
+    },
+    "yarnLauncherMissing": {
+      "title": "Faltam os lançadores do Yarn",
+      "hint": "O Integrar escreve o yarn.cmd, o yarnpkg.cmd e o yarn em bin\\yarn."
+    },
+    "yarnLauncherOther": {
+      "title": "Um lançador do Yarn não foi escrito pelo Workbench",
+      "hint": "Ele pode não escolher o Yarn de cada projeto. O Integrar o escreve de novo, com backup do antigo."
+    },
+    "yarnAppdataLeftover": {
+      "title": "O PATH do usuário tem a pasta dos globais do Yarn do sistema",
+      "hint": "Fica como está (é de fora do Workbench). Os globais do Yarn do Workbench ficam em data\\yarn\\bin."
+    },
+    "nodeCorepackShims": {
+      "title": "{{subject}} tem os atalhos do corepack enable",
+      "hint": "O Workbench nunca os cria, e o Yarn e o pnpm dele vêm primeiro no PATH."
+    },
+    "nodeManagerMissing": {
+      "title": "O gerenciador de pacotes padrão ({{subject}}) não está instalado",
+      "hint": "Enquanto isso, vale o Automático. Escolha outro na tela do Node ou instale-o de novo."
+    },
+    "nodeScriptsBlocked": {
+      "title": "O PowerShell não roda o npm (política de execução {{subject}})",
+      "hint": "O Windows bloqueia o npm.ps1 e os .ps1 dos pacotes globais. Os terminais que o Workbench abre já rodam; nos outros, rode no PowerShell, sem administrador: {{command}}"
+    },
+    "systemPathYarn": {
+      "title": "O PATH do sistema tem o Yarn do sistema",
+      "hint": "Ele vem antes do bin\\yarn. Tire-o do PATH do sistema com {{script}} (o Windows pede o administrador). O programa continua instalado."
+    },
+    "javaIgnoredFolder": {
+      "title": "bin\\java\\{{subject}} foi ignorada"
+    },
+    "systemPathJava": {
+      "title": "O PATH do sistema tem um Java do sistema",
+      "hint": "Ele vem antes do bin\\java\\current\\bin. Tire-o com {{script}} (o Windows pede o administrador). O programa continua instalado."
+    },
+    "javaHomeMissing": {
+      "title": "JAVA_HOME não está definida",
+      "hint": "O Integrar a aponta para o JDK do Workbench."
+    },
+    "javaHomeOther": {
+      "title": "JAVA_HOME do usuário é de outro JDK",
+      "hint": "Para trocar: wb integrate --replace JAVA_HOME --apply."
+    },
+    "javaSystemHome": {
+      "title": "O sistema também tem uma JAVA_HOME",
+      "hint": "A do usuário vence. Para tirar a do sistema, use {{script}} (o Windows pede o administrador)."
+    },
+    "javaOptionsSet": {
+      "title": "{{subject}} está definida",
+      "hint": "Todo programa Java a lê e avisa (Picked up…). Tire-a se não precisar dela."
+    },
+    "javaDaemonStale": {
+      "title": "Há processos Java do {{subject}} rodando, que não é o JDK ativo",
+      "hint": "Um daemon do Gradle fica com o JDK dele até parar: gradlew --stop."
+    },
+    "androidHomeMissing": {
+      "title": "{{subject}} é um app Android e ANDROID_HOME não está definida",
+      "hint": "Aponte-a para a pasta do Android SDK (em geral C:\\Android\\Sdk)."
+    },
+    "androidHomeInvalid": {
+      "title": "ANDROID_HOME não é um Android SDK",
+      "hint": "A pasta não tem platform-tools nem platforms."
+    },
+    "androidSdkRootDiffers": {
+      "title": "ANDROID_SDK_ROOT e ANDROID_HOME são diferentes",
+      "hint": "Tire a ANDROID_SDK_ROOT (o nome antigo) ou deixe as duas iguais."
+    },
+    "androidAdbPath": {
+      "title": "O adb do Android SDK não é o do PATH",
+      "hint": "Ponha a pasta platform-tools do SDK no PATH."
+    },
+    "androidCmdlineTools": {
+      "title": "O Android SDK não tem as cmdline-tools",
+      "hint": "Instale as cmdline-tools (latest) se precisar delas."
+    },
+    "phpSqliteOff": {
+      "title": "{{subject}}: o pdo_sqlite ou o sqlite3 está desligado",
+      "hint": "Ligue as duas extensões no Perfil do PHP ou nas Extensões da versão."
+    },
+    "phpSqliteDllMissing": {
+      "title": "{{subject}}: falta a DLL do SQLite na pasta ext"
+    },
+    "sqliteSystemShadowed": {
+      "title": "Num terminal novo, outro sqlite3 vem antes",
+      "hint": "Ele está no PATH do sistema e fica como está. O Workbench usa o dele pelo caminho completo."
+    },
+    "conflictWindowsService": {
+      "title": "O serviço do Windows {{name}} pode tomar as portas do Workbench",
+      "hint": "Num PowerShell elevado, na pasta do repositório do Workbench, o {{command}} -Apply o deixa manual e parado. Sem -Apply, só mostra. Nada é desinstalado."
+    },
+    "conflictWindowsServiceManual": {
+      "title": "O serviço do Windows {{name}} está instalado (manual e parado)"
+    },
+    "conflictLaragonRunning": {
+      "title": "O Laragon está aberto",
+      "hint": "Ele sobe o Nginx e o MySQL dele. Feche-o (Quit) antes de iniciar os serviços do Workbench."
+    },
+    "conflictLaragonAutostart": {
+      "title": "O Laragon ainda inicia com o Windows",
+      "hint": "Desligue em Preferências > Geral, no próprio Laragon."
+    },
+    "conflictChocolatey": {
+      "title": "O Chocolatey põe programas na frente do Workbench"
+    },
+    "conflictChocolateyNote": {
+      "title": "O Chocolatey está neste PC"
+    },
+    "conflictScoop": {
+      "title": "O Scoop põe programas na frente do Workbench"
+    },
+    "conflictScoopNote": {
+      "title": "O Scoop está neste PC"
+    },
+    "conflictPackageManager": {
+      "hint": "Remova o programa por ele ou tire essa pasta do PATH."
+    },
+    "conflictPortReserved": {
+      "title": "O Windows reservou a porta {{port}}",
+      "hint": "A porta está livre, mas é recusada: um intervalo do Hyper-V ou do WinNAT. Confira com netsh int ipv4 show excludedportrange protocol=tcp; num PowerShell elevado, net stop winnat; net start winnat costuma liberar."
+    },
+    "conflictPathShadowed": {
+      "title": "Outro programa vem antes do Workbench no PATH",
+      "hint": "Tire essa pasta do PATH, ou use o gancho do terminal."
+    },
+    "copyCommand": "Copiar o comando",
+    "resolve": "Resolver…",
+    "rootMoved": {
+      "title": "A pasta do Workbench mudou de lugar",
+      "hint": "Os arquivos, as junções e o seu PATH ainda apontam para a pasta antiga."
+    },
+    "rootCopied": {
+      "title": "Esta raiz é uma cópia de outra",
+      "hint": "Os arquivos e as junções ainda apontam para a original. Refazer acerta só esta cópia; a integração continua na outra até você trocar."
+    },
+    "rootOtherPc": {
+      "title": "Esta raiz veio de outro PC ou usuário",
+      "hint": "A CA, as senhas dos bancos e a regra de DNS são de lá."
+    },
+    "rootNotIntegrated": {
+      "title": "Esta raiz não é a integrada",
+      "hint": "O PATH e as variáveis do usuário apontam para {{root}}. Os terminais usam aquela; troque a integração para usar esta."
+    }
+  },
+  "page": {
+    "nothing": "Nada a corrigir.",
+    "notes": "Observações",
+    "checking": "Verificando…",
+    "allGood": "Tudo certo: as configurações de que o Workbench precisa estão em ordem.",
+    "errors_one": "{{count}} verificação com erro",
+    "errors_other": "{{count}} verificações com erro",
+    "warnings_one": "{{count}} com aviso",
+    "warnings_other": "{{count}} com aviso",
+    "again": "Verificar de novo",
+    "failed": "O diagnóstico falhou.",
+    "cli": "As mesmas verificações do <code>wb doctor</code>."
+  },
+  "dialog": {
+    "title": {
+      "addCurrentToUserPath": "Adicionar ao PATH do usuário",
+      "integrate": "Integrar este PC ao Workbench",
+      "migrateNvm": "Tirar o nvm-windows deste PC",
+      "migrateLayout": "Levar as pastas para o lugar novo",
+      "migrateComposer": "Mover o composer.phar para uma versão gerenciada",
+      "repairGit": "Configurações do Workbench para o Git",
+      "repairRoot": "Refazer a integração",
+      "integrateRootHere": "Trocar a integração para esta raiz"
+    },
+    "blocked": "Ainda não dá para fazer:",
+    "userVars": "Variáveis do usuário:",
+    "becomes": "passa a ser <code>{{value}}</code>",
+    "layout": {
+      "conflicts": "{{list}}. Tire um deles do lugar à mão.",
+      "both": "{{from}} e {{to}} existem os dois",
+      "moves": "Mudam de lugar (nada é apagado):",
+      "temp_one": "{{count}} temporário do PHP vai de tmp para tmp\\php (os que estão em uso ficam).",
+      "temp_other": "{{count}} temporários do PHP vão de tmp para tmp\\php (os que estão em uso ficam).",
+      "npmrc": "O cache do npm muda em:",
+      "kept": "Ficam como você deixou no perfil:",
+      "keptItem": "{{key}} = {{value}} (o novo padrão é {{default}})",
+      "profile": "Perfil do PHP:",
+      "profileJson": "O profile.json"
+    },
+    "migrate": {
+      "moves": "Vão para <code>{{dir}}</code> (nada é apagado):",
+      "link": "o link em si",
+      "vars": "Saem do ambiente do usuário:",
+      "path": "Saem do PATH do usuário (as demais entradas ficam iguais e na mesma ordem):",
+      "pnpmKept": "O pnpm avulso ({{path}}) fica no PATH até o pnpm do Workbench ser instalado.",
+      "system": "No sistema: {{list}}. Rode antes {{script}} (o Windows pede o administrador)."
+    },
+    "path": {
+      "keyKept": "{{key}}, valor Path ({{kind}}, o tipo é mantido)",
+      "keyNew": "{{key}}, valor Path (não existe; será criado como REG_EXPAND_SZ)",
+      "done": "PATH do usuário: já tem as entradas do Workbench.",
+      "added": "Entram no início do PATH do usuário:",
+      "inPlace": "troca no lugar"
+    },
+    "integrate": {
+      "oldComposer": "Composer antigo",
+      "varOk": "já está certa",
+      "varMoves": "muda de <code>{{from}}</code> (o lugar antigo) para <code>{{to}}</code>",
+      "varOther": "hoje é <code>{{value}}</code> (só muda com a caixa abaixo)",
+      "replaceVars": "Substituir {{list}} pelos valores do Workbench",
+      "toolJunction": "Junção <code>{{link}}</code>: não existe e será criada para <code>{{version}}</code>.",
+      "yarnLaunchers": "Os lançadores <code>yarn.cmd</code>, <code>yarnpkg.cmd</code> e <code>yarn</code> serão gravados em <code>bin\\yarn</code>.",
+      "homeBecomes": "passa a ser <code>{{value}}</code>.",
+      "homeOk": "já está certo.",
+      "homeOther": "hoje é <code>{{value}}</code>. Só é trocado se você marcar a caixa abaixo.",
+      "replaceHome": "Substituir por <code>{{value}}</code>",
+      "alsoVars": "(e também {{list}})",
+      "junction": "Junção <code>{{link}}</code>:",
+      "junctionPresent": "já existe ({{version}}).",
+      "junctionCreate": "não existe e será criada para a versão escolhida:",
+      "junctionNoBuilds": "não existe, e não há versões em bin\\php para criá-la.",
+      "junctionBroken": "está com problema e não é corrigida aqui (veja a junção no diagnóstico).",
+      "systemTitle": "O PATH do sistema também tem:",
+      "system": "{{list}}. O Workbench nunca altera o PATH do sistema: remova com {{script}} (o Windows pede o administrador).",
+      "nvmScript": "{{script}} (o nvm)"
+    },
+    "noop": "Nada a fazer: já está certo.",
+    "backupBefore": "Antes de gravar, os valores atuais vão para um backup em <code>{{dir}}</code>.",
+    "ready": "Pronto.",
+    "description": "Confira o que vai mudar. Nada é gravado antes de Aplicar.",
+    "planning": "Montando o plano…",
+    "planFailed": "Não foi possível montar o plano.",
+    "failed": "A correção falhou.",
+    "applied": "Aplicado.",
+    "backupDone": "Backup em <code>{{dir}}</code>. Terminais abertos a partir de agora já veem a mudança.",
+    "nothingWritten": "Nada precisou ser gravado.",
+    "apply": "Aplicar",
+    "composer": {
+      "intro": "O composer.phar solto (Composer {{version}}) vira uma versão gerenciada pelo Workbench.",
+      "sha": "SHA-256 <code>{{sha}}</code>, o mesmo que o getcomposer.org publica para esta versão.",
+      "moves": "<code>{{from}}</code> vai para <code>{{to}}</code>.",
+      "launchers_one": "{{count}} lançador é trocado pelo do Workbench, que recusa o self-update; o antigo é guardado antes.",
+      "launchers_other": "{{count}} lançadores são trocados pelos do Workbench, que recusam o self-update; os antigos são guardados antes.",
+      "nothing": "Nada é baixado nem apagado. Para desfazer: wb composer migrate --undo <pasta do backup>."
+    },
+    "repairGit": {
+      "file": "<code>{{path}}</code> é gravado com as escolhas do instalador do Git for Windows (guardadas fora da pasta do Git):",
+      "theFile": "o arquivo",
+      "include": "O <code>etc\\gitconfig</code> de <code>{{dir}}</code> ganha um <code>[include]</code> apontando para ele."
+    },
+    "root": {
+      "running": "Pare os serviços antes: {{list}}.",
+      "from": "De {{from}} para {{to}}.",
+      "links": "Junções:",
+      "pips": "Lançadores do pip escritos de novo em:",
+      "autostart": "Iniciar com o Windows passa a abrir esta raiz.",
+      "pep514": "Python no registro: {{list}}.",
+      "profile": "Perfil do PowerShell (o bloco do Workbench):",
+      "left": "Fica com você",
+      "followup": {
+        "junctionFolder": "{{subject}} é uma pasta, não uma junção: renomeie-a e ative a versão de novo.",
+        "junctionTarget": "{{subject}} aponta para uma pasta que não está nesta raiz.",
+        "nodeModules": "{{subject}}: o node_modules aponta para a pasta antiga; instale de novo.",
+        "uvTool": "Ferramenta do uv {{subject}}: uv tool install --reinstall {{subject}}",
+        "pnpmGlobals": "Pacotes globais do pnpm: instale de novo (pnpm add -g).",
+        "pythonScript": "{{subject}} cita a pasta antiga: instale o pacote de novo.",
+        "venvs": "Ambientes virtuais do Python: veja o Diagnóstico.",
+        "otherPc": "Recrie a CA, digite as senhas dos bancos e refaça o DNS e o VC++."
+      }
+    }
+  },
+  "admin": {
+    "title": "Executar como administrador",
+    "description": "É isto que mudaria. Nada foi gravado ainda.",
+    "planning": "Lendo o que mudaria…",
+    "planFailed": "Não foi possível ler o que mudaria.",
+    "stopped": "O script parou: não há o que aplicar.",
+    "apply": "Aplicar",
+    "ran": "O que o script fez.",
+    "done": "Aplicado.",
+    "failed": "Não deu certo. Leia a saída.",
+    "refused": "O pedido do Windows foi recusado; nada mudou."
+  }
+}

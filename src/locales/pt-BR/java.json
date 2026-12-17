@@ -1,0 +1,41 @@
+{
+  "yes": "sim",
+  "no": "não",
+  "none": "nenhum",
+  "builds": "Builds de Android e Gradle",
+  "home": {
+    "title": "JAVA_HOME",
+    "used": "O que o Gradle usa",
+    "notSet": "JAVA_HOME não está definida",
+    "system": "JAVA_HOME do sistema",
+    "userWins": "A do usuário vence a do sistema.",
+    "systemPath": "O PATH do sistema tem um Java que vem antes do Workbench",
+    "openDoctor": "Ver no Diagnóstico",
+    "ours": "do Workbench",
+    "other": "de outro JDK",
+    "noJava": "sem java.exe nessa pasta",
+    "unknownVersion": "versão desconhecida"
+  },
+  "android": {
+    "title": "Android SDK",
+    "readOnly": "Só leitura: o Workbench não instala nem move o SDK.",
+    "notSet": "ANDROID_HOME não está definida",
+    "notSetText": "Os builds de Android precisam dela.",
+    "invalid": "A pasta apontada não é um Android SDK",
+    "homeUser": "ANDROID_HOME (usuário)",
+    "homeSystem": "ANDROID_HOME (sistema)",
+    "adb": "Presente: {{present}} · adb no PATH: {{path}}"
+  },
+  "gradle": {
+    "title": "Gradle",
+    "readOnly": "Só leitura: a pasta do Gradle fica onde está.",
+    "default": "Pasta do usuário (padrão)",
+    "dists": "Distribuições baixadas",
+    "sizes": "Espaço",
+    "sizesText": "Medir pode demorar um pouco.",
+    "measure": "Medir",
+    "measuring": "Medindo…",
+    "running": "Java em execução"
+  },
+  "integrated": "JAVA_HOME e bin\\java\\current\\bin estão no ambiente do usuário."
+}

@@ -1,0 +1,318 @@
+{
+  "failed": "Não foi possível.",
+  "done": "Feito.",
+  "nginx": {
+    "listen": "127.0.0.1 e [::1], portas {{http}} e {{https}} · {{sites}}",
+    "sites_one": "{{count}} site",
+    "sites_other": "{{count}} sites",
+    "intro": "O servidor dos sites: configuração gerada dos sites, PHP por site e HTTPS local.",
+    "testing": "Testando…",
+    "test": "Testar (nginx -t)",
+    "apply": "Aplicar e recarregar",
+    "notInstalled": "O Nginx não está instalado.",
+    "testOk": "nginx -t aceitou a configuração.",
+    "testFailed": "nginx -t recusou a configuração.",
+    "noGroups": "Nenhum grupo do PHP",
+    "noPhp": "Nenhum site usa PHP agora.",
+    "config": {
+      "title": "Configuração",
+      "generated": "Gerada dos sites",
+      "changes_one": "{{count}} arquivo diferente do que os sites dão (aplicado quando o Nginx inicia, ou em Aplicar e recarregar)",
+      "changes_other": "{{count}} arquivos diferentes do que os sites dão (aplicados quando o Nginx inicia, ou em Aplicar e recarregar)",
+      "upToDate": "em dia com os sites",
+      "open": "Abrir {{file}}",
+      "logs": "Logs",
+      "groups": "Grupos do PHP",
+      "groupsText": "Um php-cgi.exe por versão usada, com {{children}} processos (PHP_FCGI_CHILDREN), reciclados a cada {{requests}} requisições; porta {{base}} + 10 × major + minor (8.4: {{example}})."
+    }
+  },
+  "dns": {
+    "service": "serviço {{list}}",
+    "off": "Desligado",
+    "offDetail": "Só os nomes do arquivo hosts resolvem fora do navegador, sem subdomínios.",
+    "failed": "Não pôde iniciar",
+    "noRule": "Respondendo em {{addr}}, sem a regra do Windows",
+    "noRuleDetail": "Falta a regra NRPT: o Windows ainda não manda .test e .localhost para ele.",
+    "answering": "Respondendo em {{addr}}",
+    "answeringDetail": "*.test e *.localhost para 127.0.0.1 e ::1, inclusive subdomínios. Nunca encaminha outros nomes.",
+    "cardTitle": "DNS dos domínios locais — {{summary}}",
+    "turnOn": "Ligar",
+    "turnOff": "Desligar",
+    "readFailed": "Não foi possível ler o DNS.",
+    "blocked": "Outro programa está em {{addr}}",
+    "address": "Endereço {{addr}}",
+    "also": "Também na porta: {{list}}",
+    "alsoHarmless": "Também na porta: {{list}} (em todos os endereços: não atrapalha)",
+    "loopback": "UDP e TCP, só no loopback (data\\settings.json, seção dns).",
+    "rule": "Regra do Windows (NRPT)",
+    "noZoneRule": "sem regra",
+    "policy": "uma política de grupo tem regras NRPT: o Windows ignora as locais",
+    "port53": "a regra só alcança a porta 53",
+    "windows": "O que o Windows resolve",
+    "testName": "Testar um nome",
+    "outOfZone": "não é .test nem .localhost: o DNS do Workbench recusa",
+    "testDescription": "O DNS do Workbench ao lado do Windows (o caminho do PHP, do Node e dos navegadores).",
+    "test": "Testar",
+    "createRule": "Criar a regra do Windows (você roda, como administrador, uma vez)"
+  },
+  "domains": {
+    "subtitle": "*.test e *.localhost chegam a este PC, e os navegadores, o PHP e o Node aceitam o HTTPS dos sites.",
+    "ca": {
+      "missing": "Ainda não há uma CA local",
+      "missingText": "Uma CA só do Workbench, limitada a .test e .localhost; a chave fica protegida pelo DPAPI deste usuário.",
+      "foreignText": "Feita em outro PC ou usuário: a chave não abre aqui. Crie uma nova (os sites ganham certificados novos).",
+      "create": "Criar a CA",
+      "createNew": "Criar uma nova",
+      "trusted": "O Windows confia nela",
+      "notTrusted": "O Windows ainda não confia nela",
+      "toRenew_one": "{{count}} certificado a refazer",
+      "toRenew_other": "{{count}} certificados a refazer",
+      "upToDate_one": "{{count}} certificado em dia",
+      "upToDate_other": "{{count}} certificados em dia",
+      "until": "até {{date}}",
+      "trust": "Confiar…",
+      "scope": "Escopo",
+      "scopeText": "Só .test, .localhost e localhost · a chave fica em data\\secrets, protegida pelo DPAPI deste usuário.",
+      "trustedTitle": "O Windows confia na CA",
+      "notTrustedTitle": "O Windows ainda não confia na CA",
+      "trustedText": "Nas Autoridades de Certificação Raiz Confiáveis deste usuário: o Chrome, o Edge e o Firefox aceitam os sites.",
+      "notTrustedText": "Confiar põe a CA nas Autoridades de Certificação Raiz Confiáveis deste usuário, sem administrador. O Windows mostra uma confirmação: responda Sim.",
+      "untrust": "Deixar de confiar",
+      "certificates": "Certificados dos sites",
+      "renewNext": "{{list}} (refeitos na próxima aplicação)",
+      "certificatesText": "Um por site (cada domínio e *.domínio, 825 dias), refeitos sozinhos 30 dias antes de vencer.",
+      "renew": "Refazer certificados"
+    },
+    "outside": {
+      "both": "PHP e Node confiam nos sites",
+      "phpOnly": "PHP confia nos sites; Node ainda não",
+      "nodeOnly": "Node confia nos sites; PHP ainda não",
+      "neither": "PHP e Node ainda não confiam nos sites",
+      "description": "Fora do navegador: o PHP (cURL, OpenSSL, Composer) e o Node aceitam https://<site>.test sem desligar a verificação.",
+      "rewrite": "Regravar o bundle",
+      "integrate": "Integrar…",
+      "bundleOld": "PHP: o bundle com a CA está desatualizado",
+      "bundleUsed": "PHP usa o bundle com a CA",
+      "bundleUnused": "PHP ainda não usa o bundle com a CA",
+      "bundleText": "<code>{{path}}</code>: o cacert.pem do curl.se, intacto, mais a CA.",
+      "profileCommand": "O perfil passa a usá-lo com <code>{{command}}</code> (mostra o diff de cada php.ini; --apply grava, com backup).",
+      "nodeMissing": "Node ainda não confia nos sites",
+      "nodeUsed": "Node usa NODE_EXTRA_CA_CERTS",
+      "nodeOther": "NODE_EXTRA_CA_CERTS aponta para outro arquivo",
+      "nodeMissingText": "A integração põe NODE_EXTRA_CA_CERTS = {{path}} no ambiente do usuário (com backup). Vale para os terminais abertos depois.",
+      "curl": "curl.exe do Windows",
+      "curlText": "Ele confere a revogação, e a CA local não publica uma lista: use <code>curl --ssl-revoke-best-effort https://site.test</code> (ou --ssl-no-revoke)."
+    },
+    "hosts": {
+      "title": "Arquivo hosts",
+      "reserve": "Reserva: não é preciso com o DNS respondendo",
+      "missing_one": "{{count}} nome faltando no hosts",
+      "missing_other": "{{count}} nomes faltando no hosts",
+      "allThere": "Os nomes .test estão no hosts",
+      "reserveText": "Só os nomes .test principais, sem subdomínios; serve se o DNS parar ou com o \"DNS seguro\" de um provedor no navegador.",
+      "outside_one": "{{count}} nome ainda fora do bloco.",
+      "outside_other": "{{count}} nomes ainda fora do bloco.",
+      "noDns": "Sem o DNS, só os nomes do hosts abrem fora do navegador, e sem subdomínios.",
+      "missingTitle": "Faltando",
+      "inBlock": "No bloco do Workbench",
+      "inLaragon": "Nas linhas do Laragon",
+      "names_one": "{{count}} nome em {{path}}",
+      "names_other": "{{count}} nomes em {{path}}",
+      "update": "Atualizar o bloco (você roda, como administrador)"
+    }
+  },
+  "share": {
+    "title": "Compartilhar",
+    "now": "Compartilhados agora",
+    "warning": {
+      "appDebug": "APP_DEBUG=true: uma página de erro mostra o código a quem tiver o link.",
+      "rootUrl": "O projeto usa URL::forceRootUrl: os links vão para o APP_URL (o .test), não para o link público.",
+      "viteHot": "O public\\hot existe: os assets vêm do Vite deste PC e não abrem fora dele (rode npm run build).",
+      "wordpressHome": "WordPress com endereço fixo: ele manda os visitantes para o .test."
+    },
+    "state": {
+      "live": "no ar",
+      "connecting": "conectando…",
+      "failed": "o túnel caiu: {{message}}",
+      "stopped": "parado"
+    },
+    "install": {
+      "title": "Instalar o cloudflared?",
+      "description": "O Compartilhar usa o Cloudflare Quick Tunnel, que não pede conta nem token. O programa (cerca de 55 MB) vem das releases do cloudflare/cloudflared no GitHub, com o SHA-256 e a assinatura da Cloudflare conferidos.",
+      "confirm": "Instalar e compartilhar",
+      "where": "Ele fica em bin\\cloudflared, fora do PATH, e só roda enquanto um site está compartilhado."
+    },
+    "waitingLink": "O link aparece quando o túnel chega à Cloudflare (alguns segundos).",
+    "openBrowser": "Abrir no navegador",
+    "attention": "De fora, preste atenção:",
+    "pinOnly": "Só abre com o PIN enviado por e-mail a: {{list}} (webhooks não passam).",
+    "since": "Compartilhado desde {{time}} (escuta 127.0.0.1:{{port}}).",
+    "rowDescription": "Um link público (Cloudflare Quick Tunnel), sem conta. Opcional: só para estes e-mails, com um PIN enviado a eles (webhooks não passam).",
+    "mailPlaceholder": "e-mails (opcional)",
+    "startNginx": "Inicie o Nginx no Painel",
+    "tunnel": {
+      "title": "Túnel (cloudflared)",
+      "about": "Cloudflare Quick Tunnel: sem conta; um link novo a cada compartilhamento",
+      "missing": "Ainda não instalado: o primeiro Compartilhar oferece instalar.",
+      "limitsTitle": "Limites do Quick Tunnel",
+      "limits": "Sem garantia de disponibilidade; até 200 requisições ao mesmo tempo; sem Server-Sent Events; o link muda a cada compartilhamento e morre com ele. Para mostrar a alguém, testar no celular e receber webhooks de teste.",
+      "versions": "Versões"
+    }
+  },
+  "sites": {
+    "problem": {
+      "rootMissing": "a pasta não existe",
+      "phpMissing": "o PHP {{php}} não está instalado",
+      "domainDuplicate": "{{domain}} já é do site {{other}}",
+      "badName": "o nome da pasta não serve como domínio"
+    },
+    "php": {
+      "notInstalled": "PHP {{php}} (não instalado)",
+      "active": "PHP {{php}} (o ativo)",
+      "title": "PHP do site",
+      "composer": "O composer.json pede PHP {{php}}.",
+      "groups": "Cada versão usada é um grupo de php-cgi.exe na sua porta.",
+      "activeOption": "O ativo ({{php}})",
+      "none": "nenhum"
+    },
+    "plan": {
+      "sitesSame": "O etc\\sites.json não muda.",
+      "files": "Arquivos de etc\\nginx que mudam:",
+      "notes": "Observações:",
+      "withoutCert": "HTTPS espera o certificado (feito na aplicação, quando a CA existe): {{list}}.",
+      "testFailed": "nginx -t recusou a configuração: nada vai mudar.",
+      "untested": "O Nginx não está instalado: a configuração não foi testada.",
+      "untestedText": "Ela é gravada e testada quando o Nginx for instalado e iniciar."
+    },
+    "change": {
+      "title": "{{site}}: {{what}}",
+      "description": "Primeiro o plano, conferido pelo nginx -t. Ao aplicar, o etc\\sites.json e o etc\\nginx anteriores vão para data\\backup, os grupos do PHP acompanham e o Nginx recarrega sem derrubar os outros sites.",
+      "confirm": "Aplicar",
+      "planning": "Montando o plano e rodando o nginx -t…",
+      "failed": "Não foi aplicado.",
+      "done": "Aplicado.",
+      "nothingElse": "Nada mais mudou."
+    },
+    "save": "Salvar",
+    "manual": "manual",
+    "shared": "compartilhado",
+    "check": {
+      "answered": "respondeu {{status}}",
+      "answeredPhp": "respondeu {{status}} com PHP {{php}}",
+      "noAnswer": "não respondeu",
+      "problem": "A conferência achou um problema.",
+      "button": "Conferir os sites",
+      "running": "Conferindo…",
+      "failed": "A conferência falhou.",
+      "bad_one": "{{count}} site com problema.",
+      "bad_other": "{{count}} sites com problema.",
+      "allOk": "Todos os sites responderam com o PHP escolhido.",
+      "how": "Cada site recebe um GET em 127.0.0.1, com o HTTPS conferido pela CA do Workbench."
+    },
+    "open": "Abrir",
+    "openFolder": "Abrir a pasta",
+    "shareTitle": "Um link público para este site (o link é copiado)",
+    "sharing": "Compartilhando…",
+    "stopShare": "Parar de compartilhar",
+    "terminal": "Terminal na pasta, com o PHP do site",
+    "problems": "Este site tem problemas.",
+    "https": {
+      "off": "Só HTTP.",
+      "cert": "Certificado da CA do Workbench, até {{date}}.",
+      "waiting": "O certificado é feito quando a CA existe (tela Domínios e HTTPS ▸ HTTPS)."
+    },
+    "what": {
+      "phpActive": "PHP ativo",
+      "httpsOn": "ligar o HTTPS",
+      "httpsOff": "desligar o HTTPS",
+      "domains": "domínios",
+      "upload": "limite de upload",
+      "listen": "escuta extra",
+      "rules": "aplicar as regras",
+      "hide": "tirar da lista",
+      "remove": "remover"
+    },
+    "domains": {
+      "title": "Domínios",
+      "description": "Separados por vírgula; só .test e .localhost. O *. de cada um vem junto (api.site.test)."
+    },
+    "upload": {
+      "title": "Limite de upload",
+      "description": "client_max_body_size do site (50M, 2G). Vazio: o padrão, 2000M."
+    },
+    "listen": {
+      "title": "Escuta extra",
+      "description": "Um endereço a mais, só HTTP, que responde a qualquer nome (o emulador Android usa 10.0.2.2 → 127.0.0.1:8000). Vazio: nenhum."
+    },
+    "extra": {
+      "title": "Regras extras",
+      "description": "Um arquivo seu, incluído dentro do server { } do site (proxy, headers, limites). O nginx -t confere antes de aplicar.",
+      "open": "Abrir…",
+      "apply": "Testar e aplicar"
+    },
+    "hide": {
+      "title": "Tirar da lista",
+      "description": "A pasta fica; o site sai até você mostrá-lo de novo ({{folder}}).",
+      "button": "Tirar"
+    },
+    "remove": {
+      "title": "Remover o site",
+      "description": "Sai do etc\\sites.json; a pasta fica.",
+      "button": "Remover"
+    },
+    "delete": {
+      "title": "Excluir o projeto",
+      "description": "A pasta vai para a Lixeira, e o banco local do Workbench e a configuração do site vão junto, se você deixar marcado.",
+      "button": "Excluir…"
+    },
+    "add": {
+      "title": "Site manual",
+      "description": "{{name}}.test, em qualquer pasta",
+      "namePlaceholderTag": "<nome>",
+      "name": "nome",
+      "folder": "C:\\pasta\\do\\projeto",
+      "folderLabel": "Pasta",
+      "changeTitle": "Adicionar {{name}}.test",
+      "button": "Adicionar…"
+    },
+    "loopback": "só em 127.0.0.1",
+    "nginxStopped": "o Nginx está parado",
+    "laragon": {
+      "title": "Importar os sites do Laragon",
+      "button": "Importar do Laragon…"
+    },
+    "installNginx": "Instalar o Nginx",
+      "noNginxTitle": "O Nginx ainda não está instalado.",
+    "noNginx": "Os sites podem ser definidos agora; eles são servidos quando o Nginx for instalado (tela Nginx) e iniciado.",
+    "hostsMissing_one": "{{count}} nome ainda não está no arquivo hosts.",
+    "hostsMissing_other": "{{count}} nomes ainda não estão no arquivo hosts.",
+    "hostsMissingText": "Sem o DNS do Workbench, eles não abrem.",
+    "seeDomains": "Ver Domínios e HTTPS",
+    "untrusted": "O Windows ainda não confia na CA do Workbench: os navegadores vão avisar.",
+    "trustInDomains": "Confiar em Domínios e HTTPS",
+    "shareFailed": "Não foi possível compartilhar.",
+    "downloading": "Baixando o cloudflared…",
+    "downloadingText": "O site é compartilhado assim que a instalação terminar (o andamento fica no fim da tela).",
+    "sharedNow": "{{site}} está compartilhado. O link foi copiado.",
+    "search": {
+      "title": "Buscar",
+      "description": "Pelo nome ou pelo domínio.",
+      "placeholder": "nome ou domínio",
+      "none": "Nenhum site com \"{{query}}\""
+    },
+    "empty": {
+      "title": "Nenhum site ainda",
+      "description": "Cada pasta em {{roots}} vira <pasta>.test.",
+      "or": " ou "
+    },
+    "roots": {
+      "title": "Raízes",
+      "each": "Cada pasta aqui dentro é um site automático.",
+      "removeTitle": "Tirar a raiz {{dir}}",
+      "other": "Outra raiz",
+      "otherDescription": "Uma pasta com projetos.",
+      "placeholder": "C:\\pasta",
+      "addTitle": "Adicionar a raiz {{dir}}"
+    }
+  }
+}

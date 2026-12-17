@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Workbench mark: the W cube in the brand gradient, faces shaded with white. Used inside the app, in both themes. -->
+  <defs>
+    <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="150" y1="90" x2="874" y2="934">
+      <stop offset="0" stop-color="#0A8BFF"/>
+      <stop offset="0.45" stop-color="#3B3BFC"/>
+      <stop offset="1" stop-color="#8A12FC"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.9 364.9Q51.9 334.4 78.8 348.9L257.3 445.2Q267.0 450.5 267.0 461.6L267.0 929.2L91.0 810.4Q51.9 784.0 51.9 736.8Z" fill="url(#brand)" stroke="url(#brand)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M51.9 364.9Q51.9 334.4 78.8 348.9L257.3 445.2Q267.0 450.5 267.0 461.6L267.0 929.2L91.0 810.4Q51.9 784.0 51.9 736.8Z" fill="#FFFFFF" fill-opacity="0.32" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M972.1 736.8Q972.1 784.0 933.0 810.4L757.0 929.2L757.0 461.6Q757.0 450.5 766.7 445.2L945.2 348.9Q972.1 334.4 972.1 364.9Z" fill="url(#brand)" stroke="url(#brand)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M267.0 739.8L498.2 583.8Q512.0 574.5 512.0 591.1L512.0 813.3L323.4 940.6Q300.4 956.1 285.2 943.9L267.0 929.2Z" fill="url(#brand)" stroke="url(#brand)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M267.0 739.8L498.2 583.8Q512.0 574.5 512.0 591.1L512.0 813.3L323.4 940.6Q300.4 956.1 285.2 943.9L267.0 929.2Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M757.0 929.2L738.8 943.9Q723.6 956.1 700.6 940.6L512.0 813.3L512.0 591.1Q512.0 574.5 525.8 583.8L757.0 739.8Z" fill="url(#brand)" stroke="url(#brand)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M757.0 929.2L738.8 943.9Q723.6 956.1 700.6 940.6L512.0 813.3L512.0 591.1Q512.0 574.5 525.8 583.8L757.0 739.8Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M485.1 88.6Q512.0 74.1 538.9 88.6L879.3 272.0Q906.1 286.5 879.3 301.0L538.9 485.0Q512.0 499.5 485.1 485.0L144.7 301.0Q117.9 286.5 144.7 272.0Z" fill="url(#brand)" stroke="url(#brand)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M485.1 88.6Q512.0 74.1 538.9 88.6L879.3 272.0Q906.1 286.5 879.3 301.0L538.9 485.0Q512.0 499.5 485.1 485.0L144.7 301.0Q117.9 286.5 144.7 272.0Z" fill="#FFFFFF" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

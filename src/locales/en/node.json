@@ -1,0 +1,67 @@
+{
+  "project": {
+    "title": "Project",
+    "terminal": "Open a terminal in a project",
+    "terminalDescription": "Reads the .nvmrc, the .node-version or the engines.node of package.json (in the folder or above it) and opens the terminal with that version, only in that window.",
+    "pick": "Choose folder…",
+    "noFile": "No file asks for a version: the terminal uses the active Node.",
+    "noFileActive": "No file asks for a version: the terminal uses the active Node ({{version}}).",
+    "notUnderstood": "{{source}}: \"{{raw}}\" was not understood; the terminal uses the active Node.",
+    "uses": "{{source}} asks for {{raw}}: Node {{version}}.",
+    "suggest": "{{source}} asks for {{raw}}: no installed version fits. The newest that fits is {{version}}.",
+    "noneFits": "{{source}} asks for {{raw}}: no installed version fits.",
+    "install": "Download and install {{version}}",
+    "failed": "It did not work."
+  },
+  "page": {
+    "npmCache": "npm cache",
+    "integrated": "The user PATH has bin\\node\\current."
+  },
+  "pnpm": {
+    "folders": "pnpm folders",
+    "integrated": "The user PATH has bin\\pnpm\\current and data\\pnpm\\bin, and the pnpm variables point to data\\."
+  },
+  "yarn": {
+    "launchers": "Launchers in bin\\yarn",
+    "launchersText": "yarn, yarn.cmd and yarnpkg.cmd pick the Yarn of each project (yarnPath of .yarnrc.yml, then packageManager of package.json) and never write in it. yarn self-update is refused: change versions here.",
+    "folders": "Yarn folders",
+    "paths": "Yarn 1: cache {{cache}} · globals {{global}} · programs {{bin}}. Yarn 2+: {{berry}}. Set only in the Yarn process.",
+    "integrated": "The user PATH has bin\\yarn and data\\yarn\\bin.",
+    "project": {
+      "title": "Version per project",
+      "pick": "Which Yarn runs in a project",
+      "pickText": "Choose a folder to see the Yarn its launcher would run, and why. Nothing is written in the project."
+    },
+    "which": {
+      "yarnPath": "The project runs its own Yarn: {{script}} (yarnPath in {{rc}}).",
+      "pinned": "Yarn {{version}} (packageManager in {{package}}).",
+      "sameMajor": "Yarn {{requested}} is not installed: the newest of its line, {{version}}, runs, with a warning.",
+      "active": "The project sets no version: the active Yarn runs ({{version}}).",
+      "otherManager": "The project uses {{manager}} (packageManager), not Yarn.",
+      "notInstalled": "The project asks for Yarn {{requested}}, which is not installed: nothing runs. Install it in the list above.",
+      "noVersion": "No Yarn is installed."
+    }
+  },
+  "bun": {
+    "folders": "Bun folders",
+    "paths": "BUN_INSTALL: {{home}} · cache: {{cache}} · global programs: {{bin}}",
+    "upgradeText": "bun upgrade is not blocked, but it replaces the program of the version: the Doctor tells when bun.exe is not the one that was installed.",
+    "integrated": "The user PATH has bin\\bun\\current and data\\bun\\bin, and BUN_INSTALL points to data\\bun."
+  },
+  "deno": {
+    "folders": "Deno folders",
+    "paths": "DENO_INSTALL_ROOT: {{home}} · DENO_DIR: {{cache}} · installed programs: {{bin}}",
+    "upgradeText": "deno upgrade is not blocked, but it replaces the program of the version: the Doctor tells when deno.exe is not the one that was installed.",
+    "integrated": "The user PATH has bin\\deno\\current and data\\deno\\bin, and DENO_DIR and DENO_INSTALL_ROOT point to data\\deno."
+  },
+  "runtime": {
+    "upgrade": "Its own upgrade"
+  },
+  "manager": {
+    "title": "Package manager",
+    "default": "Default package manager",
+    "auto": "Automatic",
+    "autoText": "Automatic: pnpm, Yarn or Bun, the first installed (npm without them), for a new project and for Run in a project without a lockfile.",
+    "chosenText": "A new app, a kit of Laravel and Run in a project without a lockfile use {{manager}}."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "page": {
+    "where": "SMTP 127.0.0.1:{{port}} · caixa em {{url}}",
+    "intro": "O Mailpit guarda os e-mails que os projetos enviam, sem mandar nada para fora.",
+    "open": "Abrir caixa de e-mails",
+    "openFailed": "Não foi possível abrir o navegador.",
+    "mailbox": "Caixa de e-mails",
+    "unread_zero": "{{count}} novos de {{total}}",
+    "unread_one": "{{count}} novo de {{total}}",
+    "unread_other": "{{count}} novos de {{total}}",
+    "reading": "Lendo a caixa…",
+    "refresh": "Atualiza a cada 5 segundos, pela API do Mailpit em 127.0.0.1.",
+    "startToSee": "Inicie o Mailpit para receber e ver os e-mails."
+  },
+  "senders": {
+    "title": "Quem envia para o Mailpit",
+    "php": "mail() do PHP",
+    "phpOk": "O perfil do PHP envia para 127.0.0.1:{{port}} (SMTP e smtp_port).",
+    "phpOther": "O perfil do PHP envia para {{host}}:{{phpPort}}, não para o Mailpit (127.0.0.1:{{port}}).",
+    "fixProfile": "Ajustar o perfil…",
+    "projects": "Laravel e outros projetos",
+    "anyLogin": "usuário e senha: qualquer um",
+    "messages": "Mensagens",
+    "keep": "até 500; as mais antigas saem"
+  }
+}

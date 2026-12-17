@@ -1,0 +1,138 @@
+/*
+ * Design tokens in the style of the Windows 11 Settings app (WinUI 3 /
+ * Fluent values). Each color is `light-dark(<light>, <dark>)`: the theme is
+ * the `color-scheme` of <html>, the one of Windows (which WebView2 follows
+ * live) or, with "Tema" in Ajustes (phase 17), `data-theme="light|dark"`,
+ * set by the app before the first paint.
+ *
+ * Accent: the brand color by default (`data-accent="brand"` on <html>, set
+ * by the app before the first paint), taken from the gradient of the icon;
+ * with "Usar a cor de destaque do Windows" (`data-accent="system"`), the
+ * Windows accent shades read in Rust (UISettings) as --sys-accent-*.
+ *
+ * Brand ramp from #3B32FC, the middle of the icon gradient (contrast, WCAG):
+ *   light: fill #3B32FC (white text 6.89:1), text #2C22FC (6.90:1 on #F3F3F3)
+ *   dark:  fill #9F9AFE (black text 8.53:1), text #BCB9FE (8.93:1 on #202020)
+ * The ends of the gradient (#0080FF, #8A0FFC) are decorative only.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --brand-blue: #0080ff;
+  --brand-indigo: #3b32fc;
+  --brand-violet: #8a0ffc;
+  --brand-gradient: linear-gradient(
+    135deg,
+    #0080ff 0%,
+    #0869fc 15%,
+    #3b32fc 50%,
+    #7e17fb 85%,
+    #8a0ffc 100%
+  );
+  --brand-mark-gradient: linear-gradient(135deg, #0a8bff 0%, #3b3bfc 45%, #8a12fc 100%);
+  --brand: light-dark(#3b32fc, #9f9afe);
+  --brand-fg: light-dark(#2c22fc, #bcb9fe);
+  --on-brand: light-dark(#ffffff, #000000);
+
+  --bg-fallback: light-dark(#f3f3f3, #202020);
+  --layer: light-dark(rgba(255, 255, 255, 0.5), rgba(58, 58, 58, 0.3));
+  --layer-stroke: light-dark(rgba(0, 0, 0, 0.058), rgba(0, 0, 0, 0.1));
+  --card: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.051));
+  --card-secondary: light-dark(rgba(246, 246, 246, 0.5), rgba(255, 255, 255, 0.03));
+  --card-hover: light-dark(rgba(249, 249, 249, 0.5), rgba(255, 255, 255, 0.084));
+  --card-stroke: light-dark(rgba(0, 0, 0, 0.058), rgba(0, 0, 0, 0.1));
+  --divider: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.084));
+  --subtle-hover: light-dark(rgba(0, 0, 0, 0.037), rgba(255, 255, 255, 0.061));
+  --subtle-pressed: light-dark(rgba(0, 0, 0, 0.024), rgba(255, 255, 255, 0.042));
+  --control: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.061));
+  --control-hover: light-dark(rgba(249, 249, 249, 0.5), rgba(255, 255, 255, 0.084));
+  --control-pressed: light-dark(rgba(249, 249, 249, 0.3), rgba(255, 255, 255, 0.033));
+  --control-stroke: light-dark(rgba(0, 0, 0, 0.058), rgba(255, 255, 255, 0.07));
+  --control-stroke-bottom: light-dark(rgba(0, 0, 0, 0.162), rgba(255, 255, 255, 0.093));
+  --control-strong: light-dark(rgba(0, 0, 0, 0.446), rgba(255, 255, 255, 0.544));
+  --fg-1: light-dark(rgba(0, 0, 0, 0.896), #ffffff);
+  --fg-2: light-dark(rgba(0, 0, 0, 0.606), rgba(255, 255, 255, 0.786));
+  --fg-3: light-dark(rgba(0, 0, 0, 0.56), rgba(255, 255, 255, 0.544));
+  --fg-disabled: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.363));
+  --dialog: light-dark(#ffffff, #2b2b2b);
+  --dialog-footer: light-dark(#f3f3f3, #202020);
+  --smoke: rgba(0, 0, 0, 0.3);
+
+  --accent: light-dark(var(--sys-accent-dark1, #005fb8), var(--sys-accent-light2, #60cdff));
+  --accent-fg: light-dark(var(--sys-accent-dark2, #003e92), var(--sys-accent-light3, #99ebff));
+  --on-accent: light-dark(#ffffff, #000000);
+
+  --success: light-dark(#0f7b0f, #6ccb5f);
+  --success-bg: light-dark(#dff6dd, #393d1b);
+  --caution: light-dark(#9d5d00, #fce100);
+  --caution-bg: light-dark(#fff4ce, #433519);
+  --critical: light-dark(#c42b1c, #ff99a4);
+  --critical-bg: light-dark(#fde7e9, #442726);
+  --neutral-badge: light-dark(rgba(0, 0, 0, 0.446), rgba(255, 255, 255, 0.544));
+
+  /* The color of each area (phase 17): the icons of the navigation pane and
+   * the illustrations. At least 3:1 on the layer, in both themes. */
+  --area-home: light-dark(#3b32fc, #9f9afe);
+  --area-projects: light-dark(#b45309, #fbbf24);
+  --area-php: light-dark(#5b5bd6, #a5a5ff);
+  --area-node: light-dark(#2f7d32, #6ccb5f);
+  --area-python: light-dark(#1d6fb8, #60a5fa);
+  --area-java: light-dark(#b91c1c, #f87171);
+  --area-data: light-dark(#0f7b7b, #2dd4bf);
+  --area-mail: light-dark(#c2410c, #fb923c);
+  --area-web: light-dark(#0369a1, #38bdf8);
+  --area-system: light-dark(#5f6368, #b0b5bb);
+
+  /* The WinUI focus ring: a dark outer line and a light inner one, seen on
+   * any background. */
+  --focus-outer: light-dark(rgba(0, 0, 0, 0.896), #ffffff);
+  --focus-inner: light-dark(#ffffff, rgba(0, 0, 0, 0.7));
+}
+
+/* The theme chosen in Ajustes (phase 17); without it, the one of Windows. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* The brand color replaces the Windows accent (both themes: the --brand
+ * values above already follow the theme). */
+:root[data-accent="brand"] {
+  --accent: var(--brand);
+  --accent-fg: var(--brand-fg);
+  --on-accent: var(--on-brand);
+}
+
+/* High contrast (Windows contrast themes): the system colors, no Mica, every
+ * border visible. */
+@media (forced-colors: active) {
+  :root {
+    --layer: Canvas;
+    --card: Canvas;
+    --card-secondary: Canvas;
+    --dialog: Canvas;
+    --card-stroke: CanvasText;
+    --layer-stroke: CanvasText;
+    --control-stroke: ButtonText;
+    --divider: CanvasText;
+    --accent: Highlight;
+    --accent-fg: LinkText;
+    --on-accent: HighlightText;
+    --focus-outer: Highlight;
+    --focus-inner: Canvas;
+    --area-home: CanvasText;
+    --area-projects: CanvasText;
+    --area-php: CanvasText;
+    --area-node: CanvasText;
+    --area-python: CanvasText;
+    --area-java: CanvasText;
+    --area-data: CanvasText;
+    --area-mail: CanvasText;
+    --area-web: CanvasText;
+    --area-system: CanvasText;
+  }
+}

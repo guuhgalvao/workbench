@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Workbench icon. Generated from the geometry of 'Geometric W Cube on Gradient.png'. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0080FF"/>
+      <stop offset="0.15" stop-color="#0869FC"/>
+      <stop offset="0.5" stop-color="#3B32FC"/>
+      <stop offset="0.85" stop-color="#7E17FB"/>
+      <stop offset="1" stop-color="#8A0FFC"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="211" fill="url(#bg)"/>
+  <path d="M214.6 375.2Q214.6 355.4 231.9 364.8L347.3 427.1Q353.6 430.5 353.6 437.7L353.6 740.0L239.9 663.2Q214.6 646.1 214.6 615.6Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M809.4 615.6Q809.4 646.1 784.1 663.2L670.4 740.0L670.4 437.7Q670.4 430.5 676.7 427.1L792.1 364.8Q809.4 355.4 809.4 375.2Z" fill="#DEE0E8" stroke="#DEE0E8" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M353.6 617.5L503.1 516.7Q512.0 510.7 512.0 521.4L512.0 665.0L390.1 747.3Q375.2 757.4 365.4 749.5L353.6 740.0Z" fill="#E5E6EE" stroke="#E5E6EE" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M670.4 740.0L658.6 749.5Q648.8 757.4 633.9 747.3L512.0 665.0L512.0 521.4Q512.0 510.7 520.9 516.7L670.4 617.5Z" fill="#D2D5DD" stroke="#D2D5DD" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M494.6 196.6Q512.0 187.2 529.4 196.6L749.4 315.1Q766.8 324.5 749.4 333.9L529.4 452.8Q512.0 462.2 494.6 452.8L274.6 333.9Q257.2 324.5 274.6 315.1Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

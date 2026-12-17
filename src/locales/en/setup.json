@@ -1,0 +1,110 @@
+{
+  "title": "Set up Workbench",
+  "subtitle": "Root: {{root}}",
+  "failed": "Could not go on",
+  "back": "Back",
+  "next": "Continue",
+  "welcome": {
+    "title": "Start from scratch",
+    "text": "Choose the tools and Workbench downloads and configures them. Nothing changes before you apply, and what is already on the PC stays as it is.",
+    "skip": "Skip for now: the root stays empty",
+    "question": "How do you want to start?",
+    "importTitle": "Import settings",
+    "importText": "Use the file exported from another Workbench: the versions, the PHP profile, the sites and the settings. You check everything first."
+  },
+  "stopped": {
+    "title": "A setup stopped halfway",
+    "text": "What was installed stays.",
+    "resume": "Resume",
+    "discard": "Discard"
+  },
+  "groups": {
+    "languages": "Languages",
+    "services": "Services",
+    "web": "Web",
+    "tools": "Tools"
+  },
+  "items": {
+    "php": "PHP",
+    "composer": "Composer",
+    "node": "Node.js",
+    "pnpm": "pnpm",
+    "yarn": "Yarn",
+    "bun": "Bun",
+    "deno": "Deno",
+    "python": "Python",
+    "uv": "uv",
+    "java": "Java (JDK)",
+    "git": "Git",
+    "sqlite": "SQLite",
+    "nginx": "Nginx",
+    "mysql": "MySQL",
+    "postgresql": "PostgreSQL",
+    "postgis": "PostGIS",
+    "mailpit": "Mailpit",
+    "share": "Sharing (cloudflared)"
+  },
+  "stack": {
+    "found": "On this PC: {{version}} ({{folder}})",
+    "requires": "Needs {{name}}",
+    "keptTitle": "What is on this PC stays as it is",
+    "kept": "After the integration, the Workbench version comes first in the user PATH.",
+    "marked": "Also marked: {{names}}, because {{by}} needs it.",
+    "unmarked": "Also unmarked: {{names}}, which needs {{by}}."
+  },
+  "integration": {
+    "title": "Integration",
+    "path": "Add to the user PATH",
+    "pathNote": "Backed up first. The system PATH does not change.",
+    "autostart": "Start with Windows",
+    "dns": ".test domains",
+    "dnsNote": "A local DNS and a Windows rule, which asks for administrator.",
+    "https": "Local HTTPS",
+    "httpsNote": "A certificate authority of its own; Windows asks you to confirm.",
+    "terminal": "The terminal hook (the version of each project in PowerShell) is turned on later, in Settings > Terminal."
+  },
+  "summary": {
+    "title": "What will be installed",
+    "installed": "{{version}} · already installed",
+    "download": "{{version}} · to download",
+    "added": "{{name}} was added because {{by}} needs it.",
+    "adminTitle": "Windows will ask for administrator",
+    "admin": "Once, for Visual C++ and the rule of the .test domains.",
+    "scriptsTitle": "PowerShell will not run npm (execution policy {{policy}})",
+    "scripts": "Windows blocks npm.ps1 and the .ps1 of the global packages. The terminals Workbench opens run them; for the others, run this in PowerShell, without administrator: {{command}}",
+    "password": "Password of the databases",
+    "passwordNote": "Used for root of MySQL and postgres of PostgreSQL, and remembered on this PC. The Databases page shows and changes it.",
+    "apply": "Apply",
+    "passwordShow": "Show",
+    "passwordHide": "Hide",
+    "passwordNew": "Generate another",
+    "passwordRule": "8 to 128 characters, no spaces or accents."
+  },
+  "progress": {
+    "running": "Setting up",
+    "failed": "The setup stopped",
+    "resume": "Go back and choose Resume: what was done is not done again.",
+    "cancelled": "Setup cancelled",
+    "done": "Done",
+    "doneText": "Open a new terminal to use the tools.",
+    "open": "Open Workbench",
+    "title": "Setting up Workbench",
+    "importTitle": "Importing the settings",
+    "overall": "Step {{n}} of {{total}} · {{percent}}%"
+  },
+  "job": {
+    "title": "Set up Workbench",
+    "done": "Setup finished"
+  },
+  "steps": {
+    "prepare": "Prepare the folders",
+    "admin": "Ask for administrator",
+    "install": "Install",
+    "integrate": "Integrate with this PC",
+    "autostart": "Start with Windows",
+    "https": "Create the local HTTPS",
+    "database": "Create the database",
+    "services": "Start the services",
+    "rootPassword": "Set the password of MySQL"
+  }
+}

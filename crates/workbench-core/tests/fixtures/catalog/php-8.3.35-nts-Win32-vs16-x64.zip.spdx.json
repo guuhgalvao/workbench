@@ -1,0 +1,96 @@
+{
+ "spdxVersion": "SPDX-2.3",
+ "dataLicense": "CC0-1.0",
+ "SPDXID": "SPDXRef-DOCUMENT",
+ "name": "php-8.3.35",
+ "documentNamespace": "https://downloads.php.net/~windows/releases/php-8.3.35-nts-Win32-vs16-x64.zip.spdx.json",
+ "documentDescribes": [
+  "SPDXRef-PHP"
+ ],
+ "packages": [
+  {
+   "name": "php",
+   "SPDXID": "SPDXRef-PHP",
+   "versionInfo": "8.3.35",
+   "downloadLocation": "https://downloads.php.net/~windows/releases/php-8.3.35-nts-Win32-vs16-x64.zip",
+   "filesAnalyzed": false,
+   "licenseConcluded": "PHP-3.01",
+   "licenseDeclared": "PHP-3.01",
+   "copyrightText": "Copyright (c) 1999 - 2024 The PHP Group. All rights reserved.",
+   "supplier": "Organization: PHP Group",
+   "originator": "Organization: PHP Group",
+   "primaryPackagePurpose": "APPLICATION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:generic/php@8.3.35"
+    },
+    {
+     "referenceCategory": "SECURITY",
+     "referenceType": "cpe23Type",
+     "referenceLocator": "cpe:2.3:a:php:php:8.3.35:*:*:*:*:*:*:*"
+    }
+   ],
+   "annotations": [
+    {
+     "annotationDate": "2026-09-22T11:35:45Z",
+     "annotationType": "OTHER",
+     "annotator": "Tool: php-8.3.35",
+     "comment": "php:dependency-sbom-status=present"
+    }
+   ],
+   "packageFileName": "php-8.3.35-nts-Win32-vs16-x64.zip",
+   "checksums": [
+    {
+     "algorithm": "SHA256",
+     "checksumValue": "25a8e2ac9ff30f1d768d1447c09a600617fa6e6082729f6e95f008b59c91fe45"
+    }
+   ]
+  },
+  {
+   "name": "ICU",
+   "SPDXID": "SPDXRef-Dependency-ICU-72.1-1-24",
+   "versionInfo": "72.1-1",
+   "packageFileName": "ICU-72.1-1-vs16-x64.zip",
+   "downloadLocation": "https://downloads.php.net/~windows/php-sdk/deps/vs16/x64/ICU-72.1-1-vs16-x64.zip",
+   "filesAnalyzed": false,
+   "licenseConcluded": "Unicode-DFS-2016",
+   "licenseDeclared": "Unicode-DFS-2016",
+   "copyrightText": "See accompanying license and notice files.",
+   "supplier": "Organization: Winlibs",
+   "originator": "Organization: unicode-org",
+   "primaryPackagePurpose": "LIBRARY",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:generic/icu@72.1"
+    },
+    {
+     "referenceCategory": "OTHER",
+     "referenceType": "website",
+     "referenceLocator": "https://github.com/unicode-org/icu"
+    },
+    {
+     "referenceCategory": "OTHER",
+     "referenceType": "website",
+     "referenceLocator": "https://github.com/unicode-org/icu/tree/release-72-1"
+    },
+    {
+     "referenceCategory": "OTHER",
+     "referenceType": "website",
+     "referenceLocator": "git+https://github.com/winlibs/icu4c.git@c4b64c7513cd7c94c19eb2745f721be4bff194de"
+    }
+   ],
+   "annotations": [
+    {
+     "annotationType": "OTHER",
+     "annotator": "Tool: winlib-builder-sbom-1.0.0",
+     "annotationDate": "2026-07-13T03:04:09Z",
+     "comment": "source-origin=winlibs-fork; upstream=unicode-org/icu@release-72-1; source=winlibs/icu4c@icu4c-72.1-1; source-commit=c4b64c7513cd7c94c19eb2745f721be4bff194de"
+    }
+   ]
+  }
+ ]
+}

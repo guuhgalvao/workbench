@@ -1,0 +1,15 @@
+{
+  "page": {
+    "lineJunction": "Uma junção por linha",
+    "lineJunctionText": "Cada linha tem a sua junção (<code>bin\\python\\3.13</code>), que acompanha o patch mais novo e fica registrada para o <code>py</code> e o uv. Crie os venvs por ela ou pelo uv: um venv criado por <code>bin\\python\\current</code> quebra quando a versão ativa muda de linha.",
+    "pipFolders": "Pastas do pip",
+    "integrated": "O PATH do usuário tem bin\\python\\current e o Scripts dela, e o pip guarda o cache e os pacotes do usuário em data\\."
+  },
+  "uv": {
+    "onlyWorkbench": "Só os Pythons do Workbench",
+    "onlyWorkbenchText": "O uv não baixa Pythons: usa as versões de bin\\python, pelo PATH e pelo registro (PEP 514). Instale a linha que o projeto pede na tela Python.",
+    "folders": "Pastas do uv",
+    "paths": "cache: {{cache}} · ferramentas: {{tools}} · atalhos: {{bin}}",
+    "integrated": "O PATH do usuário tem bin\\uv\\current e data\\uv\\bin, e as variáveis do uv apontam para data\\."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "group": "Exportar e importar",
+  "export": {
+    "title": "Exportar as configurações",
+    "card": "Um arquivo com as versões, o perfil do PHP, os sites e os ajustes, para outro PC.",
+    "button": "Exportar…",
+    "description": "Um arquivo .json sem senhas, chaves, bancos nem projetos.",
+    "confirm": "Escolher onde salvar",
+    "sites_one": "{{count}} site com ajustes",
+    "sites_other": "{{count}} sites com ajustes",
+    "sites_zero": "Nenhum site com ajustes",
+    "overrides_one": "Ajustes de {{count}} linha do PHP",
+    "overrides_other": "Ajustes de {{count}} linhas do PHP",
+    "overrides_zero": "Sem ajustes por versão do PHP",
+    "leftOut": "Fica de fora:",
+    "written": "Arquivo gravado",
+    "failed": "Não foi possível exportar"
+  },
+  "import": {
+    "title": "Importar configurações",
+    "card": "Aplica um arquivo exportado. Nada é removido, e você confere tudo antes.",
+    "button": "Importar…",
+    "confirm": "Importar",
+    "install": "será instalada",
+    "keep": "já está aqui",
+    "skip": "fica de fora",
+    "activate": "vira a ativa",
+    "conflicts": "Fica o que está neste PC; marque para usar o do arquivo:",
+    "here": "Aqui: {{here}} · No arquivo: {{there}}",
+    "nothing": "Não há nada para mudar.",
+    "userPath": "Integração: o PATH e as variáveis do usuário.",
+    "autostart": "Integração: iniciar com o Windows.",
+    "databases": "Cria os dados vazios de {{names}}, com a senha dos bancos (ela nunca vai no arquivo).",
+    "failed": "Não foi possível importar"
+  },
+  "parts": {
+    "tools": "Ferramentas",
+    "php": "Perfil do PHP",
+    "sites": "Sites",
+    "app": "Ajustes do app",
+    "integration": "Integração"
+  },
+  "job": {
+    "running": "Importando as configurações",
+    "done": "Configurações importadas",
+    "partly": "Importado, menos estes itens",
+    "cancelled": "Importação cancelada",
+    "next": "Abra um terminal novo. Se faltarem, crie os dados dos bancos nas telas deles e a CA em Domínios e HTTPS."
+  },
+  "conflict": {
+    "active": "Versão ativa de {{name}}",
+    "site": "Site {{name}}",
+    "setting": "Ajuste {{name}}"
+  },
+  "notes": {
+    "unknownKey": "{{subject}}: esta versão não conhece, ignorado",
+    "pathOutside": "{{subject}}: pasta fora da raiz, ignorada",
+    "versionReplaced": "Versão fora do catálogo, trocada pela mais nova da linha: {{subject}}",
+    "versionMissing": "{{subject}}: não está no catálogo, fica de fora",
+    "catalog": "{{subject}}: não foi possível ler o catálogo, fica de fora",
+    "overrideLater": "Ajustes do PHP {{subject}}: não há versão dessa linha; importe de novo depois de instalar",
+    "vcredist": "Falta o Visual C++, que o PHP pede: instale em Diagnóstico.",
+    "phpIni": "Os PHP instalados mantêm o php.ini até o perfil ser aplicado.",
+    "shellHook": "O gancho do terminal não entra pela importação: instale em Ajustes > Terminal.",
+    "restart": "{{subject}}: a porta muda; reinicie o serviço",
+    "otherRoot": "Outra raiz está integrada neste PC: a integração não é trocada."
+  },
+  "refused": {
+    "notSettings": "Este arquivo não é uma exportação do Workbench",
+    "newer": "O arquivo é de uma versão mais nova do Workbench",
+    "tooLarge": "O arquivo é grande demais",
+    "profile": "Recusado: o arquivo traz um ajuste do PHP que não é aceito",
+    "badValue": "Recusado: o arquivo traz um valor que não é aceito"
+  },
+  "leftOut": {
+    "secrets": "Senhas, chaves, certificados, bancos, arquivos .env e projetos",
+    "appSetting_one": "{{count}} ajuste do app que a importação não aceita",
+    "appSetting_other": "{{count}} ajustes do app que a importação não aceita",
+    "nginxExtra_one": "{{count}} arquivo de regras do Nginx escrito à mão",
+    "nginxExtra_other": "{{count}} arquivos de regras do Nginx escritos à mão",
+    "siteOutside_one": "{{count}} site em pasta fora da raiz",
+    "siteOutside_other": "{{count}} sites em pastas fora da raiz",
+    "pathOutside_one": "{{count}} pasta fora da raiz",
+    "pathOutside_other": "{{count}} pastas fora da raiz",
+    "profileSetting_one": "{{count}} ajuste do PHP só deste PC",
+    "profileSetting_other": "{{count}} ajustes do PHP só deste PC"
+  }
+}

@@ -1,0 +1,8 @@
+*.rs text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+/crates/workbench-core/tests/fixtures/* text eol=lf
+# The default PHP profile is a test fixture too (include_str!): the app writes
+# it with LF, so a CRLF checkout (core.autocrlf=true, as on the CI runner)
+# would make "save changes only that line" fail.
+/docs/spec/profile.json text eol=lf

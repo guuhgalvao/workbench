@@ -1,0 +1,88 @@
+{
+  "group": "Export and import",
+  "export": {
+    "title": "Export the settings",
+    "card": "One file with the versions, the PHP profile, the sites and the settings, for another PC.",
+    "button": "Export…",
+    "description": "A .json file without passwords, keys, databases or projects.",
+    "confirm": "Choose where to save",
+    "sites_one": "{{count}} site with adjustments",
+    "sites_other": "{{count}} sites with adjustments",
+    "sites_zero": "No site with adjustments",
+    "overrides_one": "Adjustments of {{count}} PHP line",
+    "overrides_other": "Adjustments of {{count}} PHP lines",
+    "overrides_zero": "No adjustments by PHP version",
+    "leftOut": "Left out:",
+    "written": "File written",
+    "failed": "Could not export"
+  },
+  "import": {
+    "title": "Import settings",
+    "card": "Applies an exported file. Nothing is removed, and you review everything first.",
+    "button": "Import…",
+    "confirm": "Import",
+    "install": "will be installed",
+    "keep": "already here",
+    "skip": "left out",
+    "activate": "becomes the active one",
+    "conflicts": "What is on this PC stays; check to use the one of the file:",
+    "here": "Here: {{here}} · In the file: {{there}}",
+    "nothing": "Nothing to change.",
+    "userPath": "Integration: the user PATH and variables.",
+    "autostart": "Integration: start with Windows.",
+    "databases": "Makes the empty data of {{names}}, with the password of the databases (it never goes in the file).",
+    "failed": "Could not import"
+  },
+  "parts": {
+    "tools": "Tools",
+    "php": "PHP profile",
+    "sites": "Sites",
+    "app": "App settings",
+    "integration": "Integration"
+  },
+  "job": {
+    "running": "Importing the settings",
+    "done": "Settings imported",
+    "partly": "Imported, except these items",
+    "cancelled": "Import cancelled",
+    "next": "Open a new terminal. If missing, create the data of the databases on their screens and the CA on Domains and HTTPS."
+  },
+  "conflict": {
+    "active": "Active version of {{name}}",
+    "site": "Site {{name}}",
+    "setting": "Setting {{name}}"
+  },
+  "notes": {
+    "unknownKey": "{{subject}}: unknown to this version, ignored",
+    "pathOutside": "{{subject}}: folder outside the root, ignored",
+    "versionReplaced": "Version not in the catalog, replaced by the newest of its line: {{subject}}",
+    "versionMissing": "{{subject}}: not in the catalog, left out",
+    "catalog": "{{subject}}: the catalog could not be read, left out",
+    "overrideLater": "Adjustments of PHP {{subject}}: there is no version of that line; import again after installing",
+    "vcredist": "The Visual C++ runtime PHP needs is missing: install it from Diagnostics.",
+    "phpIni": "Installed PHP versions keep their php.ini until the profile is applied.",
+    "shellHook": "The terminal hook is not installed by an import: install it in Settings > Terminal.",
+    "restart": "{{subject}}: the port changes; restart the service",
+    "otherRoot": "Another root is integrated on this PC: the integration is not switched."
+  },
+  "refused": {
+    "notSettings": "This file is not a Workbench export",
+    "newer": "The file is from a newer version of Workbench",
+    "tooLarge": "The file is too large",
+    "profile": "Refused: the file has a PHP setting that is not accepted",
+    "badValue": "Refused: the file has a value that is not accepted"
+  },
+  "leftOut": {
+    "secrets": "Passwords, keys, certificates, databases, .env files and projects",
+    "appSetting_one": "{{count}} app setting an import does not accept",
+    "appSetting_other": "{{count}} app settings an import does not accept",
+    "nginxExtra_one": "{{count}} Nginx rule file written by hand",
+    "nginxExtra_other": "{{count}} Nginx rule files written by hand",
+    "siteOutside_one": "{{count}} site in a folder outside the root",
+    "siteOutside_other": "{{count}} sites in folders outside the root",
+    "pathOutside_one": "{{count}} folder outside the root",
+    "pathOutside_other": "{{count}} folders outside the root",
+    "profileSetting_one": "{{count}} PHP setting of this PC only",
+    "profileSetting_other": "{{count}} PHP settings of this PC only"
+  }
+}
