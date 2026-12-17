@@ -298,6 +298,10 @@ fn parse_list(text: &str, env: &GitEnv) -> ConfigView {
     let mut helpers: Vec<String> = Vec::new();
     for e in fields.chunks(3).filter(|c| c.len() == 3) {
         let (scope, origin, kv) = (e[0], norm(e[1].trim_start_matches("file:")), e[2]);
+        // The settings of the repository `wb` runs in are not the user's.
+        if matches!(scope, "local" | "worktree") {
+            continue;
+        }
         let (key, value) = kv.split_once('\n').unwrap_or((kv, ""));
         let key = key.to_string();
         let from = if origin == workbench || origin.ends_with("etc\\git\\gitconfig") {

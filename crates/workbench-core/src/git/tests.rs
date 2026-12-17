@@ -126,7 +126,9 @@ fn the_list_of_git_becomes_the_view_of_the_keys() {
          system\0file:{ours}\0http.sslbackend\nschannel\0\
          global\0file:{theirs}\0user.name\nAda\0\
          global\0file:{theirs}\0core.autocrlf\ninput\0\
-         global\0file:{theirs}\0url.https://t:SECRET@h/.insteadof\nhttps://h/\0"
+         global\0file:{theirs}\0url.https://t:SECRET@h/.insteadof\nhttps://h/\0\
+         local\0file:.git/config\0user.name\nSomebody\0\
+         worktree\0file:.git/config.worktree\0credential.helper\nother\0"
     );
     let v = parse_list_for_tests(&text, &env);
     let autocrlf = v.get("core.autocrlf").unwrap();
