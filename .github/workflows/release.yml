@@ -47,10 +47,16 @@ jobs:
 
       - run: npm ci
 
+      # The whole tag (with the -rc.N) goes into the executables: the update
+      # compares it with the releases.
       - name: Build Workbench.exe
+        env:
+          WB_RELEASE: ${{ github.ref_name }}
         run: npx tauri build --no-bundle
 
       - name: Build wb.exe
+        env:
+          WB_RELEASE: ${{ github.ref_name }}
         run: cargo build --release -p wb
 
       # The license texts of the crates and npm packages in the executables.

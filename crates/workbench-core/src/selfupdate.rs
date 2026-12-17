@@ -1,14 +1,14 @@
 //! The update of Workbench itself (phase 24): seen in the releases of the
 //! public repository, checked, and swapped only when the person asks.
 //!
-//! - [`releases`]: the list of the releases, cached with its `ETag`.
-//! - [`stage`]: the download and the checks, in `tmp\staging\self-update-<v>`.
+//! - `releases`: the list of the releases, cached with its `ETag`.
+//! - `stage`: the download and the checks, in `tmp\staging\self-update-<v>`.
 //!   A file that does not check is never run.
-//! - [`journal`]: `tmp\staging\self-update.json`, the state of a swap, and
+//! - `journal`: `tmp\staging\self-update.json`, the state of a swap, and
 //!   what an executable that opens does with one that stopped half way.
-//! - [`swap`]: the copy of the executables in use to `data\backup\<ts>-update`
+//! - `swap`: the copy of the executables in use to `data\backup\<ts>-update`
 //!   and their replacement in place.
-//! - [`guard`]: the copy of the old `Workbench.exe` that swaps the files,
+//! - `guard`: the copy of the old `Workbench.exe` that swaps the files,
 //!   opens the new one and goes back when it does not answer.
 //!
 //! Nothing here runs elevated, and nothing is removed for good.
