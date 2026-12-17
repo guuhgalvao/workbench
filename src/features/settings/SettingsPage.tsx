@@ -17,6 +17,7 @@ import { InfoBar, PageHeader, SettingsCard, SettingsGroup } from "../../componen
 import { RootGroup } from "./RootGroup";
 import { TerminalGroup } from "./TerminalGroup";
 import { TransferGroup } from "../transfer/TransferGroup";
+import { UpdateCards } from "../selfupdate/UpdateParts";
 import { Button } from "../../components/ui/button";
 import {
   Dialog,
@@ -193,11 +194,7 @@ export function SettingsPage() {
         <TransferGroup />
 
         <SettingsGroup title={t("settings.about.group")}>
-          <SettingsCard
-            icon={<img src="/mark.svg" alt="" className="size-5" />}
-            title="Workbench"
-            description={info.data ? t("settings.about.version", { version: info.data.version }) : "…"}
-          />
+          <UpdateCards />
           <SettingsCard
             icon={<FluentIcon glyph={G.folder} size={20} />}
             title={t("settings.about.root")}

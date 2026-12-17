@@ -67,6 +67,9 @@ struct Global {
     /// Folder used instead of the Recycle Bin (tests).
     #[arg(long, global = true, hide = true, requires = "root")]
     trash_dir: Option<PathBuf>,
+    /// Folder used instead of the releases on GitHub (tests).
+    #[arg(long, global = true, hide = true, requires = "root")]
+    update_dir: Option<PathBuf>,
     /// Folder used as the user profile (the Git config, the ignore file and
     /// the SSH keys; tests). Without it a fake --root gets <root>\tmp\home.
     #[arg(long, global = true, hide = true, requires = "root")]
@@ -287,6 +290,10 @@ enum Command {
     /// Where this root is; repair a moved or copied one (phase 23).
     #[command(subcommand)]
     Root(cmd::root::RootCommand),
+    /// The update of Workbench itself (phase 24): the version in use, a newer
+    /// one on GitHub, and going back.
+    #[command(subcommand, name = "self")]
+    SelfUpdate(cmd::selfupdate::SelfCommand),
     /// What needs administrator (phase 23): a closed list, simulated first.
     #[command(subcommand)]
     Admin(cmd::admin::AdminCommand),
@@ -328,7 +335,11 @@ fn cli_main() -> ExitCode {
 fn run(cli: &Cli) -> Result<ExitCode, Error> {
     let ctx = Ctx::new(&cli.global)?;
     let g = &cli.global;
+    if !matches!(cli.command, Command::SelfUpdate(_)) {
+        cmd::selfupdate::resume_cut(&ctx.layout);
+    }
     match &cli.command {
+        Command::SelfUpdate(c) => cmd::selfupdate::self_command(&ctx, g, c),
         Command::Php(c) => cmd::php::php_command(&ctx, g, c),
         Command::Doctor { json } => cmd::doctor::doctor(&ctx, *json),
         Command::Conflicts { json } => cmd::doctor::conflicts(&ctx, *json),

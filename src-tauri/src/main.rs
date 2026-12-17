@@ -22,6 +22,7 @@ mod picker;
 mod postgres;
 mod profile;
 mod projects;
+mod selfupdate;
 mod services;
 mod session;
 mod setup;
@@ -46,6 +47,11 @@ fn main() {
     if args.get(1).map(String::as_str) == Some(workbench_core::admin::ARG_ADMIN) {
         std::process::exit(workbench_core::admin::elevated_main(&args[2..]));
     }
+    // The guardian of an update (phase 24): the copy of the Workbench in use
+    // that swaps the files after the tray exits. No tray either.
+    if args.get(1).map(String::as_str) == Some(workbench_core::selfupdate::ARG_GUARD) {
+        std::process::exit(selfupdate::guard(&args[2..]));
+    }
     // A loose executable asks where the root is, before anything is written.
     if firstrun::run(&args) {
         return;
@@ -63,6 +69,11 @@ fn main() {
             .map(|s| s.language)
             .unwrap_or_else(|_| workbench_core::appsettings::SYSTEM_LANGUAGE.to_string()),
     );
+    // An update under way or cut (phase 24): the guardian has the word.
+    match selfupdate::on_start(&state.layout) {
+        Some(how) => *state::lock(&state.startup) = Some(how),
+        None => return,
+    }
     // The folders of the app (`app_data_dir` and the like) live in the root,
     // wherever it is: the place is not written in `tauri.conf.json`.
     let data_app = state.layout.root.join(r"data\app");
@@ -90,6 +101,13 @@ fn main() {
             commands::set_autostart,
             commands::get_app_info,
             commands::get_accent,
+            selfupdate::get_self_update,
+            selfupdate::check_self_update,
+            selfupdate::set_self_update_settings,
+            selfupdate::dismiss_self_update,
+            selfupdate::plan_self_update,
+            selfupdate::apply_self_update,
+            selfupdate::rollback_self_update,
             commands::window_ready,
             commands::show_window,
             setup::get_setup,
@@ -273,6 +291,7 @@ fn main() {
             services::start(app.handle());
             dns::start(app.handle());
             session::start(app.handle());
+            selfupdate::watch(app.handle());
             tray::refresh(app.handle());
             let state = app.state::<state::AppState>();
             actions::set_fresh_environment(!state.is_test());

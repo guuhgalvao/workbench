@@ -35,6 +35,7 @@
   "menu": {
     "readError": "Error reading the environment",
     "open": "Open Workbench",
+    "update": "Update to {{version}}…",
     "installPhp": "Install PHP…",
     "installNginx": "Install Nginx…",
     "phpProfile": "PHP profile…",
@@ -126,6 +127,19 @@
     "late": "{{services}} is still stopping after 60 s.\n\nEnd it now? The committed data is kept, but MySQL runs a recovery the next time it starts.",
     "lateConfirm": "End and quit",
     "shutdownReason": "Stopping the Workbench services (MySQL, Mailpit)…"
+  },
+  "update": {
+    "title": "Update Workbench to version {{version}}?",
+    "content": "The services stop and Workbench opens again. The executables in use are kept in data\\backup and come back if the new version does not open.\n\nWhat changes is in Settings > About.",
+    "confirm": "Update and restart",
+    "failed": "Workbench could not be updated.",
+    "notFound": "Version {{version}} is not in the list. Look again.",
+    "noRollback": "There are no executables of an earlier version in data\\backup.",
+    "queueBusy": "There is a download or an install in the queue. Wait for it to finish.",
+    "already": "An update is already under way.",
+    "stillRunning": "Nothing was changed: these services did not stop in time: {{services}}.",
+    "reverted": "Workbench {{version}} did not open, and the earlier version is back.",
+    "abandoned": "Workbench {{version}} was not installed. Nothing was changed."
   },
   "integrate": {
     "kindKept": "{{kind}}, type kept",

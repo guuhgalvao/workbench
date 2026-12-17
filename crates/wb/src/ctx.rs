@@ -82,6 +82,10 @@ pub fn tray_args(g: &Global) -> Vec<String> {
         ("--user-env-key", g.user_env_key.clone()),
         ("--system-env-key", g.system_env_key.clone()),
         ("--run-key", g.run_key.clone()),
+        (
+            "--update-dir",
+            g.update_dir.as_ref().map(|p| p.display().to_string()),
+        ),
     ] {
         if let Some(v) = v {
             a.push(flag.to_string());
@@ -166,6 +170,8 @@ pub(crate) struct CliProgress {
     last: Mutex<String>,
     /// `None` for PHP.
     tool: Option<Tool>,
+    /// The update of Workbench itself.
+    own: bool,
 }
 
 impl CliProgress {
@@ -174,6 +180,15 @@ impl CliProgress {
             cancel: winapi::catch_ctrl_c(),
             last: Mutex::new(String::new()),
             tool: None,
+            own: false,
+        }
+    }
+
+    /// The progress of the update of Workbench itself.
+    pub(crate) fn for_self() -> Self {
+        CliProgress {
+            own: true,
+            ..CliProgress::new()
         }
     }
 
@@ -226,6 +241,9 @@ impl Progress for CliProgress {
                 format!("\r  extracting to tmp\\staging: {done} of {total} files   ")
             }
             Stage::Extracting { .. } => "  extracting to tmp\\staging".into(),
+            Stage::Checking if self.own => {
+                "  checking Workbench.exe and wb.exe (product, version, signature)".into()
+            }
             Stage::Checking => match self.tool {
                 None => "  checking php.exe (php -n -v, version resource)".into(),
                 Some(Tool::Node) => "  checking node.exe (node -v, version resource)".into(),

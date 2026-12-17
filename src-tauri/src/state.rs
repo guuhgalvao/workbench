@@ -51,12 +51,13 @@ pub enum PendingGit {
 /// `--root=X` as `--root X`, for the flags of the root: an app that ignored the
 /// first form would work on the real root.
 pub fn split_flags(args: impl IntoIterator<Item = String>) -> Vec<String> {
-    const FLAGS: [&str; 5] = [
+    const FLAGS: [&str; 6] = [
         "--root",
         "--user-env-key",
         "--system-env-key",
         "--run-key",
         "--home",
+        "--update-dir",
     ];
     args.into_iter()
         .flat_map(|a| match a.split_once('=') {
@@ -113,6 +114,12 @@ pub struct AppState {
     pub start_page: Mutex<Option<String>>,
     /// Another root that was opened while this one runs (phase 23).
     pub relaunch: Mutex<Option<crate::instance::Relaunch>>,
+    /// The update of Workbench itself (phase 24).
+    pub self_update: crate::selfupdate::UpdateHost,
+    /// `--update-dir <folder>`: the releases of a test root.
+    pub update_dir: Option<PathBuf>,
+    /// The swap that brought this process, taken when the services start.
+    pub startup: Mutex<Option<workbench_core::selfupdate::Startup>>,
     /// Downloads and installs.
     pub jobs: Jobs,
     /// The services (phase 8): set once, in `setup`.
@@ -135,6 +142,7 @@ impl AppState {
         let mut flag_root: Option<PathBuf> = None;
         let mut flags = TestEnv::default();
         let mut start_in_tray = false;
+        let mut update_dir: Option<PathBuf> = None;
         let mut it = args.into_iter().skip(1);
         while let Some(a) = it.next() {
             let flag = a.as_str();
@@ -144,7 +152,12 @@ impl AppState {
             }
             if !matches!(
                 flag,
-                "--root" | "--user-env-key" | "--system-env-key" | "--run-key" | "--home"
+                "--root"
+                    | "--user-env-key"
+                    | "--system-env-key"
+                    | "--run-key"
+                    | "--home"
+                    | "--update-dir"
             ) {
                 continue;
             }
@@ -154,6 +167,7 @@ impl AppState {
                 "--user-env-key" => flags.user_env_key = Some(v),
                 "--system-env-key" => flags.system_env_key = Some(v),
                 "--home" => flags.home = Some(PathBuf::from(v)),
+                "--update-dir" => update_dir = Some(PathBuf::from(v)),
                 _ => flags.run_key = Some(v),
             }
         }
@@ -191,6 +205,9 @@ impl AppState {
             pending_tool_remove: Mutex::new(None),
             start_page: Mutex::new(None),
             relaunch: Mutex::new(None),
+            self_update: crate::selfupdate::UpdateHost::default(),
+            update_dir,
+            startup: Mutex::new(None),
             jobs: Jobs::default(),
             supervisor: OnceLock::new(),
             pipe_error: Mutex::new(None),

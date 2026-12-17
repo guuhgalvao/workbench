@@ -225,6 +225,29 @@ pub fn quit_while_busy(app: &AppHandle) {
     on_dialog_thread(app, confirm_quit);
 }
 
+/// "Atualizar para …" in the tray menu (phase 24).
+pub fn self_update(app: &AppHandle) {
+    on_dialog_thread(app, |app| {
+        let Some(version) = crate::selfupdate::available(&app.state::<AppState>()) else {
+            return;
+        };
+        let answer = show(&Spec {
+            title: &t().window.title,
+            instruction: &tr!(t().update.title, version = version),
+            content: &t().update.content,
+            icon: Icon::Info,
+            confirm: Some(&t().update.confirm),
+            radios: &[],
+            default_radio: 0,
+            verification: None,
+            cancel: None,
+        });
+        if answer.is_ok_and(|a| a.confirmed) {
+            crate::selfupdate::start_from_tray(app, &version);
+        }
+    });
+}
+
 /// Another root was opened while this one runs (phase 23): one at a time.
 pub fn other_root(app: &AppHandle) {
     on_dialog_thread(app, |app| {

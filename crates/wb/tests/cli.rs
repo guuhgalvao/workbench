@@ -1567,3 +1567,56 @@ fn root_status_repair_and_undo_of_a_moved_root() {
     assert!(o.status.success(), "{}{}", stdout(&o), stderr(&o));
     assert!(sites().contains("old-wb"));
 }
+
+#[test]
+fn self_update_is_shown_and_simulated_from_a_folder() {
+    let w = world("cli-self");
+    let hub = w.t.path.join("hub");
+    let hub_arg = hub.to_string_lossy().into_owned();
+    let wb = |args: &[&str]| w.wb(&[&["--update-dir", hub_arg.as_str(), "self"], args].concat());
+    workbench_core::testing::fake_workbench_releases(&hub, &["v99.0.0-rc.1", "v98.0.0", "v0.1.0"]);
+
+    // Read-only, and nobody is asked without --refresh.
+    let o = wb(&["status"]);
+    assert!(o.status.success(), "{}", stderr(&o));
+    assert!(stdout(&o).contains("not asked yet"), "{}", stdout(&o));
+    let o = wb(&["status", "--refresh", "--json"]);
+    let v: serde_json::Value = serde_json::from_str(&stdout(&o)).unwrap();
+    assert_eq!(v["available"]["version"], "98.0.0");
+    assert_eq!(v["auto"], false);
+    assert_eq!(v["channel"], "stable");
+    assert!(v["rollback"].is_null() && v["pending"].is_null());
+
+    // Simulated: the notes, and nothing on disk.
+    let o = wb(&["update"]);
+    assert!(stdout(&o).contains("-> 98.0.0"), "{}", stdout(&o));
+    assert!(stdout(&o).contains("what is new in 98.0.0"));
+    assert!(stdout(&o).contains("Simulation"));
+    let o = wb(&["update", "--pre"]);
+    assert!(stdout(&o).contains("-> 99.0.0-rc.1"), "{}", stdout(&o));
+    assert!(!w.l.staging_dir().exists() && !w.l.backup_dir().exists());
+    // Never an older one, and only the wb of the root may apply.
+    let o = wb(&["update", "0.1.0"]);
+    assert!(!o.status.success());
+    assert!(stderr(&o).contains("is not newer"), "{}", stderr(&o));
+    let o = wb(&["update", "--apply"]);
+    assert!(!o.status.success());
+    assert!(stderr(&o).contains("this wb is"), "{}", stderr(&o));
+    let o = wb(&["rollback"]);
+    assert!(stdout(&o).contains("no executables of an older"));
+
+    // The settings, written only with --apply.
+    let o = wb(&["config", "--channel", "pre", "--auto", "on"]);
+    assert!(stdout(&o).contains("stable -> pre") && stdout(&o).contains("Simulation"));
+    assert!(!w.l.settings_path().exists());
+    let o = wb(&["config", "--channel", "pre", "--auto", "on", "--apply"]);
+    assert!(o.status.success(), "{}", stderr(&o));
+    let o = wb(&["status", "--json"]);
+    let v: serde_json::Value = serde_json::from_str(&stdout(&o)).unwrap();
+    assert_eq!(v["available"]["version"], "99.0.0-rc.1");
+
+    // A test root never asks GitHub.
+    let o = w.wb(&["self", "status", "--refresh"]);
+    assert!(!o.status.success());
+    assert!(stderr(&o).contains("--update-dir"), "{}", stderr(&o));
+}

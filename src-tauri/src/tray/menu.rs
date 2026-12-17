@@ -13,6 +13,15 @@ pub(super) fn build_menu(app: &AppHandle, s: Option<&Snapshot>) -> tauri::Result
         true,
         None::<&str>,
     )?));
+    if let Some(v) = crate::selfupdate::available(&app.state::<AppState>()) {
+        items.push(Box::new(MenuItem::with_id(
+            app,
+            "self-update",
+            tr!(t().menu.update, version = v),
+            true,
+            None::<&str>,
+        )?));
+    }
     if s.is_none() {
         items.push(Box::new(MenuItem::with_id(
             app,
