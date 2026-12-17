@@ -288,6 +288,25 @@ pub fn rename_no_replace(from: &Path, to: &Path) -> std::io::Result<()> {
         .map_err(io_err)
 }
 
+/// Renames `from` to `to` on the same volume in one step, replacing `to`: the
+/// name always has a file. Fails while `to` runs or is open without sharing.
+pub fn replace_file(from: &Path, to: &Path) -> std::io::Result<()> {
+    use windows::Win32::Storage::FileSystem::{
+        MOVEFILE_REPLACE_EXISTING, MOVEFILE_WRITE_THROUGH, MoveFileExW,
+    };
+    let f = wide(verbatim(from).as_os_str());
+    let t = wide(verbatim(to).as_os_str());
+    // SAFETY: both names are NUL-terminated and outlive the call.
+    unsafe {
+        MoveFileExW(
+            PCWSTR(f.as_ptr()),
+            PCWSTR(t.as_ptr()),
+            MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH,
+        )
+    }
+    .map_err(io_err)
+}
+
 /// The volume GUID of the volume of `path` (`{ed9c2374-…}`), as the
 /// Recycle Bin settings name it.
 pub fn volume_guid(path: &Path) -> Option<String> {

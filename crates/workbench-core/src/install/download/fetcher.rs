@@ -31,6 +31,27 @@ pub trait Fetcher: Send + Sync {
         })?;
         Ok(s)
     }
+
+    /// [`Fetcher::text`] with the `ETag` of the answer; `None` when the file
+    /// still is the one of `etag` (HTTP 304, which GitHub does not count in its
+    /// limit of requests).
+    fn text_if_changed(
+        &self,
+        url: &str,
+        _etag: Option<&str>,
+    ) -> Result<Option<(String, Option<String>)>> {
+        read_text(url, self.get(url, 0, None)?).map(Some)
+    }
+}
+
+/// The whole body as text, and its `ETag`.
+fn read_text(url: &str, mut r: Response) -> Result<(String, Option<String>)> {
+    let mut s = String::new();
+    r.body.read_to_string(&mut s).map_err(|e| Error::Network {
+        url: url.to_string(),
+        message: e.to_string(),
+    })?;
+    Ok((s, r.etag))
 }
 
 /// HTTPS with `reqwest` (rustls, Windows certificate store).
@@ -113,6 +134,42 @@ impl Fetcher for HttpFetcher {
             etag,
             body: Box::new(resp),
         })
+    }
+
+    fn text_if_changed(
+        &self,
+        url: &str,
+        etag: Option<&str>,
+    ) -> Result<Option<(String, Option<String>)>> {
+        let Some(etag) = etag else {
+            return read_text(url, self.get(url, 0, None)?).map(Some);
+        };
+        check_url(url)?;
+        let network = |e: reqwest::Error| Error::Network {
+            url: url.to_string(),
+            message: e.to_string(),
+        };
+        let resp = self
+            .client
+            .get(url)
+            .header(reqwest::header::IF_NONE_MATCH, etag)
+            .send()
+            .map_err(network)?;
+        match resp.status().as_u16() {
+            304 => Ok(None),
+            200 => {
+                let etag = resp
+                    .headers()
+                    .get(reqwest::header::ETAG)
+                    .and_then(|v| v.to_str().ok())
+                    .map(str::to_string);
+                Ok(Some((resp.text().map_err(network)?, etag)))
+            }
+            status => Err(Error::Http {
+                url: url.to_string(),
+                status,
+            }),
+        }
     }
 }
 

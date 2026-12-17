@@ -24,9 +24,10 @@ pub use tools::{
     fake_mysql_install, fake_mysql_server, fake_nginx_install, fake_nginx_server, fake_node_dist,
     fake_node_install, fake_pnpm_install, fake_pnpm_releases, fake_postgres_install,
     fake_postgres_server, fake_python_install, fake_python_releases, fake_sqlite_exe,
-    fake_sqlite_install, fake_sqlite_server, fake_uv_releases, fake_yarn_install,
-    fake_yarn_registry, java_zip_entries, mysql_zip_entries, nginx_zip_entries, node_zip_entries,
-    postgres_zip_entries, python_entries, write_tar_gz,
+    fake_sqlite_install, fake_sqlite_server, fake_uv_releases, fake_workbench_exe,
+    fake_workbench_releases, fake_yarn_install, fake_yarn_registry, java_zip_entries,
+    mysql_zip_entries, nginx_zip_entries, node_zip_entries, postgres_zip_entries, python_entries,
+    write_tar_gz,
 };
 
 static COUNTER: AtomicU32 = AtomicU32::new(0);

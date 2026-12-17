@@ -15,6 +15,7 @@ use workbench_core::doctor;
 use workbench_core::install::download::{DirFetcher, NoProgress, RecycleBin, Tools};
 use workbench_core::platform::exec::RealRunner;
 use workbench_core::platform::secret::{self, Password};
+use workbench_core::selfupdate::AppVersion;
 use workbench_core::services::ipc::{self, Request, Response};
 use workbench_core::services::supervisor::{Policy, ServiceStatus, StopOutcome, Supervisor};
 use workbench_core::services::{self, ExternalService, WorkbenchServices};
@@ -117,7 +118,12 @@ fn answer(sup: &Supervisor, layout: &workbench_core::Layout, req: Request) -> Re
         ..Response::default()
     };
     match req {
-        Request::Ping => ok(Vec::new()),
+        // The guardian of an update waits for the version it opened (phase 24).
+        Request::Ping => Response {
+            ok: true,
+            version: Some(AppVersion::current().to_string()),
+            ..Response::default()
+        },
         Request::List => ok(sup.status()),
         Request::Start { service } => match web::start_service(sup, layout, &service) {
             Ok(()) => ok(vec![sup.status_of(&service)]),
@@ -133,6 +139,9 @@ fn answer(sup: &Supervisor, layout: &workbench_core::Layout, req: Request) -> Re
         }
         // Answered before it gets here (it needs the app, not the supervisor).
         Request::DnsReload => Response::error("dns-reload is handled by the tray"),
+        Request::SelfUpdate { .. } | Request::SelfRollback => {
+            Response::error("this Workbench cannot update itself through wb yet")
+        }
         Request::WebApply => match web::apply_and_reload(layout, &RealRunner, Some(sup)) {
             Ok((a, rec)) => Response {
                 ok: true,

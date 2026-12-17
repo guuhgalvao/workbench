@@ -41,6 +41,11 @@ pub trait Runner: Send + Sync {
         winapi::authenticode_signer(exe)
     }
 
+    /// The `ProductName` of the version resource of `exe`, without running it.
+    fn product_name(&self, exe: &Path) -> Result<Option<String>> {
+        winapi::version_string(exe, "ProductName")
+    }
+
     /// Runs `exe` in `cwd` (a long command: `composer create-project`,
     /// `npm ci`), giving each line of its output to `line` as it comes. The
     /// output kept in the result is its last [`KEEP`] bytes.

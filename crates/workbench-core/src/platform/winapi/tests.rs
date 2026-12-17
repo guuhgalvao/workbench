@@ -77,3 +77,15 @@ fn signed_program_names_its_signer() {
     let s = authenticode_signer(Path::new(&exe)).unwrap();
     assert!(s.as_deref().is_some_and(|s| s.contains(&by)), "{s:?}");
 }
+
+#[test]
+fn reads_the_product_name_without_running_the_file() {
+    let cmd = Path::new(r"C:\Windows\System32\cmd.exe");
+    let name = version_string(cmd, "ProductName").unwrap().unwrap();
+    assert!(name.contains("Windows") && !name.contains('\0'), "{name:?}");
+    assert_eq!(version_string(cmd, "NoSuchName").unwrap(), None);
+    // This test executable has no version resource.
+    let me = std::env::current_exe().unwrap();
+    assert_eq!(version_string(&me, "ProductName").unwrap(), None);
+    assert!(version_string(Path::new(r"C:\no\such.exe"), "ProductName").is_err());
+}
