@@ -1535,7 +1535,7 @@ O `PNPM_HOME` (o store guarda o caminho) e o `COMPOSER_HOME` ficam.
 | 2 | privado | a varredura com iscas, os termos revistos pelo mantenedor, as trocas e os prints refeitos | a suíte local (4 jobs e 4 threads), `clippy`, `fmt`, `typecheck` e `build`; `check-unchanged` antes e depois; o merge com o ok do mantenedor (sem CI) |
 | 3 | privado | os arquivos do projeto aberto e o CI sem `paths-ignore` | o mesmo |
 | **parada** | — | a varredura final do que vai sair | o ok do mantenedor |
-| 4 | GitHub | o rename, o repositório novo, o commit limpo, as configurações e os rulesets | um passo de cada vez, com o ok |
+| 4 | GitHub | o rename, o repositório novo, o commit limpo, as configurações e os rulesets | um passo de cada vez, com o ok (feito em 17/12/2026) |
 | 5 | público | a atualização pelo app, com os testes do transporte falso | CI verde |
 | 6 | público | a `rc.1` (tag do mantenedor), a troca à mão neste PC, a `rc.2` pela atualização | o ok em cada troca |
 | 7 | público e SignPath | o pedido do mantenedor; a assinatura no `release.yml`, quando aprovada | o environment `release` |
@@ -1545,7 +1545,7 @@ O `PNPM_HOME` (o store guarda o caminho) e o `COMPOSER_HOME` ficam.
 1. Esta seção e as regras do `CLAUDE.md`.
 2. **A varredura e as trocas:** `scripts/phase24/public-scan.mjs` (Node, sem dependência) com os padrões genéricos (caminhos de usuário, e-mails fora de `noreply`/`example`, segredos, nomes de arquivos sensíveis, o texto dos PNGs), os termos privados quando existem e o `--self-test` com iscas; as trocas da seção acima; os prints refeitos.
 3. **O projeto aberto:** `LICENSE`, `THIRD-PARTY-NOTICES.txt`, `SECURITY.md`, READMEs, `CONTRIBUTING` e o CI.
-4. **A abertura**, passo a passo com o mantenedor; o clone novo e o `pre-push`.
+4. **A abertura**, passo a passo com o mantenedor; o clone novo e o `pre-push`. Feita em 17/12/2026: o commit inicial limpo, as configurações, os três rulesets e a troca dos clones.
 5. **A atualização:** `selfupdate` no núcleo, `wb self`, o guardião, a bandeja, Ajustes > Sobre, a InfoBar, o `appsettings` que guarda as chaves desconhecidas, o pino do administrador e os textos nos dois idiomas.
 6. **Os testes:** o transporte falso (uma pasta com `releases.json` e os arquivos, pelo `--update-dir` oculto, só com `--root` e recusado numa raiz real), com as falhas injetadas; o guardião com um `Workbench.exe` falso; `scripts\phase24\fake-root.ps1 -Action Setup|Scenario|Launch|Cleanup` com dois builds de `WB_RELEASE` diferentes; e as pré-releases de verdade.
 7. **A assinatura** no `release.yml`, quando a SignPath aprovar.
