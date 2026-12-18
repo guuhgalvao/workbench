@@ -1,6 +1,6 @@
 # Fase 24 — Relatório: abertura do repositório, assinatura e atualização pelo app (0.24.0)
 
-18/12/2026. Plano aprovado: `docs/plan.md`, "Fase 24". **A 0.24.0 saiu sem assinatura** (decisão do mantenedor, 18/12/2026): a SignPath é pedida em paralelo, e a assinatura entra numa 0.24.x (seção 7).
+18/12/2026. Plano aprovado: `docs/plan.md`, "Fase 24". **A 0.24.0 saiu sem assinatura** (decisão do mantenedor, 18/12/2026), e a SignPath não será pedida por enquanto (seção 7).
 
 ## 1. O que foi feito
 
@@ -35,7 +35,7 @@ Nenhuma dependência nova. Uma origem nova, aprovada no plano: as releases deste
 | 4 | A atualização | Os testes do núcleo passam, com processos reais. A raiz falsa passou com a bandeja de verdade (seção 4). A `rc.2` e a `0.24.0` chegaram pela própria atualização, pela janela (seções 4.2 e 4.3). |
 | 5 | Nada muda para quem não pede | O `check-unchanged` só mostra nomes novos (seção 3). |
 | 6 | O administrador | Feito nos testes. Um pedido real do UAC com o arquivo preso ainda não foi visto. |
-| 7 | A assinatura | Fica para uma 0.24.x (seção 7). As releases dizem que saem sem assinatura, e a conferência do editor já está no código (critério 6). |
+| 7 | A assinatura | Fica de fora por enquanto, por decisão do mantenedor (seção 7). As releases dizem que saem sem assinatura, e a conferência do editor já está no código (critério 6). |
 | 8 | Telas e textos | Os nove estados de Ajustes > Sobre e do Painel, olhados um a um (o "novo", o diálogo e o "baixando" nos dois idiomas e nos dois temas), com `overflow.txt` vazio e nenhum contraste abaixo do mínimo; `texts.mjs check` e `parity` em 0. Os prints do README não mudam: o estado padrão do modo navegador não mostra o aviso. |
 | 9 | Fim de fase | Feito: este relatório, a limpeza (seção 8) e os executáveis de `C:\workbench` na `0.24.0` pela própria atualização (seção 4.3). |
 
@@ -97,13 +97,13 @@ A release final, do commit `14f269c`, sem assinatura, passou pelas mesmas confer
 - O pino fecha a janela entre conferir e pedir o administrador. Um programa do mesmo usuário ainda pode pedir o administrador por conta própria.
 - A 0.23.0 não guarda as chaves que não conhece: voltar para ela perde os ajustes da atualização.
 - A varredura só acha os termos da lista local. Um nome de cliente que nunca foi pasta, repositório ou banco tem de ser posto nela à mão.
-- O `CODE_OF_CONDUCT.md` ficou de fora, sem um endereço de contato.
+- O `CODE_OF_CONDUCT.md` ficou de fora, sem um endereço de contato (decisão do mantenedor, 18/12/2026).
 
 ## 7. O que fica para depois da 0.24.0
 
-1. **A assinatura:** o mantenedor pede a SignPath Foundation (a conta e o pedido são dele). Com a aprovação, o environment `release` com o segredo, os dois passos no `release.yml` (`actions/upload-artifact` e a Action da SignPath, aprovadas no plano, presas por SHA) e o build com `WB_SIGNED`, numa 0.24.x.
+1. **A assinatura:** o mantenedor decidiu não pedir a SignPath Foundation por enquanto (18/12/2026). Se mudar, o caminho continua o do plano: o pedido e a conta dele, o environment `release` com o segredo, os dois passos no `release.yml` (`actions/upload-artifact` e a Action da SignPath, aprovadas no plano, presas por SHA) e o build com `WB_SIGNED`. Os READMEs dizem que as releases não são assinadas.
 2. **O Dependabot** (decisão do mantenedor, 18/12/2026: depois da 0.24.0, para ela sair com as dependências da `rc.2` testada): o #1 (6 crates), o #3 (`sha3` 0.12) e o #13 (11 pacotes npm, que substituiu o #4) entraram um por vez no mesmo dia, cada um rebaseado na `main` e com o CI verde de novo. O #2 (`windows` 0.62 → 0.101) falha nos testes e pede uma fase própria.
-3. **O que o mantenedor decide:** um contato para o `CODE_OF_CONDUCT.md`; o "Archive" do `workbench-archive`.
+3. **O que o mantenedor decidiu** (18/12/2026): o `CODE_OF_CONDUCT.md` segue sem contato, e o `workbench-archive` fica privado, sem o "Archive".
 
 ## 8. Limpeza de fim de fase (18/12/2026)
 
