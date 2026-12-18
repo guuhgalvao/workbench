@@ -1,6 +1,6 @@
 # Fase 24 — Relatório: abertura do repositório, assinatura e atualização pelo app (0.24.0)
 
-> **Rascunho de 17/12/2026.** Falta o que está em "O que falta". Plano aprovado: `docs/plan.md`, "Fase 24".
+18/12/2026. Plano aprovado: `docs/plan.md`, "Fase 24". **A 0.24.0 sai sem assinatura** (decisão do mantenedor, 18/12/2026): a SignPath é pedida em paralelo, e a assinatura entra numa 0.24.x (seção 7).
 
 ## 1. O que foi feito
 
@@ -19,6 +19,8 @@ No repositório público, que começa no commit limpo `9588740`:
 | #11 | O `WB_RELEASE` no `release.yml`, a raiz falsa, os READMEs e o `CLAUDE.md`. |
 | #12 | A versão `0.24.0` e o rascunho deste relatório. |
 | #14 | O resultado da `rc.1` neste relatório. |
+| #15 | A atualização para a `rc.2` neste relatório. |
+| este | O relatório final e a limpeza de fim de fase. |
 
 Nenhuma dependência nova. Uma origem nova, aprovada no plano: as releases deste repositório (regra 5).
 
@@ -32,9 +34,9 @@ Nenhuma dependência nova. Uma origem nova, aprovada no plano: as releases deste
 | 4 | A atualização | Os testes do núcleo passam, com processos reais. A raiz falsa passou com a bandeja de verdade (seção 4). A `rc.2` chegou pela própria atualização, pela janela (seção 4.2). Falta a `0.24.0`. |
 | 5 | Nada muda para quem não pede | O `check-unchanged` só mostra nomes novos (seção 3). |
 | 6 | O administrador | Feito nos testes. Um pedido real do UAC com o arquivo preso ainda não foi visto. |
-| 7 | A assinatura | Depende da SignPath. |
-| 8 | Telas e textos | Os prints de cada estado, com `overflow.txt` vazio e nenhum contraste abaixo do mínimo; `texts.mjs check` e `parity` em 0. |
-| 9 | Fim de fase | Falta. |
+| 7 | A assinatura | Fica para uma 0.24.x (seção 7). As releases dizem que saem sem assinatura, e a conferência do editor já está no código (critério 6). |
+| 8 | Telas e textos | Os nove estados de Ajustes > Sobre e do Painel, olhados um a um (o "novo", o diálogo e o "baixando" nos dois idiomas e nos dois temas), com `overflow.txt` vazio e nenhum contraste abaixo do mínimo; `texts.mjs check` e `parity` em 0. Os prints do README não mudam: o estado padrão do modo navegador não mostra o aviso. |
+| 9 | Fim de fase | Este relatório e a limpeza (seção 8). Falta a `0.24.0` pela própria atualização. |
 
 ## 3. O `check-unchanged` (17/12/2026)
 
@@ -88,8 +90,15 @@ A raiz falsa foi removida depois disso.
 - A varredura só acha os termos da lista local. Um nome de cliente que nunca foi pasta, repositório ou banco tem de ser posto nela à mão.
 - O `CODE_OF_CONDUCT.md` ficou de fora, sem um endereço de contato.
 
-## 7. O que falta
+## 7. O que fica para depois da 0.24.0
 
-1. O pedido à SignPath e a assinatura no `release.yml`.
-2. Os PRs do Dependabot: o #2 (`windows`) falha no CI.
-3. A `0.24.0`, os prints e a limpeza de fim de fase.
+1. **A assinatura:** o mantenedor pede a SignPath Foundation (a conta e o pedido são dele). Com a aprovação, o environment `release` com o segredo, os dois passos no `release.yml` (`actions/upload-artifact` e a Action da SignPath, aprovadas no plano, presas por SHA) e o build com `WB_SIGNED`, numa 0.24.x.
+2. **O Dependabot** (decisão do mantenedor, 18/12/2026: depois da 0.24.0, para ela sair com as dependências da `rc.2` testada): o #1 (6 crates), o #3 (`sha3` 0.12) e o #13 (11 pacotes npm, que substituiu o #4) estão verdes e entram um por vez; o #2 (`windows` 0.62 → 0.101) falha nos testes e pede uma fase própria.
+3. **O que o mantenedor decide:** um contato para o `CODE_OF_CONDUCT.md`; o "Archive" do `workbench-archive`.
+
+## 8. Limpeza de fim de fase (18/12/2026)
+
+- **Arquivos sem uso:** nenhum. Os arquivos novos da fase são todos usados (a lista de exceções da varredura é lida pelo `public-scan.mjs`), e não há sobras fora do `.gitignore`.
+- **Branches:** só os do Dependabot, com os PRs abertos. Os da fase saíram depois de cada merge.
+- **O `target\`** (13 GB): `cargo clean`, com o ok do mantenedor.
+- **Fora do repositório:** a raiz falsa da fase saiu pelo `-Action Cleanup -Apply`.
