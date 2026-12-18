@@ -18,6 +18,7 @@ No repositório público, que começa no commit limpo `9588740`:
 | #10 | **O pino:** o `Workbench.exe` não pode ser trocado enquanto o administrador é pedido. |
 | #11 | O `WB_RELEASE` no `release.yml`, a raiz falsa, os READMEs e o `CLAUDE.md`. |
 | #12 | A versão `0.24.0` e o rascunho deste relatório. |
+| #14 | O resultado da `rc.1` neste relatório. |
 
 Nenhuma dependência nova. Uma origem nova, aprovada no plano: as releases deste repositório (regra 5).
 
@@ -28,7 +29,7 @@ Nenhuma dependência nova. Uma origem nova, aprovada no plano: as releases deste
 | 1 | A varredura | As 18 iscas do `--self-test` são achadas e o tree está limpo. O histórico passa com a exceção do #6. |
 | 2 | O repositório público | Feito: um push direto na `main`, um merge antes do CI (mesmo com `--admin`) e um merge sem a revisão foram recusados. |
 | 3 | As licenças | Feito: o zip da `rc.1` leva o `LICENSE.txt` e o `THIRD-PARTY-NOTICES.txt` (343 pacotes). |
-| 4 | A atualização | Os testes do núcleo passam, com processos reais. A raiz falsa passou com a bandeja de verdade (seção 4). A `rc.1` está instalada (seção 4.1). Falta a `rc.2` pela própria atualização. |
+| 4 | A atualização | Os testes do núcleo passam, com processos reais. A raiz falsa passou com a bandeja de verdade (seção 4). A `rc.2` chegou pela própria atualização, pela janela (seção 4.2). Falta a `0.24.0`. |
 | 5 | Nada muda para quem não pede | O `check-unchanged` só mostra nomes novos (seção 3). |
 | 6 | O administrador | Feito nos testes. Um pedido real do UAC com o arquivo preso ainda não foi visto. |
 | 7 | A assinatura | Depende da SignPath. |
@@ -63,6 +64,16 @@ A primeira release pública, no commit `92fc416`, compilada pelo `release.yml` e
 
 No PC do mantenedor, a troca foi à mão, porque a 0.23.0 não se atualiza, com os executáveis de antes em `data\backup`. O mantenedor conferiu que os serviços e um site abrem, que Ajustes > Sobre mostra a versão, com a procura automática desligada, e que "Procurar agora" responde sem oferecer nada.
 
+### 4.2 A `v0.24.0-rc.2` pela atualização (18/12/2026)
+
+O mesmo código da `rc.1`, com as mesmas conferências dos arquivos publicados. O mantenedor fez a atualização pela janela: o canal "pré-releases" em Ajustes > Sobre, "Procurar agora" e "Atualizar e reiniciar". Nenhuma falha. Depois dela:
+
+- o `Workbench.exe` é igual ao da release, e o `wb self status` diz `0.24.0-rc.2`, com a volta para a `rc.1`;
+- o MySQL, o Nginx e os grupos do PHP, que estavam rodando, voltaram sozinhos;
+- os executáveis da `rc.1`, o `settings.json` e o `sites.json` estão em `data\backup\<ts>-update`, e o diário foi guardado.
+
+A raiz falsa foi removida depois disso.
+
 ## 5. O que a fase achou
 
 - **A página Git** (#7): o `git config --list` inclui o `local` e o `worktree` do repositório da pasta atual. Nenhuma asserção mudou; a amostra do teste ganhou linhas.
@@ -79,7 +90,6 @@ No PC do mantenedor, a troca foi à mão, porque a 0.23.0 não se atualiza, com 
 
 ## 7. O que falta
 
-1. A `v0.24.0-rc.2` (a tag é do mantenedor), pela própria atualização.
-2. O pedido à SignPath e a assinatura no `release.yml`.
-3. Os PRs do Dependabot: o #2 (`windows`) falha no CI.
-4. A `0.24.0`, os prints e a limpeza de fim de fase.
+1. O pedido à SignPath e a assinatura no `release.yml`.
+2. Os PRs do Dependabot: o #2 (`windows`) falha no CI.
+3. A `0.24.0`, os prints e a limpeza de fim de fase.
