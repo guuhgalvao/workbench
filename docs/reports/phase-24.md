@@ -1,6 +1,6 @@
 # Fase 24 — Relatório: abertura do repositório, assinatura e atualização pelo app (0.24.0)
 
-18/12/2026. Plano aprovado: `docs/plan.md`, "Fase 24". **A 0.24.0 sai sem assinatura** (decisão do mantenedor, 18/12/2026): a SignPath é pedida em paralelo, e a assinatura entra numa 0.24.x (seção 7).
+18/12/2026. Plano aprovado: `docs/plan.md`, "Fase 24". **A 0.24.0 saiu sem assinatura** (decisão do mantenedor, 18/12/2026): a SignPath é pedida em paralelo, e a assinatura entra numa 0.24.x (seção 7).
 
 ## 1. O que foi feito
 
@@ -20,7 +20,8 @@ No repositório público, que começa no commit limpo `9588740`:
 | #12 | A versão `0.24.0` e o rascunho deste relatório. |
 | #14 | O resultado da `rc.1` neste relatório. |
 | #15 | A atualização para a `rc.2` neste relatório. |
-| este | O relatório final e a limpeza de fim de fase. |
+| #16 | O relatório final e a limpeza de fim de fase. |
+| este | A `0.24.0` pela atualização, o Dependabot e o `target\`. |
 
 Nenhuma dependência nova. Uma origem nova, aprovada no plano: as releases deste repositório (regra 5).
 
@@ -31,12 +32,12 @@ Nenhuma dependência nova. Uma origem nova, aprovada no plano: as releases deste
 | 1 | A varredura | As 18 iscas do `--self-test` são achadas e o tree está limpo. O histórico passa com a exceção do #6. |
 | 2 | O repositório público | Feito: um push direto na `main`, um merge antes do CI (mesmo com `--admin`) e um merge sem a revisão foram recusados. |
 | 3 | As licenças | Feito: o zip da `rc.1` leva o `LICENSE.txt` e o `THIRD-PARTY-NOTICES.txt` (343 pacotes). |
-| 4 | A atualização | Os testes do núcleo passam, com processos reais. A raiz falsa passou com a bandeja de verdade (seção 4). A `rc.2` chegou pela própria atualização, pela janela (seção 4.2). Falta a `0.24.0`. |
+| 4 | A atualização | Os testes do núcleo passam, com processos reais. A raiz falsa passou com a bandeja de verdade (seção 4). A `rc.2` e a `0.24.0` chegaram pela própria atualização, pela janela (seções 4.2 e 4.3). |
 | 5 | Nada muda para quem não pede | O `check-unchanged` só mostra nomes novos (seção 3). |
 | 6 | O administrador | Feito nos testes. Um pedido real do UAC com o arquivo preso ainda não foi visto. |
 | 7 | A assinatura | Fica para uma 0.24.x (seção 7). As releases dizem que saem sem assinatura, e a conferência do editor já está no código (critério 6). |
 | 8 | Telas e textos | Os nove estados de Ajustes > Sobre e do Painel, olhados um a um (o "novo", o diálogo e o "baixando" nos dois idiomas e nos dois temas), com `overflow.txt` vazio e nenhum contraste abaixo do mínimo; `texts.mjs check` e `parity` em 0. Os prints do README não mudam: o estado padrão do modo navegador não mostra o aviso. |
-| 9 | Fim de fase | Este relatório e a limpeza (seção 8). Falta a `0.24.0` pela própria atualização. |
+| 9 | Fim de fase | Feito: este relatório, a limpeza (seção 8) e os executáveis de `C:\workbench` na `0.24.0` pela própria atualização (seção 4.3). |
 
 ## 3. O `check-unchanged` (17/12/2026)
 
@@ -76,6 +77,14 @@ O mesmo código da `rc.1`, com as mesmas conferências dos arquivos publicados. 
 
 A raiz falsa foi removida depois disso.
 
+### 4.3 A `v0.24.0` pela atualização (18/12/2026)
+
+A release final, do commit `14f269c`, sem assinatura, passou pelas mesmas conferências dos arquivos publicados. As notas dizem "First release", porque é a primeira versão final do repositório público. O mantenedor atualizou pela janela, da `rc.2`. Depois:
+
+- o `Workbench.exe` e o `wb.exe` são iguais aos da release, e o `wb self status` diz `0.24.0`, com a volta para a `rc.2`;
+- o MySQL, o Nginx e os grupos do PHP voltaram sozinhos;
+- os executáveis da `rc.2` estão em `data\backup\<ts>-update`, e o `tmp\staging` ficou vazio.
+
 ## 5. O que a fase achou
 
 - **A página Git** (#7): o `git config --list` inclui o `local` e o `worktree` do repositório da pasta atual. Nenhuma asserção mudou; a amostra do teste ganhou linhas.
@@ -93,12 +102,12 @@ A raiz falsa foi removida depois disso.
 ## 7. O que fica para depois da 0.24.0
 
 1. **A assinatura:** o mantenedor pede a SignPath Foundation (a conta e o pedido são dele). Com a aprovação, o environment `release` com o segredo, os dois passos no `release.yml` (`actions/upload-artifact` e a Action da SignPath, aprovadas no plano, presas por SHA) e o build com `WB_SIGNED`, numa 0.24.x.
-2. **O Dependabot** (decisão do mantenedor, 18/12/2026: depois da 0.24.0, para ela sair com as dependências da `rc.2` testada): o #1 (6 crates), o #3 (`sha3` 0.12) e o #13 (11 pacotes npm, que substituiu o #4) estão verdes e entram um por vez; o #2 (`windows` 0.62 → 0.101) falha nos testes e pede uma fase própria.
+2. **O Dependabot** (decisão do mantenedor, 18/12/2026: depois da 0.24.0, para ela sair com as dependências da `rc.2` testada): o #1 (6 crates), o #3 (`sha3` 0.12) e o #13 (11 pacotes npm, que substituiu o #4) entraram um por vez no mesmo dia, cada um rebaseado na `main` e com o CI verde de novo. O #2 (`windows` 0.62 → 0.101) falha nos testes e pede uma fase própria.
 3. **O que o mantenedor decide:** um contato para o `CODE_OF_CONDUCT.md`; o "Archive" do `workbench-archive`.
 
 ## 8. Limpeza de fim de fase (18/12/2026)
 
 - **Arquivos sem uso:** nenhum. Os arquivos novos da fase são todos usados (a lista de exceções da varredura é lida pelo `public-scan.mjs`), e não há sobras fora do `.gitignore`.
-- **Branches:** só os do Dependabot, com os PRs abertos. Os da fase saíram depois de cada merge.
-- **O `target\`** (13 GB): `cargo clean`, com o ok do mantenedor.
+- **Branches:** só o do #2 do Dependabot, com o PR aberto. Os da fase saíram depois de cada merge, e os do #1, #3 e #13, depois dos deles.
+- **O `target\`:** `cargo clean`, com o ok do mantenedor (12,8 GB).
 - **Fora do repositório:** a raiz falsa da fase saiu pelo `-Action Cleanup -Apply`.
