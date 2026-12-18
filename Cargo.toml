@@ -10,7 +10,7 @@ publish = false
 
 [workspace.dependencies]
 workbench-core = { path = "crates/workbench-core" }
-windows = "0.62.2"
+windows = "0.101.0"
 winreg = "0.56.0"
 junction = "2.1.0"
 serde = { version = "1.0.229", features = ["derive"] }
