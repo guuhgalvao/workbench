@@ -96,17 +96,13 @@ O Workbench guarda tudo na pasta dele (`bin`, `etc`, `data`, `tmp`, `www`, `apps
 
 A versão segue o SemVer e fica no `Cargo.toml` (`[workspace.package]`); o `package.json` acompanha. O `scripts/release/bump-version.ps1` a troca em todos os lugares. Uma tag `v*` compila o `Workbench.exe` e o `wb.exe` no GitHub Actions e publica uma release com eles, o zip, os avisos de terceiros (`THIRD-PARTY-NOTICES.txt`, feito pelo `scripts/release/notices.mjs`; também no zip, ao lado do `wb.exe`) e o `SHA256SUMS`. Os executáveis ainda não são assinados: o SmartScreen avisa ao abrir uma cópia baixada.
 
-## Política de assinatura de código
+## Assinatura de código
 
-Os executáveis das releases vão ser assinados pelo programa da [SignPath Foundation](https://signpath.org) (pedido; até a aprovação, as releases saem sem assinatura). Depois de assinados: free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-- **Quem escreve e revisa:** os [colaboradores](../../graphs/contributors) deste repositório. Toda mudança chega à `main` por um pull request com o CI verde. A contribuição de outra pessoa precisa da revisão do mantenedor ([CODEOWNERS](.github/CODEOWNERS)); o mantenedor mescla as próprias mudanças, e as que um agente de IA prepara a pedido do mantenedor, com o CI verde.
-- **Quem aprova:** o mantenedor ([@guuhgalvao](https://github.com/guuhgalvao)) aprova cada pedido de assinatura, uma release por vez.
-- Só é assinado o que o GitHub Actions compila a partir de uma tag deste repositório; nunca um build local.
+Os executáveis das releases não são assinados por enquanto (decisão do mantenedor, dezembro de 2026). Confira um download pelo `SHA256SUMS` da release (`Get-FileHash <arquivo> -Algorithm SHA256`). Só é publicado o que o GitHub Actions compila a partir de uma tag deste repositório; nunca um build local.
 
 ## Privacidade
 
-Este programa não transfere nenhuma informação para outros sistemas na rede, a não ser quando pedido por quem o usa, instala ou opera (no original da SignPath: "This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it."). O Workbench vai à rede só pelo que você usa: a tela de uma ferramenta lê a lista de versões da origem oficial (com cache de 12 horas), a primeira abertura numa pasta vazia baixa o `cacert.pem` do curl.se, e instalações, atualizações e downloads acontecem quando você pede. Para conferir o DNS local, o Painel pergunta ao Windows por dois nomes fixos de teste (`wb-check.test` e `wb-check.localhost`); até a regra do DNS existir, o Windows pode passá-los ao DNS da sua rede. A procura de uma versão nova do Workbench fica desligada até você ligar, e um site só fica acessível de fora enquanto você o compartilha. Nada sobre você ou os seus projetos é enviado, e não há telemetria.
+Este programa não transfere nenhuma informação para outros sistemas na rede, a não ser quando pedido por quem o usa, instala ou opera. O Workbench vai à rede só pelo que você usa: a tela de uma ferramenta lê a lista de versões da origem oficial (com cache de 12 horas), a primeira abertura numa pasta vazia baixa o `cacert.pem` do curl.se, e instalações, atualizações e downloads acontecem quando você pede. Para conferir o DNS local, o Painel pergunta ao Windows por dois nomes fixos de teste (`wb-check.test` e `wb-check.localhost`); até a regra do DNS existir, o Windows pode passá-los ao DNS da sua rede. A procura de uma versão nova do Workbench fica desligada até você ligar, e um site só fica acessível de fora enquanto você o compartilha. Nada sobre você ou os seus projetos é enviado, e não há telemetria.
 
 ## Contribuir
 

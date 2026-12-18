@@ -96,13 +96,9 @@ Workbench keeps everything under its folder (`bin`, `etc`, `data`, `tmp`, `www`,
 
 The version follows SemVer and lives in `Cargo.toml` (`[workspace.package]`); `package.json` follows it. `scripts/release/bump-version.ps1` changes it everywhere. A tag `v*` builds `Workbench.exe` and `wb.exe` on GitHub Actions and publishes a release with them, the zip, the third-party notices (`THIRD-PARTY-NOTICES.txt`, made by `scripts/release/notices.mjs`; also in the zip, next to `wb.exe`) and `SHA256SUMS`. The executables are not code-signed yet, so Windows SmartScreen warns when a downloaded copy is opened.
 
-## Code signing policy
+## Code signing
 
-The executables of the releases are to be signed through the [SignPath Foundation](https://signpath.org) program (requested; until it is approved, the releases are unsigned). Once signed: free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-- **Committers and reviewers:** the [contributors](../../graphs/contributors) of this repository. Every change reaches `main` through a pull request with green CI. A contribution from anyone else needs the maintainer's review ([CODEOWNERS](.github/CODEOWNERS)); the maintainer merges their own changes, and those an AI agent prepares at the maintainer's request, on green CI.
-- **Approvers:** the maintainer ([@guuhgalvao](https://github.com/guuhgalvao)) approves each signing request, one release at a time.
-- Only what GitHub Actions builds from a tag of this repository is signed; never a local build.
+The executables of the releases are not code-signed for now (the maintainer's decision, December 2026). Check a download against the release's `SHA256SUMS` (`Get-FileHash <file> -Algorithm SHA256`). Only what GitHub Actions builds from a tag of this repository is published; never a local build.
 
 ## Privacy
 
