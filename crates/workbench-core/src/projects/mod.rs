@@ -169,6 +169,9 @@ pub struct Project {
     /// `MySQL loja`, `PostgreSQL loja`, `SQLite` (from the `.env`).
     pub database: Option<String>,
     pub git: Option<ProjectGit>,
+    /// The Compose file at the root of the folder (`compose.yaml`...), only
+    /// by its presence (phase 25).
+    pub compose: Option<String>,
     /// What the folder asks a version of, tool by tool (phase 22).
     pub versions: Vec<versions::Entry>,
     /// The last change that can be seen cheaply (Unix seconds): the git
@@ -856,6 +859,7 @@ pub fn list(layout: &Layout) -> Result<Vec<Project>> {
                         dev_command,
                         database: database(dir),
                         git,
+                        compose: crate::clis::docker::compose_file(dir),
                         versions: asked.map(|v| v.entries).unwrap_or_default(),
                         modified: modified(dir),
                         issues,

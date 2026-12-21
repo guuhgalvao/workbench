@@ -38,6 +38,7 @@ export const G = {
   devTools: "EC7A",
   add: "E710",
   play: "E768",
+  stop: "E71A",
   undo: "E7A7",
   upload: "E898",
   lock: "E72E",

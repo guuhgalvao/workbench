@@ -63,7 +63,9 @@
     "javaInferred": "inferido",
     "javaFits": "atende com o Java {{version}}",
     "pin": "Fixar versões…",
-    "uses": "usa o {{tool}} {{version}}"
+    "uses": "usa o {{tool}} {{version}}",
+    "composeUp": "Subir com o Compose",
+    "composeStop": "Parar o Compose"
   },
   "nvmrc": {
     "title": "Gravar o .nvmrc de {{name}}?",

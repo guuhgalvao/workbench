@@ -89,6 +89,22 @@ function clis(): CliView[] {
         { id: "eas", path: `${root}\\bin\\node\\node-v22.20.0-win-x64\\eas.cmd`, origin: "npm", version: "27.1.0", onPath: false, first: false },
       ],
     },
+    {
+      ...base,
+      id: "docker",
+      label: "Docker CLI",
+      link: "https://docs.docker.com/desktop/setup/install/windows-install/",
+      found: [
+        {
+          id: "docker",
+          path: "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          origin: "system",
+          version: "29.1.2",
+          onPath: true,
+          first: true,
+        },
+      ],
+    },
     { ...base, id: "vercel", label: "Vercel CLI", link: "https://vercel.com/docs/cli", latest: true, found: [] },
   ];
 }
@@ -132,6 +148,14 @@ export async function clisMock(cmd: string, args?: Record<string, unknown>): Pro
       const v: CliLatest = { id, version, fetchedAt: version ? "2026-12-21T09:00:00" : null, refreshError: null };
       return v;
     }
+    case "get_docker":
+      await wait(300);
+      return {
+        context: "desktop-linux",
+        endpoint: { kind: "local", pipe: "\\\\.\\pipe\\dockerDesktopLinuxEngine" },
+        engine: { state: "running", version: "29.1.2" },
+        compose: "2.40.3",
+      };
     case "plan_cli_remove":
       return {
         id: args?.id,

@@ -7,7 +7,8 @@
 //! engine: [`catalog`] (the versions), [`install`](mod@install) (install,
 //! update, remove), [`detect`](mod@detect) (the copies in the PATH),
 //! [`account`](mod@account) (the identity connected, only that field) and
-//! [`latest`] (the newest version of one only detected, on request). The
+//! [`latest`] (the newest version of one only detected, on request); and
+//! [`docker`] (the engine, the context and Compose, only detected). The
 //! `Tool` enum does not change: the CLIs have ids of their own.
 
 use std::path::PathBuf;
@@ -18,6 +19,7 @@ use crate::layout::Layout;
 pub mod account;
 pub mod catalog;
 pub mod detect;
+pub mod docker;
 pub mod install;
 pub mod latest;
 pub mod manifest;

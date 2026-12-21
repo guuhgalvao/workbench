@@ -1621,6 +1621,7 @@ O `PNPM_HOME` (o store guarda o caminho) e o `COMPOSER_HOME` ficam.
 
 **6. Docker (só detectado)**
 - O motor rodando, o contexto e a versão do Compose; no Diagnóstico, as portas 80, 443, 3306 e 5432 presas por ele. Na tela Projetos, "Subir" e "Parar" do Compose de um projeto com `compose.yaml`, a pedido. O Workbench não instala, não atualiza e não remove nada do Docker, nem imagens, contêineres ou volumes (regra 2).
+- **Na implementação (21/12/2026):** o motor só é consultado por um pipe deste PC que existe (o endpoint vem do `docker context inspect`; um contexto `ssh://` ou `tcp://` nunca é contatado), com prazo e sem o `docker info`. O "Subir" é `docker compose up -d` (o Compose recria um serviço cujo arquivo mudou, e baixa as imagens pelas origens que o arquivo diz) e o "Parar" é `docker compose stop`, num terminal na pasta do projeto; nunca `down`. As portas presas pelo Docker já eram os achados de porta de cada serviço, com a dica do Docker (fase 22). O Docker fica na área "CLIs" das Ferramentas em uso.
 
 **Ordem dos PRs**
 1. Esta seção e as regras do `CLAUDE.md` (a regra 5 com as três origens, a arquitetura e o mapa).

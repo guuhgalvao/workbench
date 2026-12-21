@@ -124,6 +124,8 @@ export type Project = {
   devCommand: string | null;
   database: string | null;
   git: { branch: string; changed: number } | null;
+  /** The Compose file at the root (`compose.yaml`...), by its name only. */
+  compose: string | null;
   /** Unix seconds. */
   modified: number | null;
   /** What to look at, the problems first. */
@@ -194,6 +196,8 @@ export const getProjects = () => call<Project[]>("get_projects");
 export const openProjectFolder = (dir: string) => call<void>("open_project_folder", { dir });
 export const openProjectCode = (dir: string) => call<void>("open_project_code", { dir });
 export const runProjectDev = (dir: string) => call<void>("run_project_dev", { dir });
+/** `docker compose up -d` (`up`) or `docker compose stop`, in a terminal. */
+export const runProjectCompose = (dir: string, up: boolean) => call<void>("run_project_compose", { dir, up });
 
 /** `projects::delete::DeletePlan` (02/12/2026). */
 export type DeletePlan = {
