@@ -4539,7 +4539,7 @@ dependencies = [
 
 [[package]]
 name = "wb"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "clap",
  "serde",
@@ -5007,7 +5007,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "workbench-app"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -5020,7 +5020,7 @@ dependencies = [
 
 [[package]]
 name = "workbench-core"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "flate2",
  "junction",
