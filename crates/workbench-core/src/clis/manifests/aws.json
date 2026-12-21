@@ -8,5 +8,6 @@
     "args": ["sts", "get-caller-identity", "--query", "Arn", "--output", "text"],
     "network": true,
     "parse": { "kind": "line" }
-  }
+  },
+  "latest": { "kind": "githubTags", "repo": "aws/aws-cli", "major": 2 }
 }

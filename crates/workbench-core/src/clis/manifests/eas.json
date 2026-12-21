@@ -4,5 +4,6 @@
   "names": ["eas.cmd"],
   "link": "https://docs.expo.dev/eas/",
   "version": { "kind": "npm", "package": "eas-cli" },
-  "account": { "args": ["whoami"], "network": true, "parse": { "kind": "line" } }
+  "account": { "args": ["whoami"], "network": true, "parse": { "kind": "line" } },
+  "latest": { "kind": "json", "url": "https://registry.npmjs.org/eas-cli/latest", "pointer": "/version" }
 }

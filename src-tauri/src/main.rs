@@ -158,6 +158,7 @@ fn main() {
             clis::get_clis,
             clis::get_cli_account,
             clis::get_cli_catalog,
+            clis::get_cli_latest,
             clis::install_cli,
             clis::update_cli,
             clis::plan_cli_remove,

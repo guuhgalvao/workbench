@@ -3,5 +3,6 @@
   "label": "Wrangler (Cloudflare Workers)",
   "names": ["wrangler.cmd"],
   "link": "https://developers.cloudflare.com/workers/wrangler/install-and-update/",
-  "version": { "kind": "npm", "package": "wrangler" }
+  "version": { "kind": "npm", "package": "wrangler" },
+  "latest": { "kind": "json", "url": "https://registry.npmjs.org/wrangler/latest", "pointer": "/version" }
 }

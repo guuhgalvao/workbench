@@ -78,7 +78,13 @@ const fn redirect_only(host: &'static str) -> Origin {
 /// listing (exact path) and their files. The managed CLIs (phase 25,
 /// approved on 2026-12-21): the releases of `cli/cli` (GitHub CLI) and of
 /// `superfly/flyctl` on GitHub, and `dl.k8s.io` only under `/release/` (the
-/// `stable*.txt`, `kubectl.exe` and its `.sha256`).
+/// `stable*.txt`, `kubectl.exe` and its `.sha256`). The newest version of
+/// the CLIs only detected (phase 25, approved on 2026-12-21: the official
+/// source of each vendor), only read on request: the tags of `aws/aws-cli`
+/// and the latest release of `Azure/azure-cli` on GitHub (exact paths), the
+/// components file of the Google Cloud CLI on `dl.google.com` and the
+/// `latest` of `eas-cli`, `vercel`, `netlify-cli`, `firebase-tools` and
+/// `wrangler` on `registry.npmjs.org` (exact paths).
 pub const ORIGINS: &[Origin] = &[
     any("downloads.php.net"),
     any("windows.php.net"),
@@ -99,6 +105,8 @@ pub const ORIGINS: &[Origin] = &[
             "/repos/denoland/deno/",
             "/repos/cli/cli/",
             "/repos/superfly/flyctl/",
+            "=/repos/aws/aws-cli/tags",
+            "=/repos/Azure/azure-cli/releases/latest",
             "=/repos/guuhgalvao/workbench/releases",
         ],
     ),
@@ -127,7 +135,16 @@ pub const ORIGINS: &[Origin] = &[
             "=/@yarnpkg/cli-dist",
             "/yarn/-/yarn-",
             "/@yarnpkg/cli-dist/-/cli-dist-",
+            "=/eas-cli/latest",
+            "=/vercel/latest",
+            "=/netlify-cli/latest",
+            "=/firebase-tools/latest",
+            "=/wrangler/latest",
         ],
+    ),
+    paths(
+        "dl.google.com",
+        &["=/dl/cloudsdk/channels/rapid/components-2.json"],
     ),
     paths("getcomposer.org", &["/versions", "/download/"]),
     paths(

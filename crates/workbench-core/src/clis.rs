@@ -5,9 +5,10 @@
 //!
 //! Each CLI is a JSON manifest embedded here ([`manifest`]), read by a common
 //! engine: [`catalog`] (the versions), [`install`](mod@install) (install,
-//! update, remove), [`detect`](mod@detect) (the copies in the PATH) and
-//! [`account`](mod@account) (the identity connected, only that field). The `Tool` enum does not change: the CLIs
-//! have ids of their own.
+//! update, remove), [`detect`](mod@detect) (the copies in the PATH),
+//! [`account`](mod@account) (the identity connected, only that field) and
+//! [`latest`] (the newest version of one only detected, on request). The
+//! `Tool` enum does not change: the CLIs have ids of their own.
 
 use std::path::PathBuf;
 use std::sync::OnceLock;
@@ -18,6 +19,7 @@ pub mod account;
 pub mod catalog;
 pub mod detect;
 pub mod install;
+pub mod latest;
 pub mod manifest;
 
 pub use account::{AccountView, account};
@@ -27,6 +29,7 @@ pub use install::{
     InstallOutcome, InstallPlan, Installed, RemovePlan, apply_remove, current, install, installed,
     path_entry, plan_install, plan_remove, plan_update,
 };
+pub use latest::LatestView;
 pub use manifest::Cli;
 
 /// The manifests, in the order of the screen.

@@ -8,5 +8,6 @@
     "args": ["config", "get-value", "account"],
     "network": false,
     "parse": { "kind": "line" }
-  }
+  },
+  "latest": { "kind": "json", "url": "https://dl.google.com/dl/cloudsdk/channels/rapid/components-2.json", "pointer": "/version" }
 }

@@ -8,5 +8,6 @@
     "args": ["login:list"],
     "network": true,
     "parse": { "kind": "after", "prefix": "Logged in as " }
-  }
+  },
+  "latest": { "kind": "json", "url": "https://registry.npmjs.org/firebase-tools/latest", "pointer": "/version" }
 }

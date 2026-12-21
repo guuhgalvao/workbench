@@ -1612,6 +1612,12 @@ O `PNPM_HOME` (o store guarda o caminho) e o `COMPOSER_HOME` ficam.
 
 **5. As CLIs só detectadas**
 - AWS, gcloud, Azure, Docker, EAS, Vercel, Netlify, Firebase e Wrangler: a versão, onde está, quem instalou (o Workbench, o sistema, o usuário, o npm de cada Node) e o link oficial. Os comandos de conta de cada uma são conferidos na implementação; o Docker fica sem conta (o arquivo de login pode ter credenciais e não é aberto).
+- **A versão mais nova** (21/12/2026, origens aprovadas pelo mantenedor: a fonte oficial de cada fabricante), só a pedido ("Procurar agora", `wb cli available <id> [--refresh]`), com cache em `data\downloads\catalog\<id>\latest`; ao abrir a tela, só o cache:
+  - AWS CLI: as tags do `aws/aws-cli` (`api.github.com/repos/aws/aws-cli/tags`, a mais nova da linha 2);
+  - Azure CLI: a release mais nova do `Azure/azure-cli` (`api.github.com/repos/Azure/azure-cli/releases/latest`, a tag `azure-cli-<v>`);
+  - Google Cloud CLI: o arquivo de componentes que o próprio `gcloud` lê (`dl.google.com/dl/cloudsdk/channels/rapid/components-2.json`, o campo `version`);
+  - EAS, Vercel, Netlify, Firebase e Wrangler: o `latest` do pacote no registry do npm (`registry.npmjs.org/<pacote>/latest`);
+  - Docker: sem, porque o Docker Desktop tem o próprio atualizador.
 
 **6. Docker (só detectado)**
 - O motor rodando, o contexto e a versão do Compose; no Diagnóstico, as portas 80, 443, 3306 e 5432 presas por ele. Na tela Projetos, "Subir" e "Parar" do Compose de um projeto com `compose.yaml`, a pedido. O Workbench não instala, não atualiza e não remove nada do Docker, nem imagens, contêineres ou volumes (regra 2).
@@ -1622,6 +1628,7 @@ O `PNPM_HOME` (o store guarda o caminho) e o `COMPOSER_HOME` ficam.
 3. Telas sob demanda, com a medição.
 4. O motor das CLIs, a detecção e a tela "CLIs".
 5. As três CLIs gerenciadas e os achados de conflito.
+5b. A versão mais nova das CLIs só detectadas (21/12/2026).
 6. O Docker e o Compose. Depois: a versão `0.25.0`, o relatório e a limpeza de fim de fase.
 
 **Critérios de aceite**

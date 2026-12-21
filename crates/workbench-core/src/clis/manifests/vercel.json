@@ -4,5 +4,6 @@
   "names": ["vercel.cmd"],
   "link": "https://vercel.com/docs/cli",
   "version": { "kind": "npm", "package": "vercel" },
-  "account": { "args": ["whoami"], "network": true, "parse": { "kind": "line" } }
+  "account": { "args": ["whoami"], "network": true, "parse": { "kind": "line" } },
+  "latest": { "kind": "json", "url": "https://registry.npmjs.org/vercel/latest", "pointer": "/version" }
 }

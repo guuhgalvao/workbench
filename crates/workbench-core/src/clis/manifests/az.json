@@ -8,5 +8,6 @@
     "args": ["account", "show", "--query", "user.name", "--output", "tsv"],
     "network": true,
     "parse": { "kind": "line" }
-  }
+  },
+  "latest": { "kind": "githubRelease", "repo": "Azure/azure-cli", "tagPrefix": "azure-cli-" }
 }

@@ -43,6 +43,16 @@
     "title": "Encontradas neste PC",
     "empty": "Nenhuma CLI conhecida neste PC."
   },
+  "latest": {
+    "title": "Versão mais nova",
+    "never": "Ainda não procurada. O Workbench só consulta a fonte oficial quando você pede.",
+    "newest": "A {{version}} (procurada em {{when}})",
+    "checking": "Procurando…",
+    "check": "Procurar agora",
+    "failed": "Não foi possível consultar a fonte oficial.",
+    "stale": "A última consulta falhou: esta é a resposta anterior.",
+    "available": "a {{version}} está disponível"
+  },
   "remove": {
     "title": "Remover {{name}}?",
     "text": "A versão vai para a Lixeira, com a junção current. A configuração e as contas da CLI ficam onde ela as guarda.",

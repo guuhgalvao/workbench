@@ -3,5 +3,6 @@
   "label": "Netlify CLI",
   "names": ["netlify.cmd"],
   "link": "https://docs.netlify.com/cli/get-started/",
-  "version": { "kind": "npm", "package": "netlify-cli" }
+  "version": { "kind": "npm", "package": "netlify-cli" },
+  "latest": { "kind": "json", "url": "https://registry.npmjs.org/netlify-cli/latest", "pointer": "/version" }
 }
