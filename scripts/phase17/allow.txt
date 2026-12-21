@@ -41,6 +41,7 @@ RemoteSigned
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 
 # Ids, prefixes, paths and protocol pieces (not shown as text).
+/select,\"{}\"
 re:^(php|node|pnpm|yarn|bun|deno|python|uv|java|svc-start|svc-stop|svc-restart|svc-log|site-open|site-share|site-unshare|site-copy):$
 re:^db-(import|export|wipe)-\{\}-\{\}$
 http://127.0.0.1:

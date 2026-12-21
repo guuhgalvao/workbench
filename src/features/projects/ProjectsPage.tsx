@@ -213,11 +213,14 @@ export function ProjectCard({
       ];
     return [];
   });
-  // One main action on the row: run (or the terminal of a Python project, or
-  // the site); the rest is in the "…", Excluir last.
+  // One main action on the row: open, on a site; otherwise run (or the
+  // terminal of a Python project). The rest is in the "…", Excluir last.
   const items: MenuItem[] = [
-    ...(p.site && (p.devCommand || pythonOnly)
-      ? [{ label: t("web.sites.open"), glyph: G.globe, onSelect: () => act.mutate(() => openSite(p.site!.name)) }]
+    ...(p.site && p.devCommand
+      ? [{ label: t("projects.card.run"), glyph: G.play, onSelect: () => act.mutate(() => runProjectDev(p.folder)) }]
+      : []),
+    ...(p.site && pythonOnly
+      ? [{ label: t("projects.card.terminal"), glyph: G.terminal, onSelect: () => act.mutate(() => runProjectDev(p.folder)) }]
       : []),
     { label: t("projects.card.code"), glyph: G.code, onSelect: () => act.mutate(() => openProjectCode(p.folder)) },
     { label: t("web.sites.openFolder"), glyph: G.folder, onSelect: () => act.mutate(() => openProjectFolder(p.folder)) },
@@ -294,7 +297,7 @@ export function ProjectCard({
       description={facts.join(" · ")}
       actions={
         <>
-          {p.devCommand && (
+          {p.devCommand && !p.site && (
             <Button
               title={t("projects.card.runTitle", { command: p.devCommand })}
               onClick={() => act.mutate(() => runProjectDev(p.folder))}
@@ -303,7 +306,7 @@ export function ProjectCard({
               {t("projects.card.run")}
             </Button>
           )}
-          {pythonOnly && (
+          {pythonOnly && !p.site && (
             <Button
               title={t("projects.card.pythonTerminalTitle")}
               onClick={() => act.mutate(() => runProjectDev(p.folder))}
@@ -312,7 +315,7 @@ export function ProjectCard({
               {t("projects.card.terminal")}
             </Button>
           )}
-          {!p.devCommand && !pythonOnly && p.site && (
+          {p.site && (
             <Button title={p.site.url} onClick={() => act.mutate(() => openSite(p.site!.name))}>
               <FluentIcon glyph={G.globe} />
               {t("web.sites.open")}

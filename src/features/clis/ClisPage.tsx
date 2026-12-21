@@ -146,7 +146,8 @@ function Copies({ c }: { c: CliView }) {
           }`}
           description={<Mono>{f.path}</Mono>}
         >
-          <Button variant="subtle" onClick={() => void openCliFolder(c.id, f.path)}>
+          <Button onClick={() => void openCliFolder(c.id, f.path)}>
+            <FluentIcon glyph={G.folder} />
             {t("clis.openFolder")}
           </Button>
         </ExpanderRow>
@@ -193,7 +194,8 @@ function DetectedRow({ c }: { c: CliView }) {
       title={c.label}
       description={summary(t, c, latest.view?.version)}
       actions={
-        <Button variant="subtle" onClick={() => void openCliLink(c.id)}>
+        <Button onClick={() => void openCliLink(c.id)}>
+          <FluentIcon glyph={G.globe} />
           {t("clis.link")}
         </Button>
       }
