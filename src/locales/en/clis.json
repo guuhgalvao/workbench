@@ -1,0 +1,57 @@
+{
+  "subtitle": "The CLIs Workbench installs and the ones it only finds on this PC: the version, where they are, who installed them and the account connected.",
+  "reload": "Read again",
+  "notFound": "Not found",
+  "notFoundText": "It is not in the PATH or in the global packages of the Nodes of Workbench.",
+  "unknownVersion": "unknown version",
+  "foundAs": "{{version}} · {{origin}}",
+  "first": "the one a new terminal runs",
+  "outOfPath": "out of the PATH",
+  "openFolder": "Open the folder",
+  "link": "Official page",
+  "openDoctor": "Open the Diagnosis",
+  "origin": {
+    "workbench": "Workbench",
+    "npm": "global package (npm)",
+    "system": "system PATH",
+    "user": "user folder",
+    "alias": "Microsoft Store or WinGet alias"
+  },
+  "account": {
+    "title": "Account",
+    "reading": "Reading…",
+    "check": "Check the account",
+    "notAsked": "It asks a server: it is read only when you ask.",
+    "signedOut": "No account connected.",
+    "none": "Nothing to read.",
+    "failed": "The CLI did not answer."
+  },
+  "managed": {
+    "title": "Installed by Workbench",
+    "installed": "{{version}}, the newest version",
+    "update": "{{version}} · {{newest}} is available",
+    "notInstalled": "Not installed · {{newest}} is available",
+    "noList": "Not installed",
+    "install": "Install",
+    "updateTo": "Update to {{version}}",
+    "check": "Look for versions",
+    "remove": "Remove",
+    "path": "PATH entry",
+    "pathMissing": "Not in the user PATH yet: the Diagnosis fixes it."
+  },
+  "detected": {
+    "title": "Found on this PC",
+    "empty": "No known CLI on this PC."
+  },
+  "remove": {
+    "title": "Remove {{name}}?",
+    "text": "The version goes to the Recycle Bin, with the current junction. The settings and accounts of the CLI stay where it keeps them.",
+    "package": "Also delete the downloaded package",
+    "confirm": "Remove",
+    "failed": "Could not remove it."
+  },
+  "privacy": {
+    "title": "Only the identity of the account shows here.",
+    "text": "Workbench never reads or shows a token, and the commands that ask a server run only when you ask."
+  }
+}

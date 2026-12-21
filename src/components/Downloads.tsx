@@ -75,8 +75,8 @@ export function ProgressBar({ value }: { value: number | null }) {
 }
 
 /** `PHP`, `Node`, `pnpm`, `MySQL`, `Mailpit`. */
-export function toolLabel(tool: Job["tool"]) {
-  return {
+export function toolLabel(tool: Job["tool"]): string {
+  const labels: Record<string, string | undefined> = {
     php: "PHP",
     node: "Node",
     pnpm: "pnpm",
@@ -96,14 +96,19 @@ export function toolLabel(tool: Job["tool"]) {
     sqlite: "SQLite",
     cleanup: getT()("versions.tools.cleanup"),
     project: getT()("versions.tools.project"),
-  }[tool];
+  };
+  // A managed CLI (phase 25) is named by its command (`gh`, `kubectl`).
+  return labels[tool] ?? tool;
 }
 
 /** "PHP 8.3.36-1", "Node 24.22.3", "MySQL 8.4.13.1" from a folder name. */
 export function folderLabel(tool: Job["tool"], name: string) {
   if (tool === "php") return buildLabel(name);
   const m = /^(?:node-v|pnpm-|mysql-|mailpit-|nginx-|python-|uv-|composer-|git-|yarn-|bun-|deno-|sqlite-|jdk-)(\d+\.\d+\.\d+(?:\.\d+)?)(?:-|$)/i.exec(name);
-  return m ? `${toolLabel(tool)} ${m[1]}` : name;
+  if (m) return `${toolLabel(tool)} ${m[1]}`;
+  // A managed CLI: `<id>-<version>-win-x64`.
+  const cli = /^([a-z0-9]+)-(\d+\.\d+\.\d+)-win-x64$/i.exec(name);
+  return cli && cli[1].toLowerCase() === tool ? `${toolLabel(tool)} ${cli[2]}` : name;
 }
 
 /** The jobs of the screen "Bancos". */

@@ -3,6 +3,7 @@
 
 pub mod admin;
 pub mod clean;
+pub mod cli;
 pub mod composer;
 pub mod db;
 pub mod dns;

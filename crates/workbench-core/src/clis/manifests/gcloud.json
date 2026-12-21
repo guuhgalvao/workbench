@@ -1,0 +1,12 @@
+{
+  "id": "gcloud",
+  "label": "Google Cloud CLI",
+  "names": ["gcloud.cmd"],
+  "link": "https://cloud.google.com/sdk/docs/install",
+  "version": { "kind": "file", "path": "..\\VERSION" },
+  "account": {
+    "args": ["config", "get-value", "account"],
+    "network": false,
+    "parse": { "kind": "line" }
+  }
+}

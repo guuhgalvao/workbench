@@ -164,6 +164,10 @@ enum Command {
     /// "wb share": versions (bin\cloudflared).
     #[command(subcommand)]
     Cloudflared(ToolCommand),
+    /// The CLIs: the ones Workbench installs
+    /// (bin\<id>, one version each) and the ones it only detects.
+    #[command(subcommand)]
+    Cli(cmd::cli::CliCommand),
     /// Nginx, the web server of the sites: versions (bin\nginx) and the
     /// generated configuration (etc\nginx).
     #[command(subcommand)]
@@ -366,6 +370,7 @@ fn run(cli: &Cli) -> Result<ExitCode, Error> {
         }
         Command::Mailpit(c) => cmd::service::mailpit_command(&ctx, c),
         Command::Cloudflared(c) => cmd::tools::tool_command(&ctx, Tool::Cloudflared, c),
+        Command::Cli(c) => cmd::cli::cli_command(&ctx, c),
         Command::Nginx(c) => cmd::web::nginx_command(&ctx, g, c),
         Command::Site(c) => cmd::site::site_command(&tray_ctx(&ctx, g), c),
         Command::New(c) => cmd::new::new_command(&ctx, g, c),

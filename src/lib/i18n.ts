@@ -19,6 +19,7 @@ import { createElement, Fragment, isValidElement, cloneElement, type ReactElemen
 import { useSyncExternalStore } from "react";
 
 import type cleanup from "../locales/pt-BR/cleanup.json";
+import type clis from "../locales/pt-BR/clis.json";
 import type common from "../locales/pt-BR/common.json";
 import type dashboard from "../locales/pt-BR/dashboard.json";
 import type databases from "../locales/pt-BR/databases.json";
@@ -39,6 +40,7 @@ import type web from "../locales/pt-BR/web.json";
 /** The catalogs of the front, by area (one line per file of pt-BR). */
 type Catalog = {
   cleanup: typeof cleanup;
+  clis: typeof clis;
   common: typeof common;
   dashboard: typeof dashboard;
   databases: typeof databases;

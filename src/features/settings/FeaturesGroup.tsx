@@ -33,6 +33,7 @@ const ICON: Record<Feature, IconName | null> = {
   web: "web",
   share: null,
   git: "git",
+  clis: "clis",
 };
 
 /** A service of the supervisor, as people know it. */

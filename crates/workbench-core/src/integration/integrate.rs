@@ -179,7 +179,13 @@ impl IntegrateOutcome {
 fn plan_path(layout: &Layout, user: &EnvKey, current: EnvValue) -> PathEdit {
     let (cleaned, replaced) =
         userpath::replace_obsolete(&current, &layout.obsolete_integration_entries());
-    let mut edit = userpath::prepend(user, cleaned, &layout.integration_entries());
+    // The managed CLIs (phase 25): an entry of their own, only installed.
+    let entries: Vec<PathBuf> = layout
+        .integration_entries()
+        .into_iter()
+        .chain(crate::clis::path_entries(layout, false))
+        .collect();
+    let mut edit = userpath::prepend(user, cleaned, &entries);
     edit.current = current;
     edit.replaced = replaced;
     edit

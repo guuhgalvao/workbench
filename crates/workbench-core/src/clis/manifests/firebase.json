@@ -1,0 +1,12 @@
+{
+  "id": "firebase",
+  "label": "Firebase CLI",
+  "names": ["firebase.exe", "firebase.cmd"],
+  "link": "https://firebase.google.com/docs/cli",
+  "version": { "kind": "npm", "package": "firebase-tools" },
+  "account": {
+    "args": ["login:list"],
+    "network": true,
+    "parse": { "kind": "after", "prefix": "Logged in as " }
+  }
+}

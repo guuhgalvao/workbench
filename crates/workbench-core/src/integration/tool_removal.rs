@@ -142,5 +142,31 @@ pub fn remove_version(
     Ok(left)
 }
 
+/// The user variables of a managed CLI (phase 25) that have the Workbench
+/// value: they leave with its version, like those of a tool. Read-only.
+pub fn cli_vars(layout: &Layout, cli: &crate::clis::Cli, key: &EnvKey) -> Result<Vec<String>> {
+    let mut out = Vec::new();
+    for (name, value) in cli.managed.iter().flat_map(|m| m.env.iter()) {
+        if var_plan(layout, key, name, Path::new(value))?.is_workbench() {
+            out.push(name.clone());
+        }
+    }
+    Ok(out)
+}
+
+/// Removes `names` from the user variables, with a backup first.
+pub fn remove_cli_vars(layout: &Layout, key: &EnvKey, names: &[String]) -> Result<()> {
+    if names.is_empty() {
+        return Ok(());
+    }
+    refuse_hklm(key)?;
+    let names: Vec<&str> = names.iter().map(String::as_str).collect();
+    backup::backup_environment(layout, "remove", key, &names)?;
+    for name in names {
+        env::remove(key, name)?;
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests;

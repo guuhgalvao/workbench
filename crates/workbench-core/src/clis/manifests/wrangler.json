@@ -1,0 +1,7 @@
+{
+  "id": "wrangler",
+  "label": "Wrangler (Cloudflare Workers)",
+  "names": ["wrangler.cmd"],
+  "link": "https://developers.cloudflare.com/workers/wrangler/install-and-update/",
+  "version": { "kind": "npm", "package": "wrangler" }
+}

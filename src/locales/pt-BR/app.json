@@ -282,7 +282,8 @@
     "pinChanged": "o .workbench.json mudou: abra o diálogo de novo",
     "profileChanged": "o perfil do PowerShell mudou: abra o diálogo de novo",
     "featureBlocked": "a área {{area}} não pode ser desligada agora",
-    "featureOff": "a área {{area}} está desligada (Ajustes > Ferramentas em uso)"
+    "featureOff": "a área {{area}} está desligada (Ajustes > Ferramentas em uso)",
+    "cliUnknown": "o Workbench não conhece a CLI {{id}}"
   },
   "jobs": {
     "busyCleanup": "a Limpeza já está trabalhando nisso",

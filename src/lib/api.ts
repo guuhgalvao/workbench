@@ -215,6 +215,9 @@ export type JobOutcome = {
 };
 
 /** `jobs::Job`. */
+/** The id of a managed CLI (phase 25), from its manifest in the core. */
+export type CliId = string & { readonly cli?: true };
+
 export type Job = {
   id: number;
   kind:
@@ -231,7 +234,8 @@ export type Job = {
     | "project-delete"
     | "setup"
     | "import";
-  tool: "php" | Tool | "cleanup" | "project";
+  /** Or the id of a managed CLI (phase 25: `gh`, `kubectl`). */
+  tool: "php" | Tool | "cleanup" | "project" | CliId;
   name: string;
   version: string;
   from: string | null;

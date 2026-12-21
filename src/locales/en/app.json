@@ -282,7 +282,8 @@
     "pinChanged": "the .workbench.json changed: open the dialog again",
     "profileChanged": "the PowerShell profile changed: open the dialog again",
     "featureBlocked": "the area {{area}} cannot be turned off now",
-    "featureOff": "the area {{area}} is off (Settings > Tools in use)"
+    "featureOff": "the area {{area}} is off (Settings > Tools in use)",
+    "cliUnknown": "Workbench does not know the CLI {{id}}"
   },
   "jobs": {
     "busyCleanup": "Cleanup is already working on this",

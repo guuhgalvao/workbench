@@ -317,6 +317,8 @@ pub struct TextsErrors {
     pub feature_blocked: String,
     /// "a área {{area}} está desligada (Ajustes > Ferramentas em uso)"
     pub feature_off: String,
+    /// "o Workbench não conhece a CLI {{id}}"
+    pub cli_unknown: String,
 }
 
 #[derive(Debug, Deserialize)]

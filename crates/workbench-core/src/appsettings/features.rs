@@ -46,10 +46,12 @@ pub enum Area {
     /// The Quick Tunnel of the sites (`cloudflared`).
     Share,
     Git,
+    /// The CLIs (the managed ones and the detected ones).
+    Clis,
 }
 
 impl Area {
-    pub const ALL: [Area; 11] = [
+    pub const ALL: [Area; 12] = [
         Area::Php,
         Area::Node,
         Area::Python,
@@ -61,6 +63,7 @@ impl Area {
         Area::Web,
         Area::Share,
         Area::Git,
+        Area::Clis,
     ];
 
     /// The id in `data\settings.json` and in the window.
@@ -77,6 +80,7 @@ impl Area {
             Area::Web => "web",
             Area::Share => "share",
             Area::Git => "git",
+            Area::Clis => "clis",
         }
     }
 
@@ -99,6 +103,8 @@ impl Area {
             Area::Web => &[Tool::Nginx],
             Area::Share => &[Tool::Cloudflared],
             Area::Git => &[Tool::Git],
+            // The CLIs are not tools: they have ids of their own.
+            Area::Clis => &[],
         }
     }
 
@@ -150,6 +156,7 @@ impl Area {
                 Area::Web
             }
             _ if starts(&["git-"]) => Area::Git,
+            _ if starts(&["cli-"]) => Area::Clis,
             _ if starts(&[
                 "php-",
                 "composer-",
@@ -229,6 +236,9 @@ impl Area {
                     .map(|d| !d.installs.is_empty())
                     .unwrap_or(false),
                 Area::Web => crate::web::sites::exists(layout),
+                // A page that only reads the PC: on until the person turns
+                // it off (a root that existed before it is not hidden).
+                Area::Clis => true,
                 _ => false,
             }
     }
@@ -296,8 +306,6 @@ impl Areas {
         &self.off
     }
 
-    /// The categories of the Cleanup of the areas that are on (all of them
-    /// when every area is on).
     /// Every area, on or off (the window reads it with the state).
     pub fn map(&self) -> BTreeMap<&'static str, bool> {
         Area::ALL
@@ -306,6 +314,8 @@ impl Areas {
             .collect()
     }
 
+    /// The categories of the Cleanup of the areas that are on (all of them
+    /// when every area is on).
     pub fn categories(&self) -> Vec<Category> {
         Category::ALL
             .into_iter()

@@ -8,6 +8,7 @@ mod actions;
 mod admin;
 mod cleanup;
 mod clipboard;
+mod clis;
 mod commands;
 mod databases;
 mod dialog;
@@ -154,6 +155,15 @@ fn main() {
             profile::set_dashboard,
             features::get_features,
             features::set_feature,
+            clis::get_clis,
+            clis::get_cli_account,
+            clis::get_cli_catalog,
+            clis::install_cli,
+            clis::update_cli,
+            clis::plan_cli_remove,
+            clis::apply_cli_remove,
+            clis::open_cli_link,
+            clis::open_cli_folder,
             profile::set_package_manager,
             tools::get_tool_catalog,
             tools::use_tool_version,

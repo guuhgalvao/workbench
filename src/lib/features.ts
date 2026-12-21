@@ -19,7 +19,8 @@ export type Feature =
   | "mailpit"
   | "web"
   | "share"
-  | "git";
+  | "git"
+  | "clis";
 
 /** In the order of Settings > Tools. */
 export const FEATURES: Feature[] = [
@@ -34,6 +35,7 @@ export const FEATURES: Feature[] = [
   "web",
   "share",
   "git",
+  "clis",
 ];
 
 /** Why an area cannot be turned off now (`features::Blocker`). */
@@ -71,6 +73,7 @@ export const PAGE_FEATURES: Partial<Record<Page, Feature[]>> = {
   domains: ["web"],
   nginx: ["web"],
   git: ["git"],
+  clis: ["clis"],
 };
 
 export type Features = {

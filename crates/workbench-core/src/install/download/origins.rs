@@ -75,7 +75,10 @@ const fn redirect_only(host: &'static str) -> Origin {
 /// download page (the product data and its SHA3-256) and the
 /// `sqlite-tools-win-x64` zips in the year folders. Workbench itself (phase
 /// 24, approved on 2026-12-16): the releases of `guuhgalvao/workbench`, the
-/// listing (exact path) and their files.
+/// listing (exact path) and their files. The managed CLIs (phase 25,
+/// approved on 2026-12-21): the releases of `cli/cli` (GitHub CLI) and of
+/// `superfly/flyctl` on GitHub, and `dl.k8s.io` only under `/release/` (the
+/// `stable*.txt`, `kubectl.exe` and its `.sha256`).
 pub const ORIGINS: &[Origin] = &[
     any("downloads.php.net"),
     any("windows.php.net"),
@@ -94,6 +97,8 @@ pub const ORIGINS: &[Origin] = &[
             "/repos/git-for-windows/git/",
             "/repos/oven-sh/bun/",
             "/repos/denoland/deno/",
+            "/repos/cli/cli/",
+            "/repos/superfly/flyctl/",
             "=/repos/guuhgalvao/workbench/releases",
         ],
     ),
@@ -108,6 +113,8 @@ pub const ORIGINS: &[Origin] = &[
             "/git-for-windows/git/releases/download/",
             "/oven-sh/bun/releases/download/",
             "/denoland/deno/releases/download/",
+            "/cli/cli/releases/download/",
+            "/superfly/flyctl/releases/download/",
             "/guuhgalvao/workbench/releases/download/",
             // `temurin<N>-binaries`: the format is checked by `tools::java`.
             "/adoptium/temurin",
@@ -150,6 +157,7 @@ pub const ORIGINS: &[Origin] = &[
     paths("download.osgeo.org", &["/postgis/windows/pg18/"]),
     // The year folder changes: `tools::sqlite` checks the exact zip path.
     paths("www.sqlite.org", &["=/download.html", "/20"]),
+    paths("dl.k8s.io", &["/release/"]),
 ];
 
 /// The hosts whose redirects are limited to some paths.

@@ -41,6 +41,20 @@ pub trait Runner: Send + Sync {
         winapi::authenticode_signer(exe)
     }
 
+    /// [`Runner::run`] with a time limit: past it, the program (and what it
+    /// started) is ended and the result is an error. The standard input is
+    /// closed. The tests answer through [`Runner::run`].
+    fn run_timeout(
+        &self,
+        exe: &Path,
+        args: &[String],
+        env: &[(String, String)],
+        timeout: std::time::Duration,
+    ) -> Result<Output> {
+        let _ = timeout;
+        self.run(exe, args, env)
+    }
+
     /// The `ProductName` of the version resource of `exe`, without running it.
     fn product_name(&self, exe: &Path) -> Result<Option<String>> {
         winapi::version_string(exe, "ProductName")
@@ -83,6 +97,7 @@ fn keep_tail(s: &mut String) {
 pub struct RealRunner;
 
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+const CREATE_SUSPENDED: u32 = 0x0000_0004;
 
 impl Runner for RealRunner {
     fn run(&self, exe: &Path, args: &[String], env: &[(String, String)]) -> Result<Output> {
@@ -176,6 +191,104 @@ impl Runner for RealRunner {
         })
     }
 
+    fn run_timeout(
+        &self,
+        exe: &Path,
+        args: &[String],
+        env: &[(String, String)],
+        timeout: std::time::Duration,
+    ) -> Result<Output> {
+        use std::io::Read;
+        use std::process::Stdio;
+        use std::sync::mpsc;
+        use std::time::{Duration, Instant};
+        let deadline = Instant::now() + timeout;
+        // Everything it starts runs in a job that ends with this call: a
+        // `.cmd` runs `node.exe` under `cmd.exe`, and a program left in the
+        // background would hold the pipes open.
+        let job = crate::platform::winproc::Job::new()?;
+        let mut cmd = Command::new(exe);
+        cmd.args(args)
+            .creation_flags(CREATE_NO_WINDOW | CREATE_SUSPENDED)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+        for (k, v) in env {
+            cmd.env(k, v);
+        }
+        let mut child = cmd.spawn().map_err(|e| Error::io(exe, e))?;
+        if let Err(e) = job.adopt(&child) {
+            let _ = child.kill();
+            let _ = child.wait();
+            return Err(e);
+        }
+        let (tx, rx) = mpsc::channel::<(bool, String)>();
+        for (err, stream) in [
+            (
+                false,
+                child
+                    .stdout
+                    .take()
+                    .map(|s| Box::new(s) as Box<dyn Read + Send>),
+            ),
+            (
+                true,
+                child
+                    .stderr
+                    .take()
+                    .map(|s| Box::new(s) as Box<dyn Read + Send>),
+            ),
+        ] {
+            let tx = tx.clone();
+            std::thread::spawn(move || {
+                let mut buf = Vec::new();
+                if let Some(mut s) = stream {
+                    let _ = s.read_to_end(&mut buf);
+                }
+                let _ = tx.send((err, String::from_utf8_lossy(&buf).into_owned()));
+            });
+        }
+        drop(tx);
+        let status = loop {
+            if let Some(st) = child.try_wait().map_err(|e| Error::io(exe, e))? {
+                break st;
+            }
+            if Instant::now() >= deadline {
+                drop(job);
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(Error::BuildCheck {
+                    name: exe.display().to_string(),
+                    message: format!("no answer in {} s", timeout.as_secs()),
+                });
+            }
+            std::thread::sleep(Duration::from_millis(50));
+        };
+        // The output, within what is left of the time; past it, what the
+        // program left running ends, and its pipes with it.
+        let (mut stdout, mut stderr) = (None, None);
+        let mut job = Some(job);
+        while stdout.is_none() || stderr.is_none() {
+            let left = deadline.saturating_duration_since(Instant::now());
+            let wait = if job.is_some() {
+                left
+            } else {
+                Duration::from_secs(2)
+            };
+            match rx.recv_timeout(wait) {
+                Ok((false, text)) => stdout = Some(text),
+                Ok((true, text)) => stderr = Some(text),
+                Err(mpsc::RecvTimeoutError::Timeout) if job.is_some() => job = None,
+                Err(_) => break,
+            }
+        }
+        Ok(Output {
+            code: status.code().unwrap_or(-1),
+            stdout: stdout.unwrap_or_default(),
+            stderr: stderr.unwrap_or_default(),
+        })
+    }
+
     fn run_input(
         &self,
         exe: &Path,
@@ -208,3 +321,6 @@ impl Runner for RealRunner {
         })
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -633,6 +633,18 @@
       "title": "{{subject}} is not set",
       "hint": "Without it, the tool keeps its folders in the profile."
     },
+    "cliPathMissing": {
+      "title": "The folder of {{subject}} installed by Workbench is not in the user PATH",
+      "hint": "Without it, a terminal does not find the CLI installed by Workbench."
+    },
+    "cliCurrentMissing": {
+      "title": "The bin\\{{subject}}\\current junction is missing",
+      "hint": "Remove the version and install it again (wb cli remove {{subject}}, wb cli install {{subject}})."
+    },
+    "cliModified": {
+      "title": "{{subject}}: the program is not the one that was installed",
+      "hint": "Probably its own update. Remove the version and install it again (wb cli remove {{subject}}, wb cli install {{subject}})."
+    },
     "runtimeModified": {
       "title": "{{subject}}: the program is not the one that was installed",
       "hint": "Probably its own upgrade. Use another version, then remove this one and install it again (wb {{tool}} use, remove, install)."

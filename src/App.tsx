@@ -42,6 +42,7 @@ const CleanupPage = page(() => import("./features/cleanup/CleanupPage").then((m)
 const DoctorPage = page(() => import("./features/doctor/DoctorPage").then((m) => m.DoctorPage));
 const ComposerPage = page(() => import("./features/php/ComposerPage").then((m) => m.ComposerPage));
 const GitPage = page(() => import("./features/git/GitPage").then((m) => m.GitPage));
+const ClisPage = page(() => import("./features/clis/ClisPage").then((m) => m.ClisPage));
 const ExtensionsPage = page(() => import("./features/php/ExtensionsPage").then((m) => m.ExtensionsPage));
 const MailPage = page(() => import("./features/mail/MailPage").then((m) => m.MailPage));
 const DomainsPage = page(() => import("./features/web/DomainsPage").then((m) => m.DomainsPage));
@@ -149,6 +150,7 @@ const PAGES: Record<Page | "setup", { preload: () => Promise<unknown> }> = {
   java: JavaPage,
   composer: ComposerPage,
   git: GitPage,
+  clis: ClisPage,
   services: { preload: () => Promise.resolve() },
   databases: DatabasesPage,
   mysql: MysqlPage,
@@ -274,6 +276,7 @@ export default function App() {
           {page === "java" && <JavaPage onShowDoctor={() => setPage("doctor")} />}
           {page === "composer" && <ComposerPage onShowDoctor={() => setPage("doctor")} />}
           {page === "git" && <GitPage onShowDoctor={() => setPage("doctor")} />}
+          {page === "clis" && <ClisPage onShowDoctor={() => setPage("doctor")} />}
           {page === "services" && <ServicesPage onOpen={setPage} />}
           {page === "databases" && <DatabasesPage onOpen={setPage} />}
           {page === "mysql" && <MysqlPage onShowDoctor={() => setPage("doctor")} />}

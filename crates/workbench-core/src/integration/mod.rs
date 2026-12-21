@@ -42,7 +42,7 @@ pub use disconnect::*;
 pub use integrate::*;
 pub use status::*;
 pub use system_path::*;
-pub use tool_removal::{Leftovers, plan_leftovers, remove_version};
+pub use tool_removal::{Leftovers, cli_vars, plan_leftovers, remove_cli_vars, remove_version};
 
 /// Name of the Composer home variable.
 pub const COMPOSER_HOME: &str = "COMPOSER_HOME";
@@ -206,6 +206,8 @@ pub fn env_vars(layout: &Layout) -> Vec<(&'static str, PathBuf)> {
     if installed(crate::tools::Tool::Java) {
         v.extend(crate::tools::java::env_vars(layout));
     }
+    // The managed CLIs (phase 25), each with it installed.
+    v.extend(crate::clis::env_vars(layout, false));
     let ca = crate::web::ssl::ca_crt(layout);
     if ca.is_file() {
         v.push((NODE_EXTRA_CA_CERTS, ca));
@@ -227,6 +229,7 @@ fn plan_vars(layout: &Layout, key: &EnvKey, all: bool) -> Result<Vec<VarPlan>> {
             .chain(crate::tools::bun::env_vars(layout))
             .chain(crate::tools::deno::env_vars(layout))
             .chain(crate::tools::java::env_vars(layout))
+            .chain(crate::clis::env_vars(layout, true))
             .chain([(NODE_EXTRA_CA_CERTS, crate::web::ssl::ca_crt(layout))])
             .collect();
         for (n, p) in extra {

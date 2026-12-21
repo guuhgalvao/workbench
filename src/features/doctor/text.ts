@@ -367,6 +367,13 @@ export function findingText(f: Finding): FindingText {
       );
     case "user-path-missing-git":
       return r(t("doctor.finding.userPathMissingGit.title"), t("doctor.finding.userPathMissingGit.hint"), s);
+    // The managed CLIs (phase 25); the subject is the id of the CLI.
+    case "cli-path-missing":
+      return r(t("doctor.finding.cliPathMissing.title", { subject: s }), t("doctor.finding.cliPathMissing.hint"));
+    case "cli-current-missing":
+      return r(t("doctor.finding.cliCurrentMissing.title", { subject: s }), t("doctor.finding.cliCurrentMissing.hint", { subject: s }));
+    case "cli-modified":
+      return r(t("doctor.finding.cliModified.title", { subject: s }), t("doctor.finding.cliModified.hint", { subject: s }));
 
     case "git-current-missing":
       return r(t("doctor.finding.gitCurrentMissing.title"), undefined, s);

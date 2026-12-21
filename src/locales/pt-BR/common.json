@@ -79,6 +79,11 @@
       "description": "As versões do uv, que usa os Pythons do Workbench.",
       "keywords": "Disponíveis para baixar"
     },
+    "clis": {
+      "title": "CLIs",
+      "description": "As CLIs que o Workbench instala e as que ele encontra neste PC, com a versão e a conta.",
+      "keywords": "CLI|GitHub CLI|gh|flyctl|kubectl|AWS|gcloud|Azure|Vercel|Firebase|Conta"
+    },
     "java": {
       "title": "Java",
       "description": "Versões do JDK Temurin, o JAVA_HOME e o que os builds de Android usam.",
@@ -205,7 +210,8 @@
       "java": "Conferindo java.exe (assinatura, versão)",
       "composer": "Conferindo o composer.phar (composer --version)",
       "git": "Conferindo o git.exe (git --version, git lfs)",
-      "sqlite": "Conferindo o sqlite3.exe (versão, 64 bits)"
+      "sqlite": "Conferindo o sqlite3.exe (versão, 64 bits)",
+      "cli": "Conferindo o executável (assinatura, versão)"
     },
     "configuring": "PECL e php.ini do perfil",
     "configuringPython": "python3.exe e os atalhos do pip (Scripts)",

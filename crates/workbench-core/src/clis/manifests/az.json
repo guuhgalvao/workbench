@@ -1,0 +1,12 @@
+{
+  "id": "az",
+  "label": "Azure CLI",
+  "names": ["az.cmd"],
+  "link": "https://learn.microsoft.com/cli/azure/install-azure-cli-windows",
+  "version": { "kind": "distInfo", "dir": "..\\Lib\\site-packages", "prefix": "azure_cli-" },
+  "account": {
+    "args": ["account", "show", "--query", "user.name", "--output", "tsv"],
+    "network": true,
+    "parse": { "kind": "line" }
+  }
+}

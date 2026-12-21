@@ -95,6 +95,10 @@
       "git": {
         "title": "Git",
         "description": "O Git, a sua configuração e as chaves SSH."
+      },
+      "clis": {
+        "title": "CLIs",
+        "description": "As CLIs instaladas pelo Workbench e as encontradas neste PC."
       }
     }
   },
