@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ComponentType, lazy, startTransition, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
@@ -23,34 +23,48 @@ import { NavigationContext, scrollToSection } from "./lib/navigation";
 import { NavPane } from "./components/NavPane";
 import { IconDefs } from "./components/icons/AppIcon";
 import { DevBar } from "./components/DevBar";
-import { CleanupPage } from "./features/cleanup/CleanupPage";
-import { DoctorPage } from "./features/doctor/DoctorPage";
-import { ComposerPage } from "./features/php/ComposerPage";
-import { GitPage } from "./features/git/GitPage";
-import { ExtensionsPage } from "./features/php/ExtensionsPage";
-import { MailPage } from "./features/mail/MailPage";
-import { DomainsPage } from "./features/web/DomainsPage";
-import { NginxPage } from "./features/web/NginxPage";
-import { SitesPage } from "./features/web/SitesPage";
-import { NewProjectPage } from "./features/projects/NewProjectPage";
-import { PythonPage } from "./features/python/PythonPage";
-import { UvPage } from "./features/python/UvPage";
-import { JavaPage } from "./features/java/JavaPage";
-import { ProjectsPage } from "./features/projects/ProjectsPage";
-import { MysqlPage } from "./features/databases/MysqlPage";
-import { DatabasesPage } from "./features/databases/DatabasesPage";
-import { PostgresPage } from "./features/databases/PostgresPage";
-import { SqlitePage } from "./features/databases/SqlitePage";
-import { NodePage } from "./features/node/NodePage";
-import { PhpPage } from "./features/php/PhpPage";
-import { PnpmPage } from "./features/node/PnpmPage";
-import { YarnPage } from "./features/node/YarnPage";
-import { BunPage, DenoPage } from "./features/node/RuntimePages";
-import { ProfilePage } from "./features/php/ProfilePage";
+import { LoadingState } from "./components/settings/LoadingState";
 import { ServicesPage } from "./features/dashboard/ServicesPage";
-import { SettingsPage } from "./features/settings/SettingsPage";
 import { FeatureOffBar } from "./features/settings/FeaturesGroup";
-import { SetupPage } from "./features/setup/SetupPage";
+
+/** A page loaded on demand (`React.lazy`), with `preload` to load it ahead. */
+function page<C extends ComponentType<any>>(load: () => Promise<C>) {
+  let loading: Promise<{ default: C }> | undefined;
+  const get = () => (loading ??= load().then((c) => ({ default: c })));
+  return Object.assign(lazy(get), { preload: get });
+}
+
+// Phase 25: each page is loaded when it opens (the start page right away),
+// but the dashboard, the start page of almost every opening: in the bundle,
+// it draws with the first render. A change of page is a transition: the page
+// before stays until the new one is loaded, so nothing flashes.
+const CleanupPage = page(() => import("./features/cleanup/CleanupPage").then((m) => m.CleanupPage));
+const DoctorPage = page(() => import("./features/doctor/DoctorPage").then((m) => m.DoctorPage));
+const ComposerPage = page(() => import("./features/php/ComposerPage").then((m) => m.ComposerPage));
+const GitPage = page(() => import("./features/git/GitPage").then((m) => m.GitPage));
+const ExtensionsPage = page(() => import("./features/php/ExtensionsPage").then((m) => m.ExtensionsPage));
+const MailPage = page(() => import("./features/mail/MailPage").then((m) => m.MailPage));
+const DomainsPage = page(() => import("./features/web/DomainsPage").then((m) => m.DomainsPage));
+const NginxPage = page(() => import("./features/web/NginxPage").then((m) => m.NginxPage));
+const SitesPage = page(() => import("./features/web/SitesPage").then((m) => m.SitesPage));
+const NewProjectPage = page(() => import("./features/projects/NewProjectPage").then((m) => m.NewProjectPage));
+const PythonPage = page(() => import("./features/python/PythonPage").then((m) => m.PythonPage));
+const UvPage = page(() => import("./features/python/UvPage").then((m) => m.UvPage));
+const JavaPage = page(() => import("./features/java/JavaPage").then((m) => m.JavaPage));
+const ProjectsPage = page(() => import("./features/projects/ProjectsPage").then((m) => m.ProjectsPage));
+const MysqlPage = page(() => import("./features/databases/MysqlPage").then((m) => m.MysqlPage));
+const DatabasesPage = page(() => import("./features/databases/DatabasesPage").then((m) => m.DatabasesPage));
+const PostgresPage = page(() => import("./features/databases/PostgresPage").then((m) => m.PostgresPage));
+const SqlitePage = page(() => import("./features/databases/SqlitePage").then((m) => m.SqlitePage));
+const NodePage = page(() => import("./features/node/NodePage").then((m) => m.NodePage));
+const PhpPage = page(() => import("./features/php/PhpPage").then((m) => m.PhpPage));
+const PnpmPage = page(() => import("./features/node/PnpmPage").then((m) => m.PnpmPage));
+const YarnPage = page(() => import("./features/node/YarnPage").then((m) => m.YarnPage));
+const BunPage = page(() => import("./features/node/RuntimePages").then((m) => m.BunPage));
+const DenoPage = page(() => import("./features/node/RuntimePages").then((m) => m.DenoPage));
+const ProfilePage = page(() => import("./features/php/ProfilePage").then((m) => m.ProfilePage));
+const SettingsPage = page(() => import("./features/settings/SettingsPage").then((m) => m.SettingsPage));
+const SetupPage = page(() => import("./features/setup/SetupPage").then((m) => m.SetupPage));
 
 function applyAccent(a: Accent) {
   const s = document.documentElement.style;
@@ -122,10 +136,50 @@ function startPage(): Page | "setup" {
   return isPage(p) ? p : "services";
 }
 
+const PAGES: Record<Page | "setup", { preload: () => Promise<unknown> }> = {
+  php: PhpPage,
+  extensions: ExtensionsPage,
+  node: NodePage,
+  pnpm: PnpmPage,
+  yarn: YarnPage,
+  bun: BunPage,
+  deno: DenoPage,
+  python: PythonPage,
+  uv: UvPage,
+  java: JavaPage,
+  composer: ComposerPage,
+  git: GitPage,
+  services: { preload: () => Promise.resolve() },
+  databases: DatabasesPage,
+  mysql: MysqlPage,
+  postgresql: PostgresPage,
+  sqlite: SqlitePage,
+  mail: MailPage,
+  sites: SitesPage,
+  projects: ProjectsPage,
+  "new-project": NewProjectPage,
+  domains: DomainsPage,
+  nginx: NginxPage,
+  profile: ProfilePage,
+  doctor: DoctorPage,
+  cleanup: CleanupPage,
+  settings: SettingsPage,
+  setup: SetupPage,
+};
+
+// The first page loads while the state is read; the window shows with both.
+const first = startPage();
+const firstLoaded = PAGES[first].preload().catch(() => {});
+
 export default function App() {
   // "setup" is the assistant of a new root (phase 23): the whole window, not
   // one of the pages of the pane.
-  const [page, setPage] = useState<Page | "setup">(startPage);
+  const [page, setPageNow] = useState<Page | "setup">(first);
+  const setPage = useCallback((p: Page | "setup") => startTransition(() => setPageNow(p)), []);
+  const [firstReady, setFirstReady] = useState(false);
+  useEffect(() => {
+    void firstLoaded.then(() => setFirstReady(true));
+  }, []);
   // A new language renders the screens again from the start (their texts
   // are read at render).
   const lang = useLanguage();
@@ -141,7 +195,7 @@ export default function App() {
     return () => {
       off.then((f) => f());
     };
-  }, []);
+  }, [setPage]);
 
   const state = useQuery({ queryKey: ["state"], queryFn: getState });
   const doctor = useQuery({ queryKey: ["doctor"], queryFn: runDoctor });
@@ -153,7 +207,7 @@ export default function App() {
   // get no animation frame: the timeout covers it.
   const reported = useRef(false);
   useEffect(() => {
-    if (state.isPending || reported.current) return;
+    if (state.isPending || !firstReady || reported.current) return;
     reported.current = true;
     let done = false;
     const fire = () => {
@@ -164,7 +218,7 @@ export default function App() {
     };
     requestAnimationFrame(fire);
     setTimeout(fire, 50);
-  }, [state.isPending, state.isSuccess]);
+  }, [state.isPending, state.isSuccess, firstReady]);
 
   // Opening a page from the search (or a card) with a section: scrolls to it
   // once the page is drawn (a page that loads its data may draw it later).
@@ -177,7 +231,7 @@ export default function App() {
       setTimeout(seek, 150);
     };
     setTimeout(seek, 50);
-  }, []);
+  }, [setPage]);
   const navigation = useMemo(() => ({ page: page === "setup" ? ("services" as const) : page, open }), [page, open]);
 
   if (page === "setup")
@@ -185,7 +239,9 @@ export default function App() {
       <NavigationContext.Provider value={{ page: "services", open }}>
         <div className="flex h-full" key={lang}>
           <IconDefs />
-          <SetupPage onClose={() => setPage("services")} />
+          <Suspense fallback={<LoadingState />}>
+            <SetupPage onClose={() => setPage("services")} />
+          </Suspense>
         </div>
       </NavigationContext.Provider>
     );
@@ -205,6 +261,7 @@ export default function App() {
       >
         <div key={lang} className="page-frame mx-auto max-w-[1000px]">
           <FeatureOffBar page={page} />
+          <Suspense fallback={<LoadingState />}>
           {page === "php" && <PhpPage onShowDoctor={() => setPage("doctor")} />}
           {page === "extensions" && <ExtensionsPage onShowProfile={() => setPage("profile")} />}
           {page === "node" && <NodePage onShowDoctor={() => setPage("doctor")} />}
@@ -234,6 +291,7 @@ export default function App() {
           {page === "doctor" && <DoctorPage />}
           {page === "cleanup" && <CleanupPage onOpen={setPage} />}
           {page === "settings" && <SettingsPage />}
+          </Suspense>
         </div>
       </main>
       {!inTauri && import.meta.env.DEV && <DevBar page={page} onSelect={setPage} />}
