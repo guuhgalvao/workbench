@@ -90,7 +90,7 @@ function Latest({ c, latest }: { c: CliView; latest: ReturnType<typeof useLatest
   return (
     <ExpanderRow
       title={t("clis.latest.title")}
-      description={v?.refreshError && !check.isPending ? `${text} ${t("clis.latest.stale")}` : text}
+      description={v?.refreshError && !check.isPending ? `${text} · ${t("clis.latest.stale")}` : text}
     >
       <Button disabled={check.isPending || c.found.length === 0} onClick={() => check.mutate()}>
         {t("clis.latest.check")}
@@ -345,7 +345,11 @@ export function ClisPage({ onShowDoctor }: { onShowDoctor: () => void }) {
                 label: t("clis.reload"),
                 glyph: G.refresh,
                 disabled: list.isFetching,
-                onClick: () => void list.refetch(),
+                onClick: () => {
+                  void list.refetch();
+                  // Only the cache: a check run in a terminal shows here.
+                  void qc.invalidateQueries({ queryKey: ["cli-latest"] });
+                },
               },
             ]}
           />
