@@ -9,6 +9,7 @@ use std::sync::Arc;
 
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, State};
+use workbench_core::appsettings::features;
 use workbench_core::db::mysql_client::{self, BackupOutcome, Client, Comparison};
 use workbench_core::db::mysql_data::{self, MigrateOutcome, MigratePlan};
 use workbench_core::doctor;
@@ -103,13 +104,30 @@ pub fn start(app: &AppHandle) {
     std::thread::spawn(move || {
         let again = crate::selfupdate::conclude(&app, how);
         for k in services::KEYS {
-            let wanted = settings.autostart(k) || again.iter().any(|a| a == k);
+            // Phase 25: Start with Workbench only in the areas in use.
+            let wanted =
+                (settings.autostart(k) && area_on(&layout, k)) || again.iter().any(|a| a == k);
             if wanted && installed(&layout, k) {
                 // A failure is in the log and in the state of the service.
                 let _ = web::start_service(&sup, &layout, k);
             }
         }
     });
+}
+
+/// The area of a service is in use (phase 25; a key of no area is).
+fn area_on(layout: &workbench_core::Layout, key: &str) -> bool {
+    features::Area::of_service(key).is_none_or(|a| {
+        features::Areas::from_settings(&appsettings::load(layout).unwrap_or_default()).is_on(a)
+    })
+}
+
+/// The window starts no service of an area that is off (the CLI still can).
+pub(crate) fn refuse_off(layout: &workbench_core::Layout, key: &str) -> Result<(), String> {
+    match features::Area::of_service(key) {
+        Some(a) if !area_on(layout, key) => Err(tr!(i18n::t().errors.feature_off, area = a.key())),
+        _ => Ok(()),
+    }
 }
 
 fn installed(layout: &workbench_core::Layout, key: &str) -> bool {
@@ -339,7 +357,7 @@ pub async fn get_services(state: State<'_, AppState>) -> Result<ServicesView, St
                 .collect(),
             installed: services::KEYS
                 .iter()
-                .map(|k| (k.to_string(), installed(&layout, k)))
+                .map(|k| (k.to_string(), area_on(&layout, k) && installed(&layout, k)))
                 .collect(),
             windows: doctor::external_services(doctor::host_for(&layout, run).as_ref()),
             pipe_error,
@@ -355,6 +373,7 @@ pub async fn start_service(
 ) -> Result<ServiceStatus, String> {
     let s = sup(&state)?;
     let layout = state.layout.clone();
+    refuse_off(&layout, &key)?;
     blocking(move || {
         web::start_service(&s, &layout, &key).map_err(err)?;
         Ok(s.status_of(&key))
@@ -375,6 +394,7 @@ pub async fn restart_service(
 ) -> Result<ServiceStatus, String> {
     let s = sup(&state)?;
     let layout = state.layout.clone();
+    refuse_off(&layout, &key)?;
     blocking(move || restart_one(&s, &layout, &key).map_err(err)).await
 }
 
@@ -409,7 +429,7 @@ pub async fn start_all_services(state: State<'_, AppState>) -> Result<Vec<String
 pub fn start_all(s: &Supervisor, layout: &workbench_core::Layout) -> Vec<String> {
     services::KEYS
         .iter()
-        .filter(|k| installed(layout, k))
+        .filter(|k| area_on(layout, k) && installed(layout, k))
         .filter_map(|k| {
             web::start_service(s, layout, k)
                 .err()
@@ -446,6 +466,9 @@ pub fn set_service_autostart(
     key: String,
     on: bool,
 ) -> Result<(), String> {
+    if on {
+        refuse_off(&state.layout, &key)?;
+    }
     let mut s = appsettings::load(&state.layout).map_err(err)?;
     if !s.services.set_autostart(&key, on) {
         return Err(tr!(i18n::t().errors.unknown_service, name = key));

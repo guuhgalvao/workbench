@@ -596,18 +596,38 @@ pub fn is_conflict(code: &str) -> bool {
 /// The cheap pass: only the conflicts, without running PHP, Nginx or a
 /// network lookup. Errors first.
 pub fn scan(e: &DoctorEnv, host: &dyn Host) -> Vec<Finding> {
+    scan_for(e, host, &Areas::all())
+}
+
+/// [`scan`] for the areas in use (phase 25, the window): the checks of an
+/// area that is off do not run, and its findings are left out. The
+/// conflicts of the machine (`conflict-*`) stay.
+pub fn scan_for(e: &DoctorEnv, host: &dyn Host, areas: &Areas) -> Vec<Finding> {
+    let on = |a: Area| areas.is_on(a);
     let mut out = system_path_findings(e.layout, &e.system);
     check_user_path(e, &mut out);
-    check_node(e, &mut out);
-    python::check(e, &mut out);
-    sqlite::check(e, &Discovery::default(), &mut out);
-    services::check(e, host, &mut out);
-    postgres::check(e, host, &mut out);
-    web::port_findings(e.layout, host, &mut out);
-    web::dns_port_conflict(e.layout, &mut out);
-    web::laragon_nginx(e.layout, &mut out);
+    if on(Area::Node) {
+        check_node(e, &mut out);
+    }
+    if on(Area::Python) {
+        python::check(e, &mut out);
+    }
+    if on(Area::Sqlite) {
+        sqlite::check(e, &Discovery::default(), &mut out);
+    }
+    if on(Area::Mysql) || on(Area::Mailpit) {
+        services::check(e, host, &mut out);
+    }
+    if on(Area::Postgresql) {
+        postgres::check(e, host, &mut out);
+    }
+    if on(Area::Web) {
+        web::port_findings(e.layout, host, &mut out);
+        web::dns_port_conflict(e.layout, &mut out);
+        web::laragon_nginx(e.layout, &mut out);
+    }
     check(e, host, &mut out);
-    out.retain(|f| is_conflict(f.code));
+    out.retain(|f| is_conflict(f.code) && areas.finding_on(f.code));
     out.sort_by_key(|f| f.severity);
     out
 }

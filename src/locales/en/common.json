@@ -131,8 +131,8 @@
     },
     "settings": {
       "title": "Settings",
-      "description": "Startup, language, theme, color and terminal.",
-      "keywords": "Startup|Appearance|Language|Theme|Accent color|Terminal|PowerShell|About"
+      "description": "Startup, language, theme, color, tools in use and terminal.",
+      "keywords": "Startup|Appearance|Language|Theme|Accent color|Tools in use|Terminal|PowerShell|About"
     },
     "git": {
       "title": "Git",

@@ -131,8 +131,8 @@
     },
     "settings": {
       "title": "Ajustes",
-      "description": "Inicialização, idioma, tema, cor e terminal.",
-      "keywords": "Inicialização|Aparência|Idioma|Tema|Cor de destaque|Terminal|PowerShell|Sobre"
+      "description": "Inicialização, idioma, tema, cor, ferramentas em uso e terminal.",
+      "keywords": "Inicialização|Aparência|Idioma|Tema|Cor de destaque|Ferramentas em uso|Terminal|PowerShell|Sobre"
     },
     "git": {
       "title": "Git",

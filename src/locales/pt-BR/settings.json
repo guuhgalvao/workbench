@@ -35,6 +35,69 @@
       "replace": "Trocar"
     }
   },
+  "features": {
+    "group": "Ferramentas em uso",
+    "intro": "Desligue o que você não usa: a área sai da barra lateral, da busca, do Painel, da bandeja e do Novo projeto, e o Workbench deixa de verificá-la. Nada é removido do disco, e o PATH não muda.",
+    "notInstalled": "Nada instalado.",
+    "error": "Não foi possível mudar a área.",
+    "blocked": {
+      "running": "{{service}} está rodando: pare o serviço para desligar a área.",
+      "autostart": "{{service}} inicia com o Workbench: desligue isso antes.",
+      "sites_one": "{{count}} site usa esta área.",
+      "sites_other": "{{count}} sites usam esta área."
+    },
+    "offPage": {
+      "title": "Esta área está desligada.",
+      "body": "Ela não aparece na barra lateral, e o Workbench não a verifica. O que está instalado continua funcionando.",
+      "turnOn": "Ligar"
+    },
+    "areas": {
+      "php": {
+        "title": "PHP",
+        "description": "As versões do PHP, as extensões, o perfil e o Composer."
+      },
+      "node": {
+        "title": "Node",
+        "description": "O Node, o npm, o pnpm, o Yarn, o Bun e o Deno."
+      },
+      "python": {
+        "title": "Python",
+        "description": "O Python, o uv e os venvs dos projetos."
+      },
+      "java": {
+        "title": "Java",
+        "description": "O JDK e o Android SDK."
+      },
+      "mysql": {
+        "title": "MySQL",
+        "description": "O servidor MySQL e os seus bancos."
+      },
+      "postgresql": {
+        "title": "PostgreSQL",
+        "description": "O servidor PostgreSQL, o PostGIS e os seus bancos."
+      },
+      "sqlite": {
+        "title": "SQLite",
+        "description": "O sqlite3 e os bancos SQLite dos projetos."
+      },
+      "mailpit": {
+        "title": "Mailpit",
+        "description": "A caixa dos e-mails de teste."
+      },
+      "web": {
+        "title": "Web",
+        "description": "O Nginx, os sites, os domínios e o HTTPS."
+      },
+      "share": {
+        "title": "Compartilhar",
+        "description": "O endereço público dos sites (cloudflared)."
+      },
+      "git": {
+        "title": "Git",
+        "description": "O Git, a sua configuração e as chaves SSH."
+      }
+    }
+  },
   "about": {
     "group": "Sobre",
     "version": "Versão {{version}}",

@@ -1222,3 +1222,51 @@ fn sqlite_checks_the_junction_the_paths_and_the_profile() {
     assert!(found.contains(&"php-sqlite-dll-missing"), "{found:?}");
     assert_eq!(Check::of("php-sqlite-off"), Check::Profile);
 }
+
+#[test]
+fn only_the_areas_in_use_are_checked() {
+    use crate::appsettings::features::{Area, Areas};
+    let w = world("doc-areas");
+    crate::testing::fake_bun_install(&w.l, "1.2.3");
+    let env = DoctorEnv {
+        layout: &w.l,
+        user: w.k.user(),
+        system: w.k.system(),
+        vc: VC,
+        probe: &Probe,
+        git_global: None,
+    };
+    let host = conflicts::FileHost::default();
+    let every = run_for(&env, &host, &Areas::all());
+    assert!(
+        every.iter().any(|f| f.code == "bun-junction-missing"),
+        "{every:#?}"
+    );
+
+    let php = Areas::only(&[Area::Php]);
+    let f = run_for(&env, &host, &php);
+    for x in &f {
+        assert!(
+            Area::of_finding(x.code).is_none_or(|a| a == Area::Php),
+            "{} is not of PHP",
+            x.code
+        );
+    }
+    assert!(f.iter().any(|x| x.code == "no-version-resource"), "{f:#?}");
+    let groups: Vec<Check> = report_for(&env, &host, &php)
+        .iter()
+        .map(|s| s.check)
+        .collect();
+    assert!(groups.contains(&Check::Builds));
+    for off in [
+        Check::Node,
+        Check::Python,
+        Check::Services,
+        Check::Web,
+        Check::Git,
+    ] {
+        assert!(!groups.contains(&off), "{off:?}");
+    }
+    // The CLI and the old entry points still see everything.
+    assert_eq!(report(&env).len(), Check::ALL.len());
+}

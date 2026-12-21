@@ -313,6 +313,10 @@ pub struct TextsErrors {
     pub pin_changed: String,
     /// "o perfil do PowerShell mudou: abra o diálogo de novo"
     pub profile_changed: String,
+    /// "a área {{area}} não pode ser desligada agora"
+    pub feature_blocked: String,
+    /// "a área {{area}} está desligada (Ajustes > Ferramentas em uso)"
+    pub feature_off: String,
 }
 
 #[derive(Debug, Deserialize)]

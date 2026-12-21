@@ -10,9 +10,12 @@
 //! - The order and the hidden cards of the dashboard (phase 17,
 //!   [`Dashboard`]): written only after "Personalizar" changes them.
 //! - The update of Workbench itself (phase 24, [`Update`]): off by default.
+//! - The areas in use (phase 25, [`features`]): written by the app once,
+//!   from what is installed, then changed by the person and by an install.
 //!
 //! Keys of a newer version stay in the file (`appsettings/unknown.rs`).
 
+use std::collections::BTreeMap;
 use std::fs;
 
 use serde::{Deserialize, Serialize};
@@ -21,6 +24,7 @@ use crate::error::{Error, Result};
 use crate::install::download;
 use crate::layout::Layout;
 
+pub mod features;
 mod unknown;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -93,6 +97,10 @@ pub struct AppSettings {
     pub node: NodeSettings,
     #[serde(default, skip_serializing_if = "Update::is_default")]
     pub update: Update,
+    /// The areas in use (phase 25): area id → on. An area missing is on
+    /// ([`features::Areas`]).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub features: BTreeMap<String, bool>,
 }
 
 impl Default for AppSettings {
@@ -110,6 +118,7 @@ impl Default for AppSettings {
             databases: Databases::default(),
             node: NodeSettings::default(),
             update: Update::default(),
+            features: BTreeMap::new(),
         }
     }
 }

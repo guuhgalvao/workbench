@@ -12,6 +12,7 @@ mod commands;
 mod databases;
 mod dialog;
 mod dns;
+mod features;
 mod firstrun;
 mod gituser;
 mod i18n;
@@ -151,6 +152,8 @@ fn main() {
             profile::set_language,
             profile::set_theme,
             profile::set_dashboard,
+            features::get_features,
+            features::set_feature,
             profile::set_package_manager,
             tools::get_tool_catalog,
             tools::use_tool_version,

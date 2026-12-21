@@ -18,10 +18,15 @@ import type {
 import type { ExternalService, ServiceStatus } from "../features/dashboard/api";
 import type { ProjectView } from "../features/node/api";
 import type { Site } from "../features/web/api";
+import { FEATURES } from "./features";
 
 export const root = "C:\\workbench";
 /** `?state=empty`: a root with nothing installed (the screenshots of phase 23). */
 export const emptyRoot = typeof location !== "undefined" && new URLSearchParams(location.search).get("state") === "empty";
+// Phase 25: `?off=java,share` turns areas off (Settings > Tools in use).
+export const featuresOff = new Set(
+  (typeof location !== "undefined" && new URLSearchParams(location.search).get("off")?.split(",")) || [],
+);
 const builds = [
   ["php-8.5.12-1-nts-Win32-vs17-x64", "8.5.12-1", "vs17"],
   ["php-8.4.27-1-nts-Win32-vs17-x64", "8.4.27-1", "vs17"],
@@ -501,6 +506,7 @@ export function snapshot(): Snapshot {
     sites: sitesView().map((s) => [s.name, `https://${s.domains[0]}/`]),
     services: services(),
     windows: postgres,
+    features: Object.fromEntries(FEATURES.map((f) => [f, !featuresOff.has(f)])),
   };
 }
 

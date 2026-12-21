@@ -13,7 +13,7 @@ mod web;
 mod yarn;
 pub use conflicts::{
     FileHost, Host, OwnerKind, SERVICE_SCRIPT, WindowsHost, classify, external_services, host_for,
-    is_competing_service, is_conflict, scan,
+    is_competing_service, is_conflict, scan, scan_for,
 };
 pub use services::laragon_ini;
 pub use web::{hosts_names, hosts_path};
@@ -23,6 +23,7 @@ use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 
+use crate::appsettings::features::{Area, Areas};
 use crate::integration::root_repair;
 use crate::integration::{ConflictKind, has_node_exe, has_php_exe, system_path_conflicts};
 use crate::layout::Layout;
@@ -308,15 +309,22 @@ pub struct DoctorEnv<'a> {
 /// Runs every check. Findings are sorted by severity (errors first). Without
 /// the checks of the machine of phase 22 ([`run_with`]).
 pub fn run(e: &DoctorEnv) -> Vec<Finding> {
-    run_on(e, &WindowsHost::default(), false)
+    run_on(e, &WindowsHost::default(), false, &Areas::all())
 }
 
 /// [`run`] plus the `conflict-*` checks, reading the machine through `host`.
 pub fn run_with(e: &DoctorEnv, host: &dyn Host) -> Vec<Finding> {
-    run_on(e, host, true)
+    run_on(e, host, true, &Areas::all())
 }
 
-fn run_on(e: &DoctorEnv, host: &dyn Host, machine: bool) -> Vec<Finding> {
+/// [`run_with`] for the areas in use only (phase 25, the window): the checks
+/// of an area that is off do not run, and its findings are left out.
+pub fn run_for(e: &DoctorEnv, host: &dyn Host, areas: &Areas) -> Vec<Finding> {
+    run_on(e, host, true, areas)
+}
+
+fn run_on(e: &DoctorEnv, host: &dyn Host, machine: bool, areas: &Areas) -> Vec<Finding> {
+    let on = |a: Area| areas.is_on(a);
     let mut out = Vec::new();
     let found = match discovery::discover(e.layout) {
         Ok(d) => d,
@@ -329,37 +337,64 @@ fn run_on(e: &DoctorEnv, host: &dyn Host, machine: bool) -> Vec<Finding> {
             Discovery::default()
         }
     };
-    check_builds(e, &found, &mut out);
-    check_junction(e, &found, &mut out);
+    if on(Area::Php) {
+        check_builds(e, &found, &mut out);
+        check_junction(e, &found, &mut out);
+    }
     check_root(e, &mut out);
     out.extend(system_path_findings(e.layout, &e.system));
     check_user_path(e, &mut out);
-    check_composer_home(e, &mut out);
+    if on(Area::Php) {
+        check_composer_home(e, &mut out);
+    }
     // A root that names another place is repaired before it is integrated.
     if out.iter().any(|f| f.code.starts_with("root-")) {
         for f in &mut out {
             f.fixes.retain(|x| *x != Fix::Integrate);
         }
     }
-    composer::check(e, &mut out);
-    git::check(e, &mut out);
+    if on(Area::Php) {
+        composer::check(e, &mut out);
+    }
+    if on(Area::Git) {
+        git::check(e, &mut out);
+    }
     check_layout(e, &mut out);
-    check_vcredist(e, &found, &mut out);
-    check_profile(e, &found, &mut out);
-    check_node(e, &mut out);
-    yarn::check(e, &mut out);
-    runtimes::check(e, &mut out);
-    python::check(e, &mut out);
-    java::check(e, &mut out);
-    sqlite::check(e, &found, &mut out);
-    services::check(e, host, &mut out);
-    postgres::check(e, host, &mut out);
-    web::check(e, host, &mut out);
-    web::check_share(e, &mut out);
+    if on(Area::Php) {
+        check_vcredist(e, &found, &mut out);
+        check_profile(e, &found, &mut out);
+    }
+    if on(Area::Node) {
+        check_node(e, &mut out);
+        yarn::check(e, &mut out);
+        runtimes::check(e, &mut out);
+    }
+    if on(Area::Python) {
+        python::check(e, &mut out);
+    }
+    if on(Area::Java) {
+        java::check(e, &mut out);
+    }
+    if on(Area::Sqlite) {
+        sqlite::check(e, &found, &mut out);
+    }
+    if on(Area::Mysql) || on(Area::Mailpit) {
+        services::check(e, host, &mut out);
+    }
+    if on(Area::Postgresql) {
+        postgres::check(e, host, &mut out);
+    }
+    if on(Area::Web) {
+        web::check(e, host, &mut out);
+    }
+    if on(Area::Share) {
+        web::check_share(e, &mut out);
+    }
     if machine {
         conflicts::check(e, host, &mut out);
     }
     check_not_integrated(e, &mut out);
+    out.retain(|f| areas.finding_on(f.code));
     out.sort_by_key(|f| f.severity);
     out
 }
@@ -505,18 +540,27 @@ pub struct CheckStatus {
 
 /// Runs every check and groups the findings by [`Check`], in [`Check::ALL`] order.
 pub fn report(e: &DoctorEnv) -> Vec<CheckStatus> {
-    group(e, run(e))
+    group(e, run(e), &Areas::all())
 }
 
 /// [`report`] with the `conflict-*` checks of [`run_with`].
 pub fn report_with(e: &DoctorEnv, host: &dyn Host) -> Vec<CheckStatus> {
-    group(e, run_with(e, host))
+    group(e, run_with(e, host), &Areas::all())
 }
 
-fn group(e: &DoctorEnv, findings: Vec<Finding>) -> Vec<CheckStatus> {
+/// [`report_with`] for the areas in use (phase 25): the groups of an area
+/// that is off are not listed.
+pub fn report_for(e: &DoctorEnv, host: &dyn Host, areas: &Areas) -> Vec<CheckStatus> {
+    group(e, run_for(e, host, areas), areas)
+}
+
+fn group(e: &DoctorEnv, findings: Vec<Finding>, areas: &Areas) -> Vec<CheckStatus> {
     let found = discovery::discover(e.layout).unwrap_or_default();
     Check::ALL
         .iter()
+        // The group of an area that is off stays when a finding of no area
+        // is in it (a stopped New project of an app, with the Web off).
+        .filter(|&&check| areas.check_on(check) || findings.iter().any(|f| f.check == check))
         .map(|&check| {
             let mine: Vec<Finding> = findings
                 .iter()

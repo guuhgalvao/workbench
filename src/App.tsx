@@ -49,6 +49,7 @@ import { BunPage, DenoPage } from "./features/node/RuntimePages";
 import { ProfilePage } from "./features/php/ProfilePage";
 import { ServicesPage } from "./features/dashboard/ServicesPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
+import { FeatureOffBar } from "./features/settings/FeaturesGroup";
 import { SetupPage } from "./features/setup/SetupPage";
 
 function applyAccent(a: Accent) {
@@ -103,6 +104,8 @@ function useStateEvents() {
       qc.invalidateQueries({ queryKey: ["services"] });
       qc.invalidateQueries({ queryKey: ["mysql-info"] });
       qc.invalidateQueries({ queryKey: ["mail-info"] });
+      // Phase 25: an install turns its area on.
+      qc.invalidateQueries({ queryKey: ["features"] });
     });
     return () => {
       off.then((f) => f());
@@ -201,6 +204,7 @@ export default function App() {
         className="scroll min-w-0 flex-1 rounded-ss-overlay border-t border-s border-layer-stroke bg-layer outline-none"
       >
         <div key={lang} className="page-frame mx-auto max-w-[1000px]">
+          <FeatureOffBar page={page} />
           {page === "php" && <PhpPage onShowDoctor={() => setPage("doctor")} />}
           {page === "extensions" && <ExtensionsPage onShowProfile={() => setPage("profile")} />}
           {page === "node" && <NodePage onShowDoctor={() => setPage("doctor")} />}

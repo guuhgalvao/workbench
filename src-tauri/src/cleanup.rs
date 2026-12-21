@@ -139,6 +139,8 @@ pub(crate) fn run_scan(
 ) -> workbench_core::Result<JobOutcome> {
     let state = app.state::<AppState>();
     let opts = ScanOptions {
+        // Phase 25: the caches of the areas in use only.
+        categories: state.areas().categories(),
         window_open: Some(app.get_webview_window(window::LABEL).is_some()),
         downloads_busy: state.jobs.versions_busy(),
         ..ScanOptions::default()

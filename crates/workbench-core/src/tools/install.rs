@@ -189,6 +189,11 @@ pub fn install(ins: &ToolInstaller<'_>, plan: &ToolInstallPlan) -> Result<ToolOu
         if final_problem.is_none() {
             packages::delete_file(layout, &fetched.path);
         }
+        // Phase 25: a tool just installed turns its area on.
+        let _ = crate::appsettings::features::enable_on_install(
+            layout,
+            crate::appsettings::features::Area::of_tool(tool),
+        );
         tools.progress.report(Stage::Done);
         Ok(ToolOutcome {
             tool,

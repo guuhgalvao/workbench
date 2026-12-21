@@ -3,8 +3,12 @@
 use super::*;
 use crate::i18n::t;
 use crate::tr;
+use workbench_core::appsettings::features::Area;
 
 pub(super) fn build_menu(app: &AppHandle, s: Option<&Snapshot>) -> tauri::Result<Menu<Wry>> {
+    // Phase 25: the areas that are off have no group (the snapshot already
+    // shows their tools as not installed).
+    let areas = app.state::<AppState>().areas();
     let mut items: Vec<Box<dyn IsMenuItem<Wry>>> = Vec::new();
     items.push(Box::new(MenuItem::with_id(
         app,
@@ -34,7 +38,9 @@ pub(super) fn build_menu(app: &AppHandle, s: Option<&Snapshot>) -> tauri::Result
     items.push(Box::new(PredefinedMenuItem::separator(app)?));
 
     // PHP ▸ versions, then the profile.
-    if let Some(s) = s {
+    if let Some(s) = s
+        && areas.is_on(Area::Php)
+    {
         let mut php: Vec<Box<dyn IsMenuItem<Wry>>> = Vec::new();
         for b in &s.builds {
             php.push(Box::new(CheckMenuItem::with_id(
@@ -364,7 +370,7 @@ pub(super) fn build_menu(app: &AppHandle, s: Option<&Snapshot>) -> tauri::Result
                     true,
                     None::<&str>,
                 )?));
-            } else {
+            } else if areas.is_on(Area::Share) {
                 sub.push(Box::new(MenuItem::with_id(
                     app,
                     format!("{SITE_SHARE}{name}"),
@@ -583,14 +589,16 @@ pub(super) fn build_menu(app: &AppHandle, s: Option<&Snapshot>) -> tauri::Result
             true,
             None::<&str>,
         )?),
-        Box::new(MenuItem::with_id(
+    ];
+    if areas.is_on(Area::Git) {
+        tools.push(Box::new(MenuItem::with_id(
             app,
             "git-page",
             &t().menu.git_page,
             true,
             None::<&str>,
-        )?),
-    ];
+        )?));
+    }
     if let Some(s) = s
         && !s.mailpit.versions.is_empty()
     {

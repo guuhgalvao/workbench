@@ -35,6 +35,69 @@
       "replace": "Replace"
     }
   },
+  "features": {
+    "group": "Tools in use",
+    "intro": "Turn off what you do not use: the area leaves the navigation pane, the search, the dashboard, the tray and New project, and Workbench stops checking it. Nothing is removed from the disk, and the PATH does not change.",
+    "notInstalled": "Nothing installed.",
+    "error": "Could not change the area.",
+    "blocked": {
+      "running": "{{service}} is running: stop the service to turn the area off.",
+      "autostart": "{{service}} starts with Workbench: turn that off first.",
+      "sites_one": "{{count}} site uses this area.",
+      "sites_other": "{{count}} sites use this area."
+    },
+    "offPage": {
+      "title": "This area is off.",
+      "body": "It is not in the navigation pane, and Workbench does not check it. What is installed keeps working.",
+      "turnOn": "Turn on"
+    },
+    "areas": {
+      "php": {
+        "title": "PHP",
+        "description": "The PHP versions, the extensions, the profile and Composer."
+      },
+      "node": {
+        "title": "Node",
+        "description": "Node, npm, pnpm, Yarn, Bun and Deno."
+      },
+      "python": {
+        "title": "Python",
+        "description": "Python, uv and the venvs of the projects."
+      },
+      "java": {
+        "title": "Java",
+        "description": "The JDK and the Android SDK."
+      },
+      "mysql": {
+        "title": "MySQL",
+        "description": "The MySQL server and its databases."
+      },
+      "postgresql": {
+        "title": "PostgreSQL",
+        "description": "The PostgreSQL server, PostGIS and its databases."
+      },
+      "sqlite": {
+        "title": "SQLite",
+        "description": "sqlite3 and the SQLite databases of the projects."
+      },
+      "mailpit": {
+        "title": "Mailpit",
+        "description": "The mailbox of the test e-mails."
+      },
+      "web": {
+        "title": "Web",
+        "description": "Nginx, the sites, the domains and HTTPS."
+      },
+      "share": {
+        "title": "Share",
+        "description": "The public address of the sites (cloudflared)."
+      },
+      "git": {
+        "title": "Git",
+        "description": "Git, its settings and the SSH keys."
+      }
+    }
+  },
   "about": {
     "group": "About",
     "version": "Version {{version}}",

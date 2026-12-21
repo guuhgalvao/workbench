@@ -33,6 +33,7 @@ pub async fn start_share(
         .get()
         .cloned()
         .ok_or_else(|| t().share.no_services.clone())?;
+    crate::services::refuse_off(&state.layout, &format!("share-{site}"))?;
     let layout = state.layout.clone();
     let st =
         blocking(move || share::start(&layout, &RealRunner, &s, &site, &allowed_mail).map_err(err))

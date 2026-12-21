@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { getAppSettings, getState, type PackageManagerId } from "../../lib/api";
+import { useFeatures } from "../../lib/features";
 import type { Engine } from "../databases/api";
 import {
   discardNewProject,
@@ -168,6 +169,31 @@ export function NewProjectPage({ onOpen }: { onOpen: (p: Page) => void }) {
     template: null,
   });
   const set = (p: Partial<NewRequest>) => setReq((r) => ({ ...r, ...p }));
+  const pickKind = (kind: NewKind) => {
+    const app = !!KINDS.find((k) => k.id === kind)?.app;
+    set({
+      kind,
+      kit: null,
+      template: null,
+      // Apps: no database; the manager goes back to the default.
+      db: app ? null : kind === "wordpress" ? "mysql" : kind === "blank" ? null : (req.db ?? "mysql"),
+      manager: null,
+    });
+  };
+  // Phase 25: the kinds and the servers of the areas in use. The sites need
+  // PHP (WordPress also MySQL); the apps need Node.
+  const features = useFeatures();
+  const kindOn = (k: (typeof KINDS)[number]) =>
+    k.app ? features.on("node") : features.on("php") && (k.id !== "wordpress" || features.on("mysql"));
+  const kinds = KINDS.filter(kindOn);
+  const dbOn = (e: Engine) => features.on(e);
+  useEffect(() => {
+    if (!features.ready) return;
+    const first = kinds[0];
+    if (first && !kinds.some((k) => k.id === req.kind)) pickKind(first.id);
+    else if (req.db && !dbOn(req.db))
+      set({ db: req.kind === "laravel" || req.kind === "blank" ? null : dbOn("mysql") ? "mysql" : null });
+  }, [features.ready, features.off, req.kind, req.db]);
   // The package manager (phase 19): the one chosen here, else the default of
   // the Node page, else Automatic: pnpm, Yarn or Bun, the first installed,
   // or npm (15/12/2026; `manager::automatic` in the core).
@@ -276,33 +302,26 @@ export function NewProjectPage({ onOpen }: { onOpen: (p: Page) => void }) {
                   className="textbox w-56"
                   aria-label={t("projects.new.what")}
                   value={req.kind}
-                  onChange={(e) => {
-                    const kind = e.target.value as NewKind;
-                    const app = !!KINDS.find((k) => k.id === kind)?.app;
-                    set({
-                      kind,
-                      kit: null,
-                      template: null,
-                      // Apps: no database; the manager goes back to the default.
-                      db: app ? null : kind === "wordpress" ? "mysql" : kind === "blank" ? null : (req.db ?? "mysql"),
-                      manager: null,
-                    });
-                  }}
+                  onChange={(e) => pickKind(e.target.value as NewKind)}
                 >
-                  <optgroup label={t("projects.new.groupWeb")}>
-                    {KINDS.filter((k) => !k.app).map((k) => (
-                      <option key={k.id} value={k.id}>
-                        {label(k.label)}
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label={t("projects.page.apps")}>
-                    {KINDS.filter((k) => k.app).map((k) => (
-                      <option key={k.id} value={k.id}>
-                        {k.label}
-                      </option>
-                    ))}
-                  </optgroup>
+                  {kinds.some((k) => !k.app) && (
+                    <optgroup label={t("projects.new.groupWeb")}>
+                      {kinds.filter((k) => !k.app).map((k) => (
+                        <option key={k.id} value={k.id}>
+                          {label(k.label)}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  {kinds.some((k) => k.app) && (
+                    <optgroup label={t("projects.page.apps")}>
+                      {kinds.filter((k) => k.app).map((k) => (
+                        <option key={k.id} value={k.id}>
+                          {k.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
                 </select>
               </ExpanderRow>
               {templates.length > 0 && (
@@ -432,8 +451,8 @@ export function NewProjectPage({ onOpen }: { onOpen: (p: Page) => void }) {
                 >
                   {req.kind === "laravel" && <option value="sqlite">{t("projects.new.sqlite")}</option>}
                   {req.kind === "blank" && <option value="">{t("projects.page.none")}</option>}
-                  <option value="mysql">MySQL</option>
-                  {req.kind !== "wordpress" && <option value="postgresql">PostgreSQL</option>}
+                  {dbOn("mysql") && <option value="mysql">MySQL</option>}
+                  {req.kind !== "wordpress" && dbOn("postgresql") && <option value="postgresql">PostgreSQL</option>}
                 </select>
               </ExpanderRow>
               {req.db && (

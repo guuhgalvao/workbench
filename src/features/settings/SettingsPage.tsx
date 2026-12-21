@@ -14,6 +14,7 @@ import { setAccentMode, setThemeMode, type ThemeMode } from "../../lib/theme";
 import { type Autostart, getAppInfo, getAutostart, setAutostart } from "./api";
 import { FluentIcon, G } from "../../components/FluentIcon";
 import { InfoBar, PageHeader, SettingsCard, SettingsGroup } from "../../components/Settings";
+import { FeaturesGroup } from "./FeaturesGroup";
 import { RootGroup } from "./RootGroup";
 import { TerminalGroup } from "./TerminalGroup";
 import { TransferGroup } from "../transfer/TransferGroup";
@@ -186,6 +187,8 @@ export function SettingsPage() {
             </InfoBar>
           )}
         </SettingsGroup>
+
+        <FeaturesGroup />
 
         <TerminalGroup />
 
