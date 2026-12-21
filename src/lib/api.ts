@@ -6,6 +6,7 @@ import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type { ExternalService, ServiceStatus } from "../features/dashboard/api";
 import type { Deviation } from "../features/doctor/api";
 import type { DeleteStep, NewStep } from "../features/projects/api";
+import type { Feature } from "./features";
 
 /** A PHP build in bin\php (mirrors `Build` in src-tauri/src/state.rs). */
 export type Build = {
@@ -59,6 +60,8 @@ export type Snapshot = {
   sites: [string, string][];
   services: ServiceStatus[];
   windows: ExternalService[];
+  /** Phase 25: the areas in use, on or off. */
+  features?: Partial<Record<Feature, boolean>>;
 };
 
 /** Node, pnpm (phase 7), MySQL and Mailpit (phase 8), Nginx (phase 9),

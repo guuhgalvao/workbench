@@ -124,7 +124,8 @@ fn findings_belong_to_their_area() {
         ("python-venv-broken", Some(Area::Python)),
         ("uv-junction-missing", Some(Area::Python)),
         ("android-sdk-missing", Some(Area::Java)),
-        ("php-sqlite-off", Some(Area::Sqlite)),
+        ("php-sqlite-off", Some(Area::Php)),
+        ("sqlite-system-shadowed", Some(Area::Sqlite)),
         ("mysql-port-in-use", Some(Area::Mysql)),
         ("laragon-mysql-enabled", Some(Area::Mysql)),
         ("postgres-junction-missing", Some(Area::Postgresql)),
@@ -150,7 +151,7 @@ fn findings_belong_to_their_area() {
     // The groups of one area agree with the areas of their findings.
     for (code, area) in cases {
         if let (Some(a), Some(c)) = (area, Area::of_check(Check::of(code)))
-            && !matches!(Check::of(code), Check::Web | Check::Profile)
+            && Check::of(code) != Check::Web
         {
             assert_eq!(a, c, "{code}");
         }

@@ -193,7 +193,7 @@ export function NewProjectPage({ onOpen }: { onOpen: (p: Page) => void }) {
     if (first && !kinds.some((k) => k.id === req.kind)) pickKind(first.id);
     else if (req.db && !dbOn(req.db))
       set({ db: req.kind === "laravel" || req.kind === "blank" ? null : dbOn("mysql") ? "mysql" : null });
-  }, [features.ready, features.views, req.kind, req.db]);
+  }, [features.ready, features.off, req.kind, req.db]);
   // The package manager (phase 19): the one chosen here, else the default of
   // the Node page, else Automatic: pnpm, Yarn or Bun, the first installed,
   // or npm (15/12/2026; `manager::automatic` in the core).

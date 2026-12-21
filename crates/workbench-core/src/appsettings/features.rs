@@ -135,7 +135,10 @@ impl Area {
             _ if starts(&["node-", "pnpm-", "yarn-", "bun-", "deno-"]) => Area::Node,
             _ if starts(&["python-", "uv-", "venv-"]) => Area::Python,
             _ if starts(&["java-", "android-"]) => Area::Java,
-            _ if starts(&["sqlite-", "php-sqlite-"]) => Area::Sqlite,
+            // `php-sqlite-*` is the extension of PHP (the group of the profile):
+            // a Laravel project uses it without the `sqlite3` of Workbench.
+            _ if starts(&["php-sqlite-"]) => Area::Php,
+            _ if starts(&["sqlite-"]) => Area::Sqlite,
             _ if starts(&["mysql-"]) => Area::Mysql,
             _ if starts(&["postgres-"]) => Area::Postgresql,
             _ if starts(&["mailpit-", "php-smtp-"]) => Area::Mailpit,
@@ -295,6 +298,14 @@ impl Areas {
 
     /// The categories of the Cleanup of the areas that are on (all of them
     /// when every area is on).
+    /// Every area, on or off (the window reads it with the state).
+    pub fn map(&self) -> BTreeMap<&'static str, bool> {
+        Area::ALL
+            .into_iter()
+            .map(|a| (a.key(), self.is_on(a)))
+            .collect()
+    }
+
     pub fn categories(&self) -> Vec<Category> {
         Category::ALL
             .into_iter()
@@ -371,11 +382,7 @@ pub fn blockers(layout: &Layout, s: &AppSettings, area: Area, running: &[String]
 /// The map of the settings for the window: every area of this version, on
 /// or off.
 pub fn view(s: &AppSettings) -> BTreeMap<&'static str, bool> {
-    let areas = Areas::from_settings(s);
-    Area::ALL
-        .into_iter()
-        .map(|a| (a.key(), areas.is_on(a)))
-        .collect()
+    Areas::from_settings(s).map()
 }
 
 #[cfg(test)]

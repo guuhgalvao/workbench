@@ -315,6 +315,8 @@ pub struct TextsErrors {
     pub profile_changed: String,
     /// "a área {{area}} não pode ser desligada agora"
     pub feature_blocked: String,
+    /// "a área {{area}} está desligada (Ajustes > Ferramentas em uso)"
+    pub feature_off: String,
 }
 
 #[derive(Debug, Deserialize)]

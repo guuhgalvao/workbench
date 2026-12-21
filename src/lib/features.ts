@@ -5,7 +5,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useContext, useEffect } from "react";
-import { call, onSettingsChanged } from "./api";
+import { call, getState, onSettingsChanged } from "./api";
 import type { Page } from "./pages";
 
 export type Feature =
@@ -76,34 +76,40 @@ export const PAGE_FEATURES: Partial<Record<Page, Feature[]>> = {
 export type Features = {
   /** Loaded: before it, everything is on (nothing flashes away). */
   ready: boolean;
-  views: FeatureView[];
+  /** The areas that are off, as one string (a dependency of effects). */
+  off: string;
   on: (f: Feature) => boolean;
   pageOn: (p: Page) => boolean;
 };
 
-export function features(views: FeatureView[] | undefined): Features {
-  const off = new Set((views ?? []).filter((v) => !v.on).map((v) => v.area));
-  const on = (f: Feature) => !off.has(f);
+export function features(map: Partial<Record<Feature, boolean>> | undefined): Features {
+  const on = (f: Feature) => map?.[f] !== false;
   return {
-    ready: views !== undefined,
-    views: views ?? [],
+    ready: map !== undefined,
+    off: FEATURES.filter((f) => !on(f)).join(","),
     on,
     pageOn: (p) => PAGE_FEATURES[p]?.some(on) ?? true,
   };
 }
 
-/** The areas, refreshed when the settings change (here, in the tray or by an
- *  install). */
+/** The areas in use, read with the state (no scan of its own): the state is
+ *  read again on every change, here, in the tray or by an install. */
 export function useFeatures(): Features {
+  const st = useQuery({ queryKey: ["state"], queryFn: getState });
+  return features(st.data?.features);
+}
+
+/** Settings > Tools in use: each area with what is installed and what keeps
+ *  it on (this one scans; only that screen asks). */
+export function useFeatureViews() {
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: ["features"], queryFn: getFeatures, staleTime: 30_000 });
   useEffect(() => {
     const off = onSettingsChanged(() => qc.invalidateQueries({ queryKey: ["features"] }));
     return () => {
       off.then((f) => f());
     };
   }, [qc]);
-  return features(q.data);
+  return useQuery({ queryKey: ["features"], queryFn: getFeatures });
 }
 
 /** The pages the navigation pane lists (set by the pane for its parts). */

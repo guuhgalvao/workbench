@@ -26,6 +26,7 @@ import {
   type WebView,
 } from "./api";
 import { ShareRow, SharedNow, TunnelExpander, useShareAction, useShares } from "./ShareParts";
+import { useFeatures } from "../../lib/features";
 import { formatDate } from "../../lib/format";
 import { getT, useT } from "../../lib/i18n";
 import { useNavigation } from "../../lib/navigation";
@@ -255,13 +256,17 @@ function SiteCard({
   const hasProblem = s.problems.length > 0;
   const mismatch = check && !check.ok;
   const startNginx = t("web.share.startNginx");
+  // Phase 25: with Share off, no offer to share (nor to install cloudflared).
+  const shareOn = useFeatures().on("share") || !!shared;
   const menu = useRowMenu();
   // One main action on the row (Abrir); the rest is in the "…", the ones that
   // remove something last.
   const items: MenuItem[] = [
-    shared
-      ? { label: t("web.sites.stopShare"), glyph: G.share, onSelect: onStopShare }
-      : { label: sharing ? t("web.sites.sharing") : t("web.share.title"), glyph: G.share, disabled: !running || sharing, onSelect: () => onShare([]) },
+    ...(!shareOn
+      ? []
+      : shared
+        ? [{ label: t("web.sites.stopShare"), glyph: G.share, onSelect: onStopShare }]
+        : [{ label: sharing ? t("web.sites.sharing") : t("web.share.title"), glyph: G.share, disabled: !running || sharing, onSelect: () => onShare([]) }]),
     { label: t("web.sites.openFolder"), glyph: G.folder, onSelect: () => act.mutate(() => openSiteFolder(s.name)) },
     { label: t("web.sites.terminal"), glyph: G.terminal, onSelect: () => act.mutate(() => openSiteTerminal(s.name)) },
     { label: t("web.sites.extra.title"), glyph: G.edit, onSelect: () => act.mutate(() => openNginxFile(`extra:${s.name}`)) },
@@ -355,7 +360,9 @@ function SiteCard({
             <InfoBar status="warning" title={t("web.sites.check.problem")} detail={check.error} />
           </div>
         )}
-        <ShareRow site={domain} shared={shared} running={running} onShare={onShare} onStop={onStopShare} />
+        {shareOn && (
+          <ShareRow site={domain} shared={shared} running={running} onShare={onShare} onStop={onStopShare} />
+        )}
         <ExpanderRow
           title={t("web.sites.php.title")}
           description={
@@ -495,6 +502,7 @@ export function SitesPage({
   onNewProject: () => void;
 }) {
   const navigation = useNavigation();
+  const features = useFeatures();
   const t = useT();
   const web = useWeb();
   const svc = useServices();
@@ -695,7 +703,7 @@ export function SitesPage({
           </SettingsCard>
         </SettingsGroup>
 
-        <TunnelExpander />
+        {features.on("share") && <TunnelExpander />}
       </div>
       <ChangeDialog change={change?.c ?? null} title={change?.title ?? ""} onClose={() => setChange(null)} />
       {share.dialog}

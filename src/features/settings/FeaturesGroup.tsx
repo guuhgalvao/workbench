@@ -16,6 +16,7 @@ import {
   PAGE_FEATURES,
   setFeature,
   useFeatures,
+  useFeatureViews,
 } from "../../lib/features";
 import { useT, type T } from "../../lib/i18n";
 import type { Page } from "../../lib/pages";
@@ -69,13 +70,13 @@ function useSetFeature() {
 
 export function FeaturesGroup() {
   const t = useT();
-  const features = useFeatures();
+  const views = useFeatureViews();
   const set = useSetFeature();
-  if (!features.ready) return null;
+  if (!views.data) return null;
   return (
     <SettingsGroup title={t("settings.features.group")}>
       <p className="mb-1 text-body text-fg-2">{t("settings.features.intro")}</p>
-      {features.views.map((v) => {
+      {views.data.map((v) => {
         const icon = ICON[v.area];
         const blocked = v.on && v.blockers.length > 0;
         return (

@@ -301,6 +301,8 @@ pub struct Snapshot {
     pub services: Vec<ServiceStatus>,
     /// The PostgreSQL services of Windows (the PG 17 of before), as a state.
     pub windows: Vec<ExternalService>,
+    /// Phase 25: the areas in use (Settings > Tools in use), on or off.
+    pub features: std::collections::BTreeMap<&'static str, bool>,
 }
 
 /// An installed Node or pnpm version.
@@ -503,6 +505,7 @@ pub fn snapshot(state: &AppState) -> Result<Snapshot> {
         } else {
             Vec::new()
         },
+        features: areas.map(),
     })
 }
 

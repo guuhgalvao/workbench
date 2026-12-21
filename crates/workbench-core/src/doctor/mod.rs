@@ -558,7 +558,9 @@ fn group(e: &DoctorEnv, findings: Vec<Finding>, areas: &Areas) -> Vec<CheckStatu
     let found = discovery::discover(e.layout).unwrap_or_default();
     Check::ALL
         .iter()
-        .filter(|&&check| areas.check_on(check))
+        // The group of an area that is off stays when a finding of no area
+        // is in it (a stopped New project of an app, with the Web off).
+        .filter(|&&check| areas.check_on(check) || findings.iter().any(|f| f.check == check))
         .map(|&check| {
             let mine: Vec<Finding> = findings
                 .iter()
