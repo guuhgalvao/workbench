@@ -1270,3 +1270,83 @@ fn only_the_areas_in_use_are_checked() {
     // The CLI and the old entry points still see everything.
     assert_eq!(report(&env).len(), Check::ALL.len());
 }
+
+/// The managed CLIs (phase 25), each only with it installed: the PATH entry,
+/// the junction, the seal, and the other copies in the PATH (the one before
+/// the entry of Workbench is the one a terminal runs).
+#[test]
+fn a_managed_cli_is_checked_and_its_other_copies_are_found() {
+    let w = world("doc-cli");
+    let find = |f: &[Finding], code: &str| f.iter().find(|x| x.code == code).cloned();
+    let f = run_with(&w, VC);
+    assert!(
+        !f.iter().any(|x| x.code.starts_with("cli-")),
+        "not installed"
+    );
+
+    let at = crate::testing::fake_cli_install(&w.l, "kubectl", "1.38.0");
+    let f = run_with(&w, VC);
+    let missing = find(&f, "cli-path-missing").expect("cli-path-missing");
+    assert_eq!(missing.subject.as_deref(), Some("kubectl"));
+    assert!(find(&f, "cli-shadowed").is_none(), "only with the entry");
+
+    // In the PATH, with a copy in the system PATH (before) and one after.
+    let before = w.t.path.join("system-tools");
+    let after = w.t.path.join("desktop-tools");
+    for d in [&before, &after] {
+        fs::create_dir_all(d).unwrap();
+        fs::write(d.join("kubectl.exe"), "another kubectl").unwrap();
+    }
+    let entry = crate::clis::path_entry(&w.l, crate::clis::find("kubectl").unwrap()).unwrap();
+    let ours: Vec<String> =
+        w.l.integration_entries()
+            .iter()
+            .chain([&entry])
+            .map(|p| p.to_string_lossy().into_owned())
+            .collect();
+    w.k.set_user_path(
+        &format!("{};{}", ours.join(";"), after.display()),
+        ValueKind::Sz,
+    );
+    w.k.set_system_path(
+        &format!(r"C:\Windows\System32;{}", before.display()),
+        ValueKind::ExpandSz,
+    );
+    let f = run_with(&w, VC);
+    assert!(find(&f, "cli-path-missing").is_none());
+    let shadowed = find(&f, "cli-shadowed").expect("cli-shadowed");
+    assert_eq!(shadowed.severity, Severity::Warning);
+    let copy = before.join("kubectl.exe").display().to_string();
+    assert_eq!(shadowed.subject.as_deref(), Some(copy.as_str()));
+    let other = find(&f, "cli-other-copy").expect("cli-other-copy");
+    assert_eq!(other.severity, Severity::Info);
+    let copy = after.join("kubectl.exe").display().to_string();
+    assert_eq!(other.subject.as_deref(), Some(copy.as_str()));
+    assert!(find(&f, "cli-modified").is_none() && find(&f, "cli-current-missing").is_none());
+
+    // The program changed after the install (its own update): the seal.
+    fs::write(at.join("kubectl.exe"), "kubectl, updated by itself").unwrap();
+    assert!(find(&run_with(&w, VC), "cli-modified").is_some());
+    // The junction gone.
+    fs::remove_dir(crate::clis::install::current_link(&w.l, "kubectl")).unwrap();
+    let f = run_with(&w, VC);
+    assert!(find(&f, "cli-current-missing").is_some());
+    assert!(
+        find(&f, "cli-modified").is_none(),
+        "no current version to check"
+    );
+
+    for code in [
+        "cli-path-missing",
+        "cli-current-missing",
+        "cli-modified",
+        "cli-shadowed",
+        "cli-other-copy",
+    ] {
+        assert_eq!(Check::of(code), Check::UserPath, "{code}");
+        assert_eq!(Area::of_finding(code), Some(Area::Clis), "{code}");
+    }
+    // The copies are conflicts too (the card of the dashboard).
+    assert!(is_conflict("cli-shadowed") && is_conflict("cli-other-copy"));
+    assert!(!is_conflict("cli-modified"));
+}

@@ -130,10 +130,7 @@ pub async fn get_cli_account(
             runner: &RealRunner,
             run_versions: false,
         };
-        let exe: Option<PathBuf> = clis::detect(&de, c)
-            .into_iter()
-            .find(|f| f.first)
-            .map(|f| f.path);
+        let exe: Option<PathBuf> = clis::account_exe(&clis::detect(&de, c));
         clis::account(&RealRunner, c, exe.as_deref(), network)
     })
     .await

@@ -96,6 +96,49 @@ pub(super) fn system_path_findings(layout: &Layout, system: &EnvKey) -> Vec<Find
         .collect()
 }
 
+/// The other copies of a managed CLI in the PATH (phase 25): one before the
+/// entry of Workbench is the one a terminal runs (`cli-shadowed`); one after
+/// it is not used, and stays as it is (`cli-other-copy`: the flyctl of
+/// `.fly\bin`, the kubectl of Docker Desktop).
+fn other_copies(e: &DoctorEnv, cli: &crate::clis::Cli, ours: &Path, out: &mut Vec<Finding>) {
+    let folders = crate::clis::detect::path_folders(&e.user, &e.system);
+    let ours_n = pathvar::normalize(&ours.to_string_lossy());
+    let Some(pos) = folders
+        .iter()
+        .position(|(f, _)| pathvar::normalize(&f.to_string_lossy()) == ours_n)
+    else {
+        return;
+    };
+    for (i, (folder, _)) in folders.iter().enumerate() {
+        if i == pos || pathvar::is_within(&folder.to_string_lossy(), &e.layout.root) {
+            continue;
+        }
+        let Some(name) = cli.names.iter().find(|n| folder.join(n).is_file()) else {
+            continue;
+        };
+        let place = folder.display();
+        let copy = folder.join(name).display().to_string();
+        out.push(if i < pos {
+            Finding::new(
+                "cli-shadowed",
+                Severity::Warning,
+                format!("{place} has {name}, found before {}", ours.display()),
+            )
+            .subject(copy)
+            .hint("take that folder out of the PATH, or uninstall that copy")
+        } else {
+            Finding::new(
+                "cli-other-copy",
+                Severity::Info,
+                format!(
+                    "{place} also has {name}; the one of Workbench comes first, and this one stays as it is"
+                ),
+            )
+            .subject(copy)
+        });
+    }
+}
+
 pub(super) fn check_user_path(e: &DoctorEnv, out: &mut Vec<Finding>) {
     let value = match env::read_path(&e.user) {
         Ok(v) => v,
@@ -223,6 +266,8 @@ pub(super) fn check_user_path(e: &DoctorEnv, out: &mut Vec<Finding>) {
                 .subject(cli.id.clone())
                 .fixes(&[Fix::Integrate]),
             );
+        } else {
+            other_copies(e, cli, &dir, out);
         }
     }
     // Git (phase 18): only when Workbench has one.

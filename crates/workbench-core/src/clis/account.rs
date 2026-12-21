@@ -108,7 +108,7 @@ pub fn account(runner: &dyn Runner, cli: &Cli, exe: Option<&Path>, network: bool
     if a.network && !network {
         return view(AccountState::NotAsked, None);
     }
-    match runner.run_timeout(exe, &a.args, &[], ACCOUNT_TIMEOUT) {
+    match runner.run_timeout(exe, &a.args, cli.run_env(), ACCOUNT_TIMEOUT) {
         Ok(out) => match parse(&out.stdout, &a.parse) {
             Some(id) if out.code == 0 => view(AccountState::SignedIn, Some(id)),
             _ if out.code == 0 => view(AccountState::SignedOut, None),

@@ -92,3 +92,24 @@ pub fn fake_deno_install(layout: &Layout, v: &str) -> PathBuf {
     crate::tools::seal::write(&dir, "deno.exe").expect("seal");
     dir
 }
+
+/// A fake installed managed CLI (`bin\<id>\<id>-<v>-win-x64`, phase 25),
+/// with the `current` junction and the seal, as an install leaves it.
+/// Returns the folder of the executable.
+pub fn fake_cli_install(layout: &Layout, id: &str, v: &str) -> PathBuf {
+    let cli = crate::clis::find(id).expect("a managed CLI");
+    let m = cli.managed.as_ref().expect("managed");
+    let dir = crate::clis::install::bin_dir(layout, id).join(format!("{id}-{v}-win-x64"));
+    let at = match &m.inner {
+        Some(inner) => dir.join(inner),
+        None => dir.clone(),
+    };
+    fs::create_dir_all(&at).expect("cli dir");
+    fs::write(at.join(&m.exe), format!("{id} {v}")).expect("cli exe");
+    if m.seal {
+        crate::tools::seal::write(&at, &m.exe).expect("seal");
+    }
+    crate::install::current::switch(&crate::clis::install::current_link(layout, id), &dir)
+        .expect("current");
+    at
+}

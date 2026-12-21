@@ -673,3 +673,189 @@ fn a_network_account_waits_for_the_person() {
     );
     assert_eq!(account(&Fake, &c, None, true).state, AccountState::None);
 }
+
+/// Answers as each managed CLI does, with a token in the output, and keeps
+/// the variables each run got.
+struct Says {
+    stdout: String,
+    env: std::sync::Mutex<Vec<(String, String)>>,
+}
+
+impl Says {
+    fn new(stdout: String) -> Self {
+        Says {
+            stdout,
+            env: Default::default(),
+        }
+    }
+}
+
+impl Runner for Says {
+    fn run(&self, _: &Path, _: &[String], env: &[(String, String)]) -> Result<Output> {
+        self.env.lock().unwrap().extend(env.iter().cloned());
+        Ok(Output {
+            code: 0,
+            stdout: self.stdout.clone(),
+            stderr: String::new(),
+        })
+    }
+
+    fn file_version(&self, _: &Path) -> Result<Option<(u16, u16, u16, u16)>> {
+        Ok(None)
+    }
+}
+
+/// The real manifests (phase 25): only the identity of each managed CLI is
+/// taken, never a token next to it or in its place, and each run gets the
+/// variables of the manifest (no update check, no notice).
+#[test]
+fn the_account_of_each_managed_cli_keeps_only_the_identity() {
+    let t = TestDir::new("clis-accounts");
+    let exe = t.path.join("cli.exe");
+    fs::write(&exe, "").unwrap();
+    let gh_out = |login: &str| {
+        format!(
+            r#"{{"hosts":{{"github.com":[{{"state":"success","active":true,"host":"github.com","login":"{login}","tokenSource":"keyring","token":"{}","scopes":"repo","gitProtocol":"https"}}]}}}}"#,
+            fake("gho_").trim()
+        )
+    };
+    let cases = [
+        ("gh", gh_out("dev-example"), Some("dev-example")),
+        ("gh", gh_out(fake("gho_").trim()), None),
+        (
+            "flyctl",
+            r#"{"email":"dev@example.com"}"#.to_string(),
+            Some("dev@example.com"),
+        ),
+        (
+            "flyctl",
+            format!(r#"{{"email":"{}"}}"#, fake("FlyV1 fm2_").trim()),
+            None,
+        ),
+        ("kubectl", "dev-cluster\n".to_string(), Some("dev-cluster")),
+        ("kubectl", fake("eyJ"), None),
+    ];
+    for (id, stdout, want) in cases {
+        let c = find(id).unwrap();
+        let r = Says::new(stdout.clone());
+        let v = account(&r, c, Some(&exe), true);
+        assert_eq!(v.identity.as_deref(), want, "{id}: {stdout}");
+        let state = if want.is_some() {
+            AccountState::SignedIn
+        } else {
+            AccountState::SignedOut
+        };
+        assert_eq!(v.state, state, "{id}");
+        let text = serde_json::to_string(&v).unwrap();
+        for p in ["gho_", "FlyV1", "eyJ"] {
+            assert!(!text.contains(p), "{id}: a token never leaves");
+        }
+        assert_eq!(*r.env.lock().unwrap(), c.run_env().to_vec(), "{id}");
+    }
+    let names = |id: &str| -> Vec<String> {
+        find(id)
+            .unwrap()
+            .run_env()
+            .iter()
+            .map(|(k, _)| k.clone())
+            .collect()
+    };
+    assert_eq!(names("gh"), ["GH_NO_UPDATE_NOTIFIER"]);
+    assert_eq!(names("flyctl"), ["FLY_NO_UPDATE_CHECK"]);
+    assert!(names("kubectl").is_empty());
+    // gh and flyctl go to the network: only when the person asks.
+    for id in ["gh", "flyctl"] {
+        let v = account(
+            &Says::new(String::new()),
+            find(id).unwrap(),
+            Some(&exe),
+            false,
+        );
+        assert_eq!(v.state, AccountState::NotAsked, "{id}");
+    }
+}
+
+/// A version read by running a CLI gets the variables of its manifest; the
+/// flyctl found in the PATH is never run (its `version` writes its
+/// configuration and sends data): the one of Workbench is read from its
+/// folder, and the version check of the install runs against `tmp`.
+#[test]
+fn flyctl_is_never_run_to_read_a_version() {
+    let t = TestDir::new("clis-version-env");
+    let l = t.layout();
+    let k = TestKey::new("clis-version-env");
+    let fly = find("flyctl").unwrap();
+    assert!(fly.version.is_none(), "a copy in the PATH is not run");
+    crate::testing::fake_cli_install(&l, "flyctl", "0.5.39");
+    let at = path_entry(&l, fly).unwrap();
+    // The alias of an install: `fly.exe` is the name Windows finds first.
+    fs::write(at.join("fly.exe"), "flyctl 0.5.39").unwrap();
+    let other = t.path.join("fly-bin");
+    fs::create_dir_all(&other).unwrap();
+    fs::write(other.join("flyctl.exe"), "").unwrap();
+    k.set_user_path(
+        &format!("{};{}", at.display(), other.display()),
+        ValueKind::Sz,
+    );
+    let r = Says::new("flyctl v0.5.39 windows/amd64 Commit: x BuildDate: y\n".into());
+    let e = DetectEnv {
+        layout: &l,
+        user: &k.user(),
+        system: &k.system(),
+        runner: &r,
+        run_versions: true,
+    };
+    let found = super::detect::detect(&e, fly);
+    assert_eq!(found.len(), 2, "one copy per folder: {found:?}");
+    let v: Vec<(Origin, Option<&str>)> = found
+        .iter()
+        .filter(|f| f.on_path)
+        .map(|f| (f.origin, f.version.as_deref()))
+        .collect();
+    assert_eq!(
+        v,
+        [(Origin::Workbench, Some("0.5.39")), (Origin::User, None)]
+    );
+    assert!(r.env.lock().unwrap().is_empty(), "nothing ran");
+    // The account is read with the copy of Workbench, even when another one
+    // comes first.
+    let mut first = found.clone();
+    first.reverse();
+    for (i, f) in first.iter_mut().enumerate() {
+        f.first = i == 0;
+    }
+    assert_eq!(account_exe(&first), Some(at.join("fly.exe")));
+    assert_eq!(account_exe(&first[..1]), Some(other.join("flyctl.exe")));
+
+    // The check of the install: `env`, then `checkEnv` with `{tmp}`.
+    let m = fly.managed.as_ref().unwrap();
+    let env = engine::check_env(&l, fly, m).unwrap();
+    let dir = engine::check_dir(&l, "flyctl");
+    assert!(dir.is_dir());
+    let want: Vec<(String, String)> = [
+        ("FLY_NO_UPDATE_CHECK", "1".to_string()),
+        ("FLY_CONFIG_DIR", dir.to_string_lossy().into_owned()),
+        ("FLY_SEND_METRICS", "0".to_string()),
+    ]
+    .into_iter()
+    .map(|(k, v)| (k.to_string(), v))
+    .collect();
+    assert_eq!(env, want);
+    // Only `env` goes to the user environment.
+    let vars: Vec<&str> = env_vars(&l, false).into_iter().map(|(k, _)| k).collect();
+    assert!(vars.contains(&"FLY_NO_UPDATE_CHECK"));
+    assert!(!vars.contains(&"FLY_CONFIG_DIR") && !vars.contains(&"FLY_SEND_METRICS"));
+
+    // A version command gets the variables of the manifest.
+    let mut c = fly.clone();
+    c.version = Some(manifest::VersionHow::Run(m.check.clone()));
+    let how = c.version.as_ref().unwrap();
+    let v = super::detect::version_of(&e, how, &other.join("flyctl.exe"), c.run_env());
+    assert_eq!(v.as_deref(), Some("0.5.39"));
+    assert_eq!(*r.env.lock().unwrap(), c.run_env().to_vec());
+    // `fly.exe` names itself in the line: the same pattern reads it.
+    let r = Says::new("fly v0.5.39 windows/amd64 Commit: x\n".into());
+    let e = DetectEnv { runner: &r, ..e };
+    let v = super::detect::version_of(&e, how, &other.join("flyctl.exe"), &[]);
+    assert_eq!(v.as_deref(), Some("0.5.39"));
+}

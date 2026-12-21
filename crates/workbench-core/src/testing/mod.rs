@@ -17,7 +17,9 @@ mod builds;
 mod runtimes;
 mod tools;
 pub use builds::{FakePhp, builtins_for, fake_catalog, fake_php_zip, template_for, write_zip};
-pub use runtimes::{fake_bun_install, fake_bun_releases, fake_deno_install, fake_deno_releases};
+pub use runtimes::{
+    fake_bun_install, fake_bun_releases, fake_cli_install, fake_deno_install, fake_deno_releases,
+};
 pub use tools::{
     FakeTool, assert_package_owner, fake_adoptium, fake_cloudflared_releases, fake_composer_server,
     fake_git_releases, fake_java_install, fake_mailpit_install, fake_mailpit_releases,

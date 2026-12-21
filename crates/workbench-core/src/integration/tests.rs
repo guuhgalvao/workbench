@@ -569,3 +569,77 @@ fn yarn_junction_and_launchers_with_integrate_and_disconnect() {
     assert_eq!(env::read_path(&w.k.user()).unwrap().raw, rest);
     assert!(w.l.yarn_dir().join("yarn.cmd").is_file());
 }
+
+/// A managed CLI (phase 25): its PATH entry and its variables only while it
+/// is installed; `disconnect` takes them out even after it is gone, and a
+/// removal takes only the variables that have the Workbench value.
+#[test]
+fn a_managed_cli_gets_its_entry_and_variables_only_while_installed() {
+    const VAR: &str = "GH_NO_UPDATE_NOTIFIER";
+    let w = world("int-cli");
+    w.k.set_user_path(r"C:\Users\x\bin", ValueKind::Sz);
+    let gh = crate::clis::find("gh").unwrap();
+    let entry = crate::clis::path_entry(&w.l, gh)
+        .unwrap()
+        .to_string_lossy()
+        .into_owned();
+    let has_var = |vars: &[VarPlan]| vars.iter().any(|v| v.name == VAR);
+
+    // Not installed: nothing of it.
+    let plan = plan_integrate(&w.l, &w.k.user(), &w.k.system()).unwrap();
+    assert!(!plan.path.added.contains(&entry));
+    assert!(!has_var(&plan.vars));
+    let s = status(&w.l, &w.k.user()).unwrap();
+    assert!(!s.items.iter().any(|i| i.name == entry));
+
+    // Installed: the entry, after the ones of Workbench, and the variable.
+    crate::testing::fake_cli_install(&w.l, "gh", "2.108.0");
+    let plan = plan_integrate(&w.l, &w.k.user(), &w.k.system()).unwrap();
+    assert_eq!(plan.path.added.last(), Some(&entry));
+    assert!(has_var(&plan.vars));
+    apply_integrate(&w.l, &plan, &IntegrateOptions::default()).unwrap();
+    assert!(
+        env::read_path(&w.k.user())
+            .unwrap()
+            .entries()
+            .contains(&entry)
+    );
+    assert_eq!(env::read(&w.k.user(), VAR).unwrap().unwrap().raw, "1");
+    let s = status(&w.l, &w.k.user()).unwrap();
+    assert!(s.items.iter().any(|i| i.name == entry && i.present));
+    assert_eq!(
+        cli_vars(&w.l, gh, &w.k.user()).unwrap(),
+        vec![VAR.to_string()]
+    );
+
+    // A value of the person is not the Workbench's: it stays on a removal.
+    w.k.set_user_value(VAR, "0", ValueKind::Sz);
+    assert!(cli_vars(&w.l, gh, &w.k.user()).unwrap().is_empty());
+    w.k.set_user_value(VAR, "1", ValueKind::Sz);
+    let before = backups(&w.l);
+    remove_cli_vars(&w.l, &w.k.user(), &[VAR.to_string()]).unwrap();
+    assert_eq!(env::read(&w.k.user(), VAR).unwrap(), None);
+    assert_eq!(backups(&w.l), before + 1, "a backup before");
+    remove_cli_vars(&w.l, &w.k.user(), &[]).unwrap();
+    assert_eq!(backups(&w.l), before + 1, "nothing to remove, no backup");
+
+    // Gone (the folder and the junction): `integrate` no longer adds it, and
+    // `disconnect` still takes the entry and the variable out.
+    w.k.set_user_value(VAR, "1", ValueKind::Sz);
+    let bin = crate::clis::install::bin_dir(&w.l, "gh");
+    std::fs::remove_dir(crate::clis::install::current_link(&w.l, "gh")).unwrap();
+    std::fs::remove_dir_all(&bin).unwrap();
+    let s = status(&w.l, &w.k.user()).unwrap();
+    assert!(!s.items.iter().any(|i| i.name == entry));
+    let plan = plan_disconnect(&w.l, &w.k.user()).unwrap();
+    assert!(plan.path.removed.contains(&entry));
+    assert!(plan.vars.iter().any(|v| v.name == VAR && v.is_workbench()));
+    apply_disconnect(&w.l, &plan).unwrap();
+    assert!(
+        !env::read_path(&w.k.user())
+            .unwrap()
+            .entries()
+            .contains(&entry)
+    );
+    assert_eq!(env::read(&w.k.user(), VAR).unwrap(), None);
+}

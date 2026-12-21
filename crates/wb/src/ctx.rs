@@ -172,6 +172,8 @@ pub(crate) struct CliProgress {
     tool: Option<Tool>,
     /// The update of Workbench itself.
     own: bool,
+    /// A managed CLI (phase 25): its id and its executable.
+    cli: Option<(String, String)>,
 }
 
 impl CliProgress {
@@ -181,6 +183,15 @@ impl CliProgress {
             last: Mutex::new(String::new()),
             tool: None,
             own: false,
+            cli: None,
+        }
+    }
+
+    /// The progress of the install of a managed CLI.
+    pub(crate) fn for_cli(id: &str, exe: &str) -> Self {
+        CliProgress {
+            cli: Some((id.to_string(), exe.to_string())),
+            ..CliProgress::new()
         }
     }
 
@@ -243,6 +254,15 @@ impl Progress for CliProgress {
             Stage::Extracting { .. } => "  extracting to tmp\\staging".into(),
             Stage::Checking if self.own => {
                 "  checking Workbench.exe and wb.exe (product, version, signature)".into()
+            }
+            Stage::Checking if self.cli.is_some() => {
+                let (_, exe) = self.cli.as_ref().expect("a CLI");
+                format!("  checking {exe} (signature, version)")
+            }
+            Stage::Configuring | Stage::Validating if self.cli.is_some() => return,
+            Stage::Moving if self.cli.is_some() => {
+                let (id, _) = self.cli.as_ref().expect("a CLI");
+                format!("  moving into bin\\{id}")
             }
             Stage::Checking => match self.tool {
                 None => "  checking php.exe (php -n -v, version resource)".into(),

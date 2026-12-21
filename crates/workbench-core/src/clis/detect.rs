@@ -187,8 +187,14 @@ fn relative(folder: &Path, path: &str) -> PathBuf {
     out
 }
 
-/// Reads the version of the copy `exe`.
-pub fn version_of(e: &DetectEnv, how: &VersionHow, exe: &Path) -> Option<String> {
+/// Reads the version of the copy `exe`; a command runs with `env` (the
+/// variables of the manifest).
+pub fn version_of(
+    e: &DetectEnv,
+    how: &VersionHow,
+    exe: &Path,
+    env: &[(String, String)],
+) -> Option<String> {
     let folder = exe.parent()?;
     match how {
         VersionHow::FileVersion => {
@@ -221,13 +227,24 @@ pub fn version_of(e: &DetectEnv, how: &VersionHow, exe: &Path) -> Option<String>
             }
             let out = e
                 .runner
-                .run_timeout(exe, &run.args, &[], VERSION_TIMEOUT)
+                .run_timeout(exe, &run.args, env, VERSION_TIMEOUT)
                 .ok()?;
             let re = regex::Regex::new(&run.pattern).ok()?;
             let text = format!("{}\n{}", out.stdout, out.stderr);
             re.captures(&text)?.get(1).map(|m| m.as_str().to_string())
         }
     }
+}
+
+/// The copy whose account is read: the one of Workbench (checked at its
+/// install), else the one a new terminal runs. The configuration is the
+/// same for both.
+pub fn account_exe(found: &[Found]) -> Option<PathBuf> {
+    found
+        .iter()
+        .find(|f| f.origin == Origin::Workbench)
+        .or_else(|| found.iter().find(|f| f.first))
+        .map(|f| f.path.clone())
 }
 
 /// Every copy of `cli`, the one a new terminal runs first.
@@ -246,10 +263,21 @@ pub fn detect(e: &DetectEnv, cli: &Cli) -> Vec<Found> {
                 continue;
             }
             let first = on_path && !out.iter().any(|f| f.on_path);
+            let origin = origin_of(e.layout, cli, folder, from_system);
+            let version = match origin {
+                // The version of Workbench is the name of its folder.
+                Origin::Workbench => install::current(e.layout, cli).map(|i| i.version.to_string()),
+                _ => None,
+            }
+            .or_else(|| {
+                cli.version
+                    .as_ref()
+                    .and_then(|h| version_of(e, h, &exe, cli.run_env()))
+            });
             out.push(Found {
                 id: cli.id.clone(),
-                origin: origin_of(e.layout, cli, folder, from_system),
-                version: cli.version.as_ref().and_then(|h| version_of(e, h, &exe)),
+                origin,
+                version,
                 path: exe,
                 on_path,
                 first,
@@ -264,8 +292,18 @@ pub fn detect(e: &DetectEnv, cli: &Cli) -> Vec<Found> {
     for folder in npm_folders(e.layout) {
         push(&mut out, &folder, false, false);
     }
+    // The one of Workbench out of the PATH, unless its folder was already
+    // read (`fly.exe` found there stands for `flyctl.exe`).
     if let Some(entry) = install::path_entry(e.layout, cli) {
-        push(&mut out, &entry, false, false);
+        let n = pathvar::normalize(&entry.to_string_lossy());
+        let read = out.iter().any(|f| {
+            f.path
+                .parent()
+                .is_some_and(|p| pathvar::normalize(&p.to_string_lossy()) == n)
+        });
+        if !read {
+            push(&mut out, &entry, false, false);
+        }
     }
     out
 }

@@ -645,6 +645,14 @@
       "title": "{{subject}}: the program is not the one that was installed",
       "hint": "Probably its own update. Remove the version and install it again (wb cli remove {{subject}}, wb cli install {{subject}})."
     },
+    "cliShadowed": {
+      "title": "Another copy of a CLI comes before the one installed by Workbench in the PATH",
+      "hint": "A terminal runs that copy, not the one of Workbench. Take its folder out of the PATH, or uninstall that copy."
+    },
+    "cliOtherCopy": {
+      "title": "There is another copy of a CLI installed by Workbench",
+      "hint": "The one of Workbench comes first in the PATH, and a terminal runs it. That copy stays as it is."
+    },
     "runtimeModified": {
       "title": "{{subject}}: the program is not the one that was installed",
       "hint": "Probably its own upgrade. Use another version, then remove this one and install it again (wb {{tool}} use, remove, install)."

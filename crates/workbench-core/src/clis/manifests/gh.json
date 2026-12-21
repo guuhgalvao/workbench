@@ -1,0 +1,21 @@
+{
+  "id": "gh",
+  "label": "GitHub CLI",
+  "names": ["gh.exe"],
+  "link": "https://cli.github.com/",
+  "version": { "kind": "fileVersion" },
+  "managed": {
+    "source": { "kind": "github", "repo": "cli/cli", "tagPrefix": "v", "asset": "gh_{v}_windows_amd64.zip" },
+    "exe": "gh.exe",
+    "inner": "bin",
+    "signer": ["GitHub, Inc."],
+    "seal": true,
+    "check": { "args": ["--version"], "pattern": "gh version (\\d+\\.\\d+\\.\\d+)" },
+    "env": [["GH_NO_UPDATE_NOTIFIER", "1"]]
+  },
+  "account": {
+    "args": ["auth", "status", "--active", "--hostname", "github.com", "--json", "hosts"],
+    "network": true,
+    "parse": { "kind": "json", "pointer": "/hosts/github.com/0/login" }
+  }
+}

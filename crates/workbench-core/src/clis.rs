@@ -22,7 +22,7 @@ pub mod manifest;
 
 pub use account::{AccountView, account};
 pub use catalog::{Catalog, Release};
-pub use detect::{Found, Origin, detect};
+pub use detect::{Found, Origin, account_exe, detect};
 pub use install::{
     InstallOutcome, InstallPlan, Installed, RemovePlan, apply_remove, current, install, installed,
     path_entry, plan_install, plan_remove, plan_update,
@@ -31,6 +31,9 @@ pub use manifest::Cli;
 
 /// The manifests, in the order of the screen.
 const MANIFESTS: &[&str] = &[
+    include_str!("clis/manifests/gh.json"),
+    include_str!("clis/manifests/flyctl.json"),
+    include_str!("clis/manifests/kubectl.json"),
     include_str!("clis/manifests/aws.json"),
     include_str!("clis/manifests/gcloud.json"),
     include_str!("clis/manifests/az.json"),
