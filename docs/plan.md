@@ -1570,6 +1570,73 @@ O `PNPM_HOME` (o store guarda o caminho) e o `COMPOSER_HOME` ficam.
 
 ---
 
+## Fase 25 — Ferramentas em uso, telas sob demanda, CLIs e Docker (0.25.0)
+
+> Plano aprovado pelo mantenedor em 21/12/2026, com as três origens novas da regra 5. A escolha da fase (as CLIs com o Docker só detectado) é de 18/12/2026.
+
+**Objetivo:**
+- quem usa escolhe as áreas do app que usa; as outras somem da interface e deixam de ser varridas, sem nada sair do disco;
+- a janela carrega só a tela aberta;
+- uma tela "CLIs" que mostra, numa lista só, as CLIs que o Workbench gerencia e as que ele só detecta: a versão, onde está, se há atualização, a conta conectada e o link oficial;
+- o Docker detectado, com o Compose a pedido na tela Projetos.
+
+**Decisões do mantenedor (18 e 21/12/2026):**
+1. **Sem sistema de complementos.** Plugins com código (como os do Lerd, um `plugin.yaml` com scripts) foram descartados: o tamanho e o desempenho do app vêm do que ele varre e carrega, não de tirar código do executável. No lugar dos "Complementos", a tela **"Ferramentas em uso"**; os manifestos das CLIs existem, mas só por dentro.
+2. **As telas sob demanda** entram nesta fase.
+3. **"Verificar conta":** os comandos locais rodam ao abrir a tela; os que vão à rede, só a pedido. Só o campo da identidade (o usuário ou o e-mail) é mostrado, nunca um token.
+4. **As CLIs gerenciadas** (a escolha foi delegada ao agente, "de acordo com o projeto e boas práticas"): o GitHub CLI, o flyctl e o kubectl, cada um com **uma entrada própria no PATH**, `bin\<cli>\current`, como o Bun, o Deno, o uv e o SQLite.
+   - *Por quê:* a troca de versão já é atômica pela junção, um exe em uso não impede a atualização, a assinatura e o selo ficam no arquivo original, e a ordem do PATH segue a regra de sempre.
+   - *Descartado:* uma pasta só com hard links de todas as CLIs (quebra com um exe em uso e duplica a lógica do `current`).
+   - *A configuração e as contas* ficam onde cada CLI as guarda (`%APPDATA%\GitHub CLI`, `%USERPROFILE%\.fly`, `%USERPROFILE%\.kube`): o Workbench só as lê pela própria CLI, e um login que já existe continua valendo. Nenhuma variável muda essas pastas.
+
+**1. Ferramentas em uso (Ajustes > Ferramentas)**
+- Um interruptor por área: PHP (com o Composer), Node (pnpm, Yarn, Bun e Deno), Python (uv), Java, MySQL, PostgreSQL, SQLite, Mailpit, Web (Nginx, Sites e Domínios), Compartilhar, Git, CLIs e Docker. Sempre ligados: Painel, Projetos, Diagnóstico, Limpeza e Ajustes.
+- Uma área desligada some da barra lateral, da busca, do Painel, da bandeja e do Novo projeto, e o `snapshot` (`src-tauri/src/state.rs`), o Diagnóstico, os conflitos e a Limpeza deixam de varrê-la. Nada sai do disco, e a integração (o PATH, as variáveis) não muda.
+- O padrão é o que está instalado mais o essencial; o assistente marca conforme a escolha; instalar uma ferramenta pela CLI ou por um importar liga a área sozinho. Uma área com um serviço rodando ou usada por um site não é desligada (o motivo aparece).
+- `features` no `data\settings.json` (só ganha chaves; um arquivo antigo lê o padrão), pelo `set_features`, que emite `settings-changed`. A CLI não esconde nada: `wb` continua com todos os comandos.
+
+**2. Telas sob demanda**
+- `React.lazy` por página, sem dependência nova; o registro das páginas (`src/lib/pages.ts`) continua o mesmo.
+- Medido antes e depois: o tamanho do bundle inicial (hoje 1,16 MB num arquivo só) e o tempo até a janela pintar.
+
+**3. As CLIs: o motor**
+- Um manifesto JSON por CLI, embutido no núcleo (`include_str!`), lido por um motor comum que reaproveita o `install::github`, o `Expect`, o `Runner::signer` e o `tools::seal`. Um teste confere que toda URL de manifesto está em `ORIGINS`.
+- O `Tool` não muda: as CLIs têm ids próprios (`wb cli …` e comandos novos do Tauri).
+- As versões em `bin\<cli>\<cli>-<v>-win-x64`, com a junção `current`; o PATH ganha a entrada da CLI só com ela instalada (o `disconnect` a remove sempre). Uma versão só por CLI, como o Git: `update` troca o `current` e manda a anterior para a Lixeira.
+
+**4. As três CLIs gerenciadas (conferido em 21/12/2026)**
+- **GitHub CLI** (`gh`): as releases do `cli/cli`, o `gh_<v>_windows_amd64.zip`, conferido pelo `digest` SHA-256 da API. Não se atualiza sozinho; `GH_NO_UPDATE_NOTIFIER=1` só com ele instalado. A conta: `gh auth status --json hosts` (gh 2.81 ou mais novo; vai à rede, só a pedido).
+- **flyctl:** as releases do `superfly/flyctl`, o `flyctl_<v>_Windows_x86_64.zip`, conferido pelo `digest`. **Atualiza-se sozinho por padrão:** o selo do exe acha a troca (`*-modified`), e a forma de desligar a checagem é conferida na raiz falsa antes de entrar. A conta: `fly auth whoami` (rede, a pedido). O flyctl de `%USERPROFILE%\.fly\bin` fica como está e vira um achado de conflito.
+- **kubectl:** o `dl.k8s.io`, com o `stable.txt` e os `stable-1.<N>.txt` para as linhas, o `kubectl.exe` solto e o `.sha256` ao lado (sem redirecionamento). Sem atualização sozinho. A "conta" é o contexto atual (`kubectl config current-context`, local). O `kubectl` do Docker Desktop vira um achado de conflito.
+- A assinatura Authenticode de cada exe é conferida na instalação de teste; a que houver entra na conferência, como no Bun e no Deno.
+
+**5. As CLIs só detectadas**
+- AWS, gcloud, Azure, Docker, EAS, Vercel, Netlify, Firebase e Wrangler: a versão, onde está, quem instalou (o Workbench, o sistema, o usuário, o npm de cada Node) e o link oficial. Os comandos de conta de cada uma são conferidos na implementação; o Docker fica sem conta (o arquivo de login pode ter credenciais e não é aberto).
+
+**6. Docker (só detectado)**
+- O motor rodando, o contexto e a versão do Compose; no Diagnóstico, as portas 80, 443, 3306 e 5432 presas por ele. Na tela Projetos, "Subir" e "Parar" do Compose de um projeto com `compose.yaml`, a pedido. O Workbench não instala, não atualiza e não remove nada do Docker, nem imagens, contêineres ou volumes (regra 2).
+
+**Ordem dos PRs**
+1. Esta seção e as regras do `CLAUDE.md` (a regra 5 com as três origens, a arquitetura e o mapa).
+2. Ferramentas em uso (núcleo, app e front).
+3. Telas sob demanda, com a medição.
+4. O motor das CLIs, a detecção e a tela "CLIs".
+5. As três CLIs gerenciadas e os achados de conflito.
+6. O Docker e o Compose. Depois: a versão `0.25.0`, o relatório e a limpeza de fim de fase.
+
+**Critérios de aceite**
+1. Com só o PHP ligado, o `snapshot` e o Diagnóstico só varrem o PHP (teste); religar uma área não perde nada.
+2. O bundle inicial menor e a janela pintando mais rápido que na 0.24.0, com os números no relatório.
+3. O motor com um catálogo falso (`--catalog-dir`): instalar, atualizar e remover, o selo, e um checksum errado recusado; o teste das URLs dos manifestos contra `ORIGINS`.
+4. A raiz falsa da fase 25 (`scripts\phase25\fake-root.ps1`) com as três CLIs reais; neste PC, só a detecção, sem instalar nada sem o ok do mantenedor.
+5. A conta nunca mostra um token: um teste com a saída de cada CLI contendo um token falso.
+6. As telas nos dois idiomas e nos dois temas, `texts.mjs check` e `parity` com 0, o `check-unchanged.ps1 -Action Compare` só com nomes novos, e o CI verde.
+7. Fim de fase: `docs/reports/phase-25.md` e a limpeza de fim de fase.
+
+**Fora da fase:** plugins com código, instalar ou atualizar o Docker, as CLIs instaladas por MSI (só detectadas), e as outras fases candidatas (avaliadas de novo depois desta).
+
+---
+
 ## Próximas fases — proposta de 03/12/2026
 
 Avaliação dos itens que você pediu com prioridade, das ideias da lista abaixo que chamaram a sua atenção e de uma varredura do PC. Você aprovou a direção em 03/12/2026 e pediu três acréscimos: os gerenciadores de pacotes do Node (Yarn, Bun e Deno), o Java (JDK) e o SQLite nos Bancos. O resto da varredura ficou como ideia para depois destas fases. Ficam abertas as decisões do fim desta seção; cada fase ainda começa em plan mode.
