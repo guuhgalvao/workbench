@@ -1,0 +1,8 @@
+{
+  "id": "vercel",
+  "label": "Vercel CLI",
+  "names": ["vercel.cmd"],
+  "link": "https://vercel.com/docs/cli",
+  "version": { "kind": "npm", "package": "vercel" },
+  "account": { "args": ["whoami"], "network": true, "parse": { "kind": "line" } }
+}

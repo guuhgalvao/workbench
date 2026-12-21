@@ -207,3 +207,17 @@ fn what_keeps_an_area_on() {
     assert_eq!(b, [Blocker::Sites { count: 1 }], "{b:?}");
     assert!(blockers(&l, &s, Area::Java, &running).is_empty());
 }
+
+#[test]
+fn a_map_written_before_the_clis_turns_them_on() {
+    let t = TestDir::new("features-clis");
+    let l = t.layout();
+    let mut s = load(&l).unwrap();
+    for a in Area::ALL.into_iter().filter(|&a| a != Area::Clis) {
+        s.features.insert(a.key().to_string(), false);
+    }
+    assert!(settle(&l, &mut s));
+    assert_eq!(s.features.get("clis"), Some(&true));
+    assert!(Areas::from_settings(&s).is_on(Area::Clis));
+    assert_eq!(Area::of_finding("cli-modified"), Some(Area::Clis));
+}

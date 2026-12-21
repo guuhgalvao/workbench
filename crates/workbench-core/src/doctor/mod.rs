@@ -173,6 +173,8 @@ impl Check {
             c if c.starts_with("system-path-") => Check::SystemPath,
             c if c.starts_with("conflict-") => Check::Conflicts,
             c if c.starts_with("user-path-") || c == "layout-old" => Check::UserPath,
+            // The managed CLIs (phase 25): their entry of the integration.
+            c if c.starts_with("cli-") => Check::UserPath,
             "root-moved" | "root-copied" | "root-other-pc" | "root-not-integrated" => {
                 Check::UserPath
             }

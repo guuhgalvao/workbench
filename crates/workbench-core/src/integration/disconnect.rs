@@ -66,6 +66,7 @@ pub fn plan_disconnect(layout: &Layout, user: &EnvKey) -> Result<DisconnectPlan>
             &layout
                 .integration_entries()
                 .into_iter()
+                .chain(crate::clis::path_entries(layout, true))
                 .chain(
                     layout
                         .obsolete_integration_entries()

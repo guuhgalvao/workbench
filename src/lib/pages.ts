@@ -22,6 +22,7 @@ export type Page =
   | "java"
   | "composer"
   | "git"
+  | "clis"
   | "databases"
   | "mysql"
   | "postgresql"
@@ -66,6 +67,7 @@ export const PAGE_LIST: PageInfo[] = [
   info("projects", "top", "projects", "projects"),
   info("new-project", "top", "projects", "new-project", { parent: "projects", hidden: true }),
   info("git", "top", "projects", "git", { parent: "projects" }),
+  info("clis", "top", "projects", "clis", { parent: "projects" }),
   info("php", "languages", "php", "php"),
   info("extensions", "languages", "php", "extensions", { parent: "php" }),
   info("composer", "languages", "php", "composer", { parent: "php" }),

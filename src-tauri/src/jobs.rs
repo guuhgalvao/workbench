@@ -49,6 +49,12 @@ pub enum Work {
         plan: ToolUpdatePlan,
         opts: UpdateOptions,
     },
+    /// A managed CLI (phase 25): an install, or an update when the plan
+    /// replaces a version.
+    Cli {
+        cli: &'static workbench_core::clis::Cli,
+        plan: workbench_core::clis::InstallPlan,
+    },
     /// "Começar do zero" (phase 23); the password only in memory.
     Setup {
         request: workbench_core::setup::Request,
@@ -309,6 +315,17 @@ impl Jobs {
                 plan.install.release.name.clone(),
                 plan.install.release.version.to_string(),
                 Some(plan.from.clone()),
+            ),
+            Work::Cli { cli, plan } => (
+                if plan.replaces.is_some() {
+                    "update"
+                } else {
+                    "install"
+                },
+                cli.id.as_str(),
+                plan.name.clone(),
+                plan.release.version.to_string(),
+                plan.replaces.as_ref().map(|i| i.name.clone()),
             ),
             Work::Setup { .. } => ("setup", "project", "setup".to_string(), String::new(), None),
             Work::Import { .. } => (
@@ -724,7 +741,11 @@ fn label(tool: &str) -> &'static str {
         "sqlite" => "SQLite",
         "cleanup" => &i18n::t().jobs.cleanup,
         "project" => &i18n::t().jobs.project,
-        _ => "PHP",
+        // A managed CLI (phase 25): its ids are not the keys of the tools.
+        id => match workbench_core::clis::find(id) {
+            Some(c) => c.label.as_str(),
+            None => "PHP",
+        },
     }
 }
 
@@ -846,6 +867,17 @@ fn run(
                 final_problem: o.final_problem,
                 version_output: Some(o.version_output),
                 npm: o.npm,
+                ..JobOutcome::default()
+            }
+        }),
+        Work::Cli { cli, plan } => workbench_core::clis::install(&tool_ins, cli, plan).map(|o| {
+            let update = plan.replaces.is_some();
+            JobOutcome {
+                downloaded: !plan.downloaded,
+                switched: update,
+                old_removed: update && o.notes.is_empty(),
+                remove_problem: (!o.notes.is_empty()).then(|| o.notes.join("; ")),
+                version_output: Some(o.version),
                 ..JobOutcome::default()
             }
         }),

@@ -1,0 +1,57 @@
+{
+  "subtitle": "As CLIs que o Workbench instala e as que ele só encontra neste PC: a versão, onde estão, quem as instalou e a conta conectada.",
+  "reload": "Ler de novo",
+  "notFound": "Não encontrada",
+  "notFoundText": "Não está no PATH nem nos pacotes globais dos Nodes do Workbench.",
+  "unknownVersion": "versão desconhecida",
+  "foundAs": "{{version}} · {{origin}}",
+  "first": "a que roda num terminal novo",
+  "outOfPath": "fora do PATH",
+  "openFolder": "Abrir a pasta",
+  "link": "Página oficial",
+  "openDoctor": "Abrir o Diagnóstico",
+  "origin": {
+    "workbench": "Workbench",
+    "npm": "pacote global (npm)",
+    "system": "PATH do sistema",
+    "user": "pasta do usuário",
+    "alias": "atalho da Microsoft Store ou do WinGet"
+  },
+  "account": {
+    "title": "Conta",
+    "reading": "Lendo…",
+    "check": "Verificar conta",
+    "notAsked": "Ela consulta um servidor: só é lida quando você pede.",
+    "signedOut": "Nenhuma conta conectada.",
+    "none": "Nada para ler.",
+    "failed": "A CLI não respondeu."
+  },
+  "managed": {
+    "title": "Instaladas pelo Workbench",
+    "installed": "{{version}}, a versão mais nova",
+    "update": "{{version}} · a {{newest}} está disponível",
+    "notInstalled": "Não instalada · a {{newest}} está disponível",
+    "noList": "Não instalada",
+    "install": "Instalar",
+    "updateTo": "Atualizar para a {{version}}",
+    "check": "Procurar versões",
+    "remove": "Remover",
+    "path": "Entrada no PATH",
+    "pathMissing": "Ainda não está no PATH do usuário: o Diagnóstico corrige."
+  },
+  "detected": {
+    "title": "Encontradas neste PC",
+    "empty": "Nenhuma CLI conhecida neste PC."
+  },
+  "remove": {
+    "title": "Remover {{name}}?",
+    "text": "A versão vai para a Lixeira, com a junção current. A configuração e as contas da CLI ficam onde ela as guarda.",
+    "package": "Apagar também o pacote baixado",
+    "confirm": "Remover",
+    "failed": "Não foi possível remover."
+  },
+  "privacy": {
+    "title": "Só a identidade da conta aparece aqui.",
+    "text": "O Workbench nunca lê nem mostra um token, e os comandos que consultam um servidor só rodam quando você pede."
+  }
+}

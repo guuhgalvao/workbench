@@ -1,6 +1,6 @@
 // The steps of the queue (downloads, installs, the Cleanup, new and deleted
 // projects): the progress line and how far each one is.
-import type { Stage, Tool } from "./api";
+import type { Job, Stage, Tool } from "./api";
 import type { DeleteStep, NewStep } from "../features/projects/api";
 import { formatSize } from "./format";
 import { getT, type TextKey } from "./i18n";
@@ -26,7 +26,7 @@ const CHECKING: Record<Exclude<Tool, "php">, TextKey> = {
 };
 
 /** Step of a download/install, for the progress line. */
-export function stageText(s: Stage | null, tool: "php" | Tool | "cleanup" | "project" = "php"): string {
+export function stageText(s: Stage | null, tool: Job["tool"] = "php"): string {
   const t = getT();
   if (s && tool !== "php" && tool !== "cleanup" && tool !== "project") {
     switch (s.stage) {
@@ -37,7 +37,8 @@ export function stageText(s: Stage | null, tool: "php" | Tool | "cleanup" | "pro
         if (tool === "mysql") return t("common.stages.verifyingMysql", { file: s.file });
         break;
       case "checking":
-        return t(CHECKING[tool]);
+        // A managed CLI (phase 25) is not a tool.
+        return t((CHECKING as Partial<Record<string, TextKey>>)[tool] ?? "common.stages.checking.cli");
       case "extracting":
         if (tool === "python")
           return s.total

@@ -25,8 +25,12 @@ pub struct Status {
 pub fn status(layout: &Layout, user: &EnvKey) -> Result<Status> {
     let plan = plan_integrate_user(layout, user)?;
     let entries = plan.path.current.entries();
-    let mut items: Vec<Item> = layout
+    let path_entries: Vec<_> = layout
         .integration_entries()
+        .into_iter()
+        .chain(crate::clis::path_entries(layout, false))
+        .collect();
+    let mut items: Vec<Item> = path_entries
         .iter()
         .map(|e| Item {
             name: e.to_string_lossy().into_owned(),
@@ -78,9 +82,7 @@ pub fn status(layout: &Layout, user: &EnvKey) -> Result<Status> {
             });
         }
     }
-    let can_disconnect = items[..layout.integration_entries().len()]
-        .iter()
-        .any(|i| i.present)
+    let can_disconnect = items[..path_entries.len()].iter().any(|i| i.present)
         || matches!(plan.composer_home, ComposerHome::Ours { .. })
         || plan.vars.iter().any(VarPlan::is_ours);
     Ok(Status {

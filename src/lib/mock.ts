@@ -858,6 +858,7 @@ export async function mockInvoke(cmd: string, args?: Record<string, unknown>): P
   }
   const handlers = await Promise.all([
     import("../features/cleanup/mock").then((m) => m.cleanupMock),
+    import("../features/clis/mock").then((m) => m.clisMock),
     import("../features/dashboard/mock").then((m) => m.dashboardMock),
     import("../features/databases/mock").then((m) => m.databasesMock),
     import("../features/doctor/mock").then((m) => m.doctorMock),

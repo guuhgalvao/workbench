@@ -328,6 +328,16 @@ const DRAW = {
       </Detail>
     </>
   ),
+  clis: (k: Kit) => (
+    <>
+      <Solid k={k} tone="slate">
+        <Box x={2} y={3} w={16} h={14} r={2.5} />
+      </Solid>
+      <Detail stroke={WHITE} width={1.6}>
+        <path d="M6 7.5 8.8 10 6 12.5M10.5 13h3.5" />
+      </Detail>
+    </>
+  ),
   "services-group": (k: Kit) => (
     <>
       <Solid k={k} tone="slate">

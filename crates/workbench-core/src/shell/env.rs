@@ -177,6 +177,7 @@ fn shadowed(layout: &Layout, path: &str) -> Option<Base> {
     let ours: BTreeSet<String> = layout
         .integration_entries()
         .iter()
+        .chain(&crate::clis::path_entries(layout, false))
         .map(|p| pathvar::normalize(&p.to_string_lossy()))
         .collect();
     let mut seen = BTreeSet::new();

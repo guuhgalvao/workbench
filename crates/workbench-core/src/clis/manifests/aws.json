@@ -1,0 +1,12 @@
+{
+  "id": "aws",
+  "label": "AWS CLI",
+  "names": ["aws.exe", "aws.cmd"],
+  "link": "https://aws.amazon.com/cli/",
+  "version": { "kind": "run", "args": ["--version"], "pattern": "aws-cli/(\\d+\\.\\d+\\.\\d+)" },
+  "account": {
+    "args": ["sts", "get-caller-identity", "--query", "Arn", "--output", "text"],
+    "network": true,
+    "parse": { "kind": "line" }
+  }
+}

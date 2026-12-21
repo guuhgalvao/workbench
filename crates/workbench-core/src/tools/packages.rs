@@ -35,9 +35,12 @@ pub fn is_package_file(name: &str) -> bool {
     EXTENSIONS.iter().any(|e| name.ends_with(e))
 }
 
-/// The keys with packages of versions: PHP and every tool.
+/// The keys with packages of versions: PHP, every tool and every managed
+/// CLI (`gh`, `kubectl`).
 fn keys() -> impl Iterator<Item = &'static str> {
-    std::iter::once("php").chain(Tool::ALL.into_iter().map(Tool::key))
+    std::iter::once("php")
+        .chain(Tool::ALL.into_iter().map(Tool::key))
+        .chain(crate::clis::managed().map(|c| c.id.as_str()))
 }
 
 /// The version folder `path` installs, as (`php` or [`Tool::key`], name).
@@ -65,6 +68,10 @@ pub fn owner(layout: &Layout, path: &Path) -> Option<(&'static str, String)> {
         "python" => {
             let v = file.strip_prefix("cpython-")?.split('+').next()?;
             format!("python-{v}-win-x64")
+        }
+        // A CLI: `<id>\<version>\<file>` -> `<id>-<version>-win-x64`.
+        k if crate::clis::find(k).is_some_and(|c| c.managed.is_some()) => {
+            crate::clis::install::folder_name(k, &crate::util::semver::Version::parse(parent?)?)
         }
         // `<key>\<version>\<file>`.
         _ => {

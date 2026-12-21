@@ -1,0 +1,7 @@
+{
+  "id": "netlify",
+  "label": "Netlify CLI",
+  "names": ["netlify.cmd"],
+  "link": "https://docs.netlify.com/cli/get-started/",
+  "version": { "kind": "npm", "package": "netlify-cli" }
+}

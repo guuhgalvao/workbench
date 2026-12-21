@@ -171,6 +171,60 @@ pub(super) fn check_user_path(e: &DoctorEnv, out: &mut Vec<Finding>) {
             .subject(e.layout.wb_dir().display().to_string()),
         );
     }
+    // The managed CLIs (phase 25): each with it installed.
+    for cli in crate::clis::managed() {
+        let (Some(dir), Some(m)) = (crate::clis::path_entry(e.layout, cli), &cli.managed) else {
+            continue;
+        };
+        let installed = crate::clis::installed(e.layout, cli);
+        if installed.is_empty() {
+            continue;
+        }
+        match crate::clis::current(e.layout, cli) {
+            None => out.push(
+                Finding::new(
+                    "cli-current-missing",
+                    Severity::Warning,
+                    format!(
+                        "{} has no current junction to {}",
+                        cli.id, installed[0].name
+                    ),
+                )
+                .subject(cli.id.clone()),
+            ),
+            Some(cur) if m.seal => {
+                let at = match &m.inner {
+                    Some(inner) => cur.dir.join(inner),
+                    None => cur.dir.clone(),
+                };
+                if matches!(
+                    crate::tools::seal::verify(&at, &m.exe),
+                    crate::tools::seal::Sealed::Modified { .. }
+                ) {
+                    out.push(
+                        Finding::new(
+                            "cli-modified",
+                            Severity::Warning,
+                            format!("{} of {} changed after the install", m.exe, cur.name),
+                        )
+                        .subject(cli.id.clone()),
+                    );
+                }
+            }
+            Some(_) => {}
+        }
+        if pathvar::position(&entries, &dir).is_none() {
+            out.push(
+                Finding::new(
+                    "cli-path-missing",
+                    Severity::Warning,
+                    format!("user PATH does not have {}", dir.display()),
+                )
+                .subject(cli.id.clone())
+                .fixes(&[Fix::Integrate]),
+            );
+        }
+    }
     // Git (phase 18): only when Workbench has one.
     let git = e.layout.git_cmd_dir();
     let has_git = crate::tools::discover(e.layout, crate::tools::Tool::Git)

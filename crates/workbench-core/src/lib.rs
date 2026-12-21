@@ -30,6 +30,7 @@
 pub mod admin;
 pub mod appsettings;
 pub mod cleanup;
+pub mod clis;
 pub mod db;
 pub mod doctor;
 pub mod error;

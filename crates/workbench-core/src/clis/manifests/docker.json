@@ -1,0 +1,7 @@
+{
+  "id": "docker",
+  "label": "Docker CLI",
+  "names": ["docker.exe"],
+  "link": "https://docs.docker.com/desktop/setup/install/windows-install/",
+  "version": { "kind": "fileVersion" }
+}
