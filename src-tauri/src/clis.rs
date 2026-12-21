@@ -170,6 +170,35 @@ pub async fn get_cli_catalog(
     .map_err(err)?
 }
 
+/// Docker, only detected: the context, the engine (asked only through a
+/// local pipe) and Compose. `None` without a `docker.exe`.
+#[tauri::command]
+pub async fn get_docker(
+    state: State<'_, AppState>,
+) -> Result<Option<clis::docker::Status>, String> {
+    if !state.areas().is_on(Area::Clis) {
+        return Ok(None);
+    }
+    let (layout, user, system) = (
+        state.layout.clone(),
+        state.user.clone(),
+        state.system.clone(),
+    );
+    tauri::async_runtime::spawn_blocking(move || {
+        let de = DetectEnv {
+            layout: &layout,
+            user: &user,
+            system: &system,
+            runner: &RealRunner,
+            run_versions: false,
+        };
+        let exe = find("docker").map(|c| clis::account_exe(&clis::detect(&de, c)))?;
+        Ok(exe.map(|e| clis::docker::status(&RealRunner, &e, &clis::docker::pipe_exists)))
+    })
+    .await
+    .map_err(err)?
+}
+
 /// The newest version of a CLI only detected: the cache, or the official
 /// source of the vendor with `refresh` (the person asked).
 #[tauri::command]

@@ -53,6 +53,18 @@
     "stale": "A última consulta falhou: esta é a resposta anterior.",
     "available": "a {{version}} está disponível"
   },
+  "docker": {
+    "engine": "Motor",
+    "context": "Contexto",
+    "compose": "Compose",
+    "running": "Rodando ({{version}})",
+    "starting": "Iniciando: não respondeu a tempo",
+    "stopped": "Parado: o Docker Desktop está fechado",
+    "remote": "Em outra máquina ({{scheme}}): não é consultado",
+    "unknown": "Desconhecido",
+    "noCompose": "Não encontrado",
+    "note": "O Workbench só detecta o Docker: não instala, não atualiza e nunca remove imagens, contêineres ou volumes. Na tela Projetos, um projeto com compose.yaml sobe e para pelo menu."
+  },
   "remove": {
     "title": "Remover {{name}}?",
     "text": "A versão vai para a Lixeira, com a junção current. A configuração e as contas da CLI ficam onde ela as guarda.",

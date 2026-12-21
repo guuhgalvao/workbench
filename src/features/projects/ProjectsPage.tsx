@@ -14,11 +14,13 @@ import {
   openProjectTerminal,
   type Project,
   type ProjectIssue,
+  runProjectCompose,
   runProjectDev,
   setProjectNode,
 } from "./api";
 import { openSite, openSiteTerminal } from "../web/api";
 import { formatDateTime } from "../../lib/format";
+import { useFeatures } from "../../lib/features";
 import { useRoot } from "../../lib/root";
 import { getT, Trans, useT } from "../../lib/i18n";
 import { FluentIcon, G } from "../../components/FluentIcon";
@@ -183,6 +185,7 @@ export function ProjectCard({
     },
   });
   const menu = useRowMenu();
+  const clisOn = useFeatures().on("clis");
   const pythonOnly = !p.devCommand && !!p.python && (p.kind === "python" || p.kind === "django");
   /** The line to install or use for a Java issue (`17+` asks the 17). */
   const javaLine = p.java?.wants?.replace("+", "");
@@ -231,6 +234,21 @@ export function ProjectCard({
     ...(p.devCommand
       ? [{ label: t("projects.card.copyCommand"), glyph: G.copy, onSelect: () => act.mutate(() => copyText(p.devCommand!)) }]
       : []),
+    // Compose (phase 25): only up and stop, in a terminal; never down.
+    ...(p.compose && clisOn
+      ? [
+          {
+            label: t("projects.card.composeUp"),
+            glyph: G.play,
+            onSelect: () => act.mutate(() => runProjectCompose(p.folder, true)),
+          },
+          {
+            label: t("projects.card.composeStop"),
+            glyph: G.stop,
+            onSelect: () => act.mutate(() => runProjectCompose(p.folder, false)),
+          },
+        ]
+      : []),
     { label: t("web.sites.delete.title"), glyph: G.delete, danger: true, onSelect: () => setDeleting(true) },
   ];
   const facts = [
@@ -242,6 +260,7 @@ export function ProjectCard({
         ? `${p.git.branch} · ${t("projects.card.changed", { count: p.git.changed })}`
         : p.git.branch
       : null,
+    p.compose && clisOn ? p.compose : null,
     when(p.modified),
   ].filter(Boolean);
   const majors = [...new Set(nodes.map((n) => n.version.split(".")[0]))];

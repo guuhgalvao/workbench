@@ -129,6 +129,41 @@ pub fn run_project_dev(state: State<'_, AppState>, dir: String) -> Result<(), St
     crate::actions::open_terminal_with(&dirs, &title, &notes, &cmd, &p.folder)
 }
 
+/// `docker compose up -d` or `docker compose stop` (phase 25) in a terminal
+/// in the folder of a project with a Compose file, so the output shows (a
+/// pull can take minutes). Workbench never runs `down`.
+#[tauri::command]
+pub fn run_project_compose(
+    state: State<'_, AppState>,
+    dir: String,
+    up: bool,
+) -> Result<(), String> {
+    use workbench_core::clis::{self, detect::DetectEnv, docker::ComposeAction};
+    let p = project(&state, &dir)?;
+    if p.compose.is_none() {
+        return Err(i18n::t().errors.no_compose.clone());
+    }
+    let de = DetectEnv {
+        layout: &state.layout,
+        user: &state.user,
+        system: &state.system,
+        runner: &RealRunner,
+        run_versions: false,
+    };
+    let exe = clis::find("docker")
+        .and_then(|c| clis::account_exe(&clis::detect(&de, c)))
+        .ok_or_else(|| i18n::t().errors.no_docker.clone())?;
+    let bin = exe.parent().unwrap_or(Path::new("."));
+    let action = if up {
+        ComposeAction::Up
+    } else {
+        ComposeAction::Stop
+    };
+    let cmd = action.command_line();
+    let title = format!("{} · {cmd}", p.name);
+    crate::actions::open_terminal_with(&[bin], &title, &[], &cmd, &p.folder)
+}
+
 /// A Python project: a terminal in its folder with the version it asks for
 /// (else the active one) and its venv first in the PATH (`VIRTUAL_ENV` set),
 /// running its dev command when it has one (Django).

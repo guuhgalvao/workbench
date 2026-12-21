@@ -63,7 +63,9 @@
     "javaInferred": "inferred",
     "javaFits": "Java {{version}} fits",
     "pin": "Fix versions…",
-    "uses": "uses {{tool}} {{version}}"
+    "uses": "uses {{tool}} {{version}}",
+    "composeUp": "Start with Compose",
+    "composeStop": "Stop Compose"
   },
   "nvmrc": {
     "title": "Write the .nvmrc of {{name}}?",

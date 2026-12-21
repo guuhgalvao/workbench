@@ -1,5 +1,6 @@
 //! `wb project list [--json]` (02/12/2026): the projects of www and apps;
-//! `wb project delete <name> [--apply]`: a project and what belongs to it.
+//! `wb project delete <name> [--apply]`: a project and what belongs to it;
+//! `wb project compose <name> up|stop [--apply]` (phase 25): its Compose.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -92,6 +93,82 @@ pub enum ProjectCommand {
         #[arg(long)]
         apply: bool,
     },
+    /// Runs Compose in a project with a compose.yaml: up (docker compose up
+    /// -d) or stop (docker compose stop, which removes nothing). Docker is
+    /// only detected: Workbench never removes containers, images or volumes.
+    Compose {
+        /// A folder or the name of a project.
+        target: String,
+        #[arg(value_enum)]
+        action: ComposeArg,
+        #[arg(long)]
+        apply: bool,
+    },
+}
+
+#[derive(Clone, Copy, clap::ValueEnum)]
+pub enum ComposeArg {
+    Up,
+    Stop,
+}
+
+/// `docker compose up -d|stop` in the folder of a project, with the
+/// `docker.exe` a new terminal runs.
+fn compose(ctx: &Ctx, target: &str, action: ComposeArg, apply: bool) -> Result<ExitCode, Error> {
+    use workbench_core::clis::{self, detect::DetectEnv, docker};
+    let folder = folder_of(&ctx.layout, Some(target))?;
+    let refuse = |message: String| Error::Service {
+        name: "docker".into(),
+        message,
+    };
+    let Some(file) = docker::compose_file(&folder) else {
+        return Err(refuse(format!(
+            "no Compose file in {} ({})",
+            folder.display(),
+            docker::COMPOSE_FILES.join(", ")
+        )));
+    };
+    let de = DetectEnv {
+        layout: &ctx.layout,
+        user: &ctx.user,
+        system: &ctx.system,
+        runner: &workbench_core::platform::exec::RealRunner,
+        run_versions: false,
+    };
+    let cli = clis::find("docker").ok_or_else(|| refuse("no manifest".into()))?;
+    let Some(exe) = clis::account_exe(&clis::detect(&de, cli)) else {
+        return Err(refuse(format!(
+            "docker.exe is not in the PATH: install Docker Desktop ({})",
+            cli.link
+        )));
+    };
+    let action = match action {
+        ComposeArg::Up => docker::ComposeAction::Up,
+        ComposeArg::Stop => docker::ComposeAction::Stop,
+    };
+    println!("In {} ({file}):", folder.display());
+    println!("  {}", action.command_line());
+    println!("  with {}", exe.display());
+    if action == docker::ComposeAction::Up {
+        println!("  (Compose pulls the images the file names from their registries)");
+    }
+    if !apply {
+        simulation("run it");
+        return Ok(ExitCode::SUCCESS);
+    }
+    let status = std::process::Command::new(&exe)
+        .args(action.args())
+        .current_dir(&folder)
+        .status()
+        .map_err(|e| Error::Io {
+            path: exe.clone(),
+            source: e,
+        })?;
+    Ok(if status.success() {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    })
 }
 
 pub fn list(layout: &Layout, json: bool) -> Result<ExitCode, Error> {
@@ -421,6 +498,11 @@ pub fn project_command(ctx: &Ctx, g: &Global, cmd: &ProjectCommand) -> Result<Ex
             },
             ctx.trash_dir.as_deref(),
         ),
+        ProjectCommand::Compose {
+            target,
+            action,
+            apply,
+        } => compose(ctx, target, *action, *apply),
     }
 }
 

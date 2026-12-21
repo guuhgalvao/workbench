@@ -231,6 +231,7 @@ function mockProjects(): Project[] {
     devCommand: "composer run dev",
     database: s.name.startsWith("portfolio") ? null : `MySQL ${s.name.replace(/-/g, "_")}`,
     git: { branch: i % 2 ? "main" : "feat/novidade", changed: i % 4 },
+    compose: i === 1 ? "compose.yaml" : null,
     modified: 1_764_600_000 - i * 86_400,
     issues: i % 4 ? [{ code: "git-changes" as const, detail: `${i % 4}|${i % 2 ? "main" : "feat/novidade"}` }] : [],
     versions: [],
@@ -271,6 +272,7 @@ function mockProjects(): Project[] {
     devCommand: dev,
     database: null,
     git: { branch: "main", changed: i },
+    compose: i === 0 ? "docker-compose.yml" : null,
     modified: 1_764_600_000 - i * 3_600,
     versions:
       i === 0
@@ -315,6 +317,7 @@ function mockProjects(): Project[] {
     devCommand: null,
     database: null,
     git: { branch: "main", changed: 0 },
+    compose: null,
     modified: 1_764_500_000,
     issues: [],
     versions: [],

@@ -31,6 +31,7 @@ import {
   getCliCatalog,
   getCliLatest,
   getClis,
+  getDocker,
   installCli,
   openCliFolder,
   openCliLink,
@@ -154,6 +155,35 @@ function Copies({ c }: { c: CliView }) {
   );
 }
 
+/** Docker (phase 25): the engine, the context and Compose. Local only: the
+ *  engine is asked only through a pipe of this PC. */
+function DockerRows() {
+  const t = useT();
+  const q = useQuery({ queryKey: ["docker"], queryFn: getDocker, staleTime: 30_000 });
+  const s = q.data;
+  if (q.isPending) return <ExpanderRow title={t("clis.docker.engine")} description={t("clis.account.reading")} />;
+  if (!s) return null;
+  const e = s.engine;
+  const engine =
+    e.state === "running"
+      ? e.version
+        ? t("clis.docker.running", { version: e.version })
+        : t("clis.docker.starting")
+      : e.state === "stopped"
+        ? t("clis.docker.stopped")
+        : e.state === "notAsked" && s.endpoint.kind === "remote"
+          ? t("clis.docker.remote", { scheme: s.endpoint.scheme })
+          : t("clis.docker.unknown");
+  return (
+    <>
+      <ExpanderRow title={t("clis.docker.engine")} description={engine} />
+      <ExpanderRow title={t("clis.docker.context")} description={s.context ?? t("clis.docker.unknown")} />
+      <ExpanderRow title={t("clis.docker.compose")} description={s.compose ?? t("clis.docker.noCompose")} />
+      <ExpanderRow description={t("clis.docker.note")} />
+    </>
+  );
+}
+
 function DetectedRow({ c }: { c: CliView }) {
   const t = useT();
   const latest = useLatest(c);
@@ -169,6 +199,7 @@ function DetectedRow({ c }: { c: CliView }) {
       }
     >
       <Copies c={c} />
+      {c.id === "docker" && c.found.length > 0 && <DockerRows />}
       {c.latest && c.found.length > 0 && <Latest c={c} latest={latest} />}
       {c.account && c.found.length > 0 && <Account c={c} />}
     </Expander>
@@ -349,6 +380,7 @@ export function ClisPage({ onShowDoctor }: { onShowDoctor: () => void }) {
                   void list.refetch();
                   // Only the cache: a check run in a terminal shows here.
                   void qc.invalidateQueries({ queryKey: ["cli-latest"] });
+                  void qc.invalidateQueries({ queryKey: ["docker"] });
                 },
               },
             ]}

@@ -30,6 +30,12 @@ pub enum CliCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Docker, only detected: the context, whether the engine runs (asked
+    /// only through a local pipe) and the version of Compose.
+    Docker {
+        #[arg(long)]
+        json: bool,
+    },
     /// The versions of a managed CLI, or the newest version of one only
     /// detected (from the official source of the vendor).
     Available {
@@ -145,6 +151,46 @@ fn newest(v: &VersionCtx<'_>, c: &Cli, refresh: bool, json: bool) -> Result<Exit
         ),
         None => println!("{}: the newest version is not known", c.label),
     }
+    Ok(ExitCode::SUCCESS)
+}
+
+/// `wb cli docker`: nothing goes to the network.
+fn docker_status(ctx: &Ctx, json: bool) -> Result<ExitCode> {
+    use clis::docker::{self, Endpoint, Engine};
+    let de = DetectEnv {
+        layout: &ctx.layout,
+        user: &ctx.user,
+        system: &ctx.system,
+        runner: &RealRunner,
+        run_versions: false,
+    };
+    let c = find("docker")?;
+    let Some(exe) = clis::account_exe(&clis::detect(&de, c)) else {
+        if json {
+            print_json(&serde_json::Value::Null);
+        } else {
+            println!("Docker: not found; {}", c.link);
+        }
+        return Ok(ExitCode::SUCCESS);
+    };
+    let s = docker::status(&RealRunner, &exe, &docker::pipe_exists);
+    if json {
+        print_json(&s);
+        return Ok(ExitCode::SUCCESS);
+    }
+    println!("Docker: {}", exe.display());
+    println!("  context: {}", s.context.as_deref().unwrap_or("?"));
+    let engine = match (&s.endpoint, &s.engine) {
+        (_, Engine::Running { version: Some(v) }) => format!("running ({v})"),
+        (_, Engine::Running { version: None }) => "starting (it did not answer in time)".into(),
+        (_, Engine::Stopped) => "stopped (Docker Desktop is closed)".into(),
+        (Endpoint::Remote { scheme }, _) => {
+            format!("on another machine ({scheme}): not asked")
+        }
+        _ => "unknown".into(),
+    };
+    println!("  engine: {engine}");
+    println!("  Compose: {}", s.compose.as_deref().unwrap_or("not found"));
     Ok(ExitCode::SUCCESS)
 }
 
@@ -418,6 +464,9 @@ pub fn cli_command(ctx: &Ctx, cmd: &CliCommand) -> Result<ExitCode> {
     if let CliCommand::Account { id, network, json } = cmd {
         return account(ctx, find(id)?, *network, *json);
     }
+    if let CliCommand::Docker { json } = cmd {
+        return docker_status(ctx, *json);
+    }
     let v = VersionCtx::new(
         &ctx.layout,
         ctx.catalog_dir.as_deref(),
@@ -453,6 +502,8 @@ pub fn cli_command(ctx: &Ctx, cmd: &CliCommand) -> Result<ExitCode> {
             let c = find(id)?;
             delete_package_cmd(v.layout, &c.id, version, *apply)
         }
-        CliCommand::List { .. } | CliCommand::Account { .. } => unreachable!("handled above"),
+        CliCommand::List { .. } | CliCommand::Account { .. } | CliCommand::Docker { .. } => {
+            unreachable!("handled above")
+        }
     }
 }

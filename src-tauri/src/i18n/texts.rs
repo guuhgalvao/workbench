@@ -297,6 +297,10 @@ pub struct TextsErrors {
     pub mysql_older: String,
     /// "o projeto não tem um comando de desenvolvimento"
     pub no_dev_command: String,
+    /// "o projeto não tem um arquivo do Compose (compose.yaml)"
+    pub no_compose: String,
+    /// "o docker.exe não está no PATH: instale o Docker Desktop"
+    pub no_docker: String,
     /// "nenhuma versão do Python instalada (tela Python)"
     pub no_python: String,
     /// "nenhuma versão instalada serve para {{spec}}"

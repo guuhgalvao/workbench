@@ -53,6 +53,18 @@
     "stale": "The last check failed: this is the answer before it.",
     "available": "{{version}} is available"
   },
+  "docker": {
+    "engine": "Engine",
+    "context": "Context",
+    "compose": "Compose",
+    "running": "Running ({{version}})",
+    "starting": "Starting: it did not answer in time",
+    "stopped": "Stopped: Docker Desktop is closed",
+    "remote": "On another machine ({{scheme}}): not asked",
+    "unknown": "Unknown",
+    "noCompose": "Not found",
+    "note": "Workbench only detects Docker: it does not install or update it, and never removes images, containers or volumes. On the Projects page, a project with a compose.yaml starts and stops from its menu."
+  },
   "remove": {
     "title": "Remove {{name}}?",
     "text": "The version goes to the Recycle Bin, with the current junction. The settings and accounts of the CLI stay where it keeps them.",
