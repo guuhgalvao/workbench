@@ -28,9 +28,9 @@ import { ServicesPage } from "./features/dashboard/ServicesPage";
 import { FeatureOffBar } from "./features/settings/FeaturesGroup";
 
 /** A page loaded on demand (`React.lazy`), with `preload` to load it ahead. */
-function page<M, K extends keyof M>(load: () => Promise<M>, name: K) {
-  let loading: Promise<{ default: Extract<M[K], ComponentType<any>> }> | undefined;
-  const get = () => (loading ??= load().then((m) => ({ default: m[name] as Extract<M[K], ComponentType<any>> })));
+function page<C extends ComponentType<any>>(load: () => Promise<C>) {
+  let loading: Promise<{ default: C }> | undefined;
+  const get = () => (loading ??= load().then((c) => ({ default: c })));
   return Object.assign(lazy(get), { preload: get });
 }
 
@@ -38,33 +38,33 @@ function page<M, K extends keyof M>(load: () => Promise<M>, name: K) {
 // but the dashboard, the start page of almost every opening: in the bundle,
 // it draws with the first render. A change of page is a transition: the page
 // before stays until the new one is loaded, so nothing flashes.
-const CleanupPage = page(() => import("./features/cleanup/CleanupPage"), "CleanupPage");
-const DoctorPage = page(() => import("./features/doctor/DoctorPage"), "DoctorPage");
-const ComposerPage = page(() => import("./features/php/ComposerPage"), "ComposerPage");
-const GitPage = page(() => import("./features/git/GitPage"), "GitPage");
-const ExtensionsPage = page(() => import("./features/php/ExtensionsPage"), "ExtensionsPage");
-const MailPage = page(() => import("./features/mail/MailPage"), "MailPage");
-const DomainsPage = page(() => import("./features/web/DomainsPage"), "DomainsPage");
-const NginxPage = page(() => import("./features/web/NginxPage"), "NginxPage");
-const SitesPage = page(() => import("./features/web/SitesPage"), "SitesPage");
-const NewProjectPage = page(() => import("./features/projects/NewProjectPage"), "NewProjectPage");
-const PythonPage = page(() => import("./features/python/PythonPage"), "PythonPage");
-const UvPage = page(() => import("./features/python/UvPage"), "UvPage");
-const JavaPage = page(() => import("./features/java/JavaPage"), "JavaPage");
-const ProjectsPage = page(() => import("./features/projects/ProjectsPage"), "ProjectsPage");
-const MysqlPage = page(() => import("./features/databases/MysqlPage"), "MysqlPage");
-const DatabasesPage = page(() => import("./features/databases/DatabasesPage"), "DatabasesPage");
-const PostgresPage = page(() => import("./features/databases/PostgresPage"), "PostgresPage");
-const SqlitePage = page(() => import("./features/databases/SqlitePage"), "SqlitePage");
-const NodePage = page(() => import("./features/node/NodePage"), "NodePage");
-const PhpPage = page(() => import("./features/php/PhpPage"), "PhpPage");
-const PnpmPage = page(() => import("./features/node/PnpmPage"), "PnpmPage");
-const YarnPage = page(() => import("./features/node/YarnPage"), "YarnPage");
-const BunPage = page(() => import("./features/node/RuntimePages"), "BunPage");
-const DenoPage = page(() => import("./features/node/RuntimePages"), "DenoPage");
-const ProfilePage = page(() => import("./features/php/ProfilePage"), "ProfilePage");
-const SettingsPage = page(() => import("./features/settings/SettingsPage"), "SettingsPage");
-const SetupPage = page(() => import("./features/setup/SetupPage"), "SetupPage");
+const CleanupPage = page(() => import("./features/cleanup/CleanupPage").then((m) => m.CleanupPage));
+const DoctorPage = page(() => import("./features/doctor/DoctorPage").then((m) => m.DoctorPage));
+const ComposerPage = page(() => import("./features/php/ComposerPage").then((m) => m.ComposerPage));
+const GitPage = page(() => import("./features/git/GitPage").then((m) => m.GitPage));
+const ExtensionsPage = page(() => import("./features/php/ExtensionsPage").then((m) => m.ExtensionsPage));
+const MailPage = page(() => import("./features/mail/MailPage").then((m) => m.MailPage));
+const DomainsPage = page(() => import("./features/web/DomainsPage").then((m) => m.DomainsPage));
+const NginxPage = page(() => import("./features/web/NginxPage").then((m) => m.NginxPage));
+const SitesPage = page(() => import("./features/web/SitesPage").then((m) => m.SitesPage));
+const NewProjectPage = page(() => import("./features/projects/NewProjectPage").then((m) => m.NewProjectPage));
+const PythonPage = page(() => import("./features/python/PythonPage").then((m) => m.PythonPage));
+const UvPage = page(() => import("./features/python/UvPage").then((m) => m.UvPage));
+const JavaPage = page(() => import("./features/java/JavaPage").then((m) => m.JavaPage));
+const ProjectsPage = page(() => import("./features/projects/ProjectsPage").then((m) => m.ProjectsPage));
+const MysqlPage = page(() => import("./features/databases/MysqlPage").then((m) => m.MysqlPage));
+const DatabasesPage = page(() => import("./features/databases/DatabasesPage").then((m) => m.DatabasesPage));
+const PostgresPage = page(() => import("./features/databases/PostgresPage").then((m) => m.PostgresPage));
+const SqlitePage = page(() => import("./features/databases/SqlitePage").then((m) => m.SqlitePage));
+const NodePage = page(() => import("./features/node/NodePage").then((m) => m.NodePage));
+const PhpPage = page(() => import("./features/php/PhpPage").then((m) => m.PhpPage));
+const PnpmPage = page(() => import("./features/node/PnpmPage").then((m) => m.PnpmPage));
+const YarnPage = page(() => import("./features/node/YarnPage").then((m) => m.YarnPage));
+const BunPage = page(() => import("./features/node/RuntimePages").then((m) => m.BunPage));
+const DenoPage = page(() => import("./features/node/RuntimePages").then((m) => m.DenoPage));
+const ProfilePage = page(() => import("./features/php/ProfilePage").then((m) => m.ProfilePage));
+const SettingsPage = page(() => import("./features/settings/SettingsPage").then((m) => m.SettingsPage));
+const SetupPage = page(() => import("./features/setup/SetupPage").then((m) => m.SetupPage));
 
 function applyAccent(a: Accent) {
   const s = document.documentElement.style;
