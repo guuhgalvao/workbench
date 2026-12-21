@@ -645,6 +645,14 @@
       "title": "{{subject}}: o programa não é o que foi instalado",
       "hint": "Provavelmente a atualização dela mesma. Remova a versão e instale-a de novo (wb cli remove {{subject}}, wb cli install {{subject}})."
     },
+    "cliShadowed": {
+      "title": "Outra cópia de uma CLI vem antes da instalada pelo Workbench no PATH",
+      "hint": "Um terminal roda essa cópia, e não a do Workbench. Tire a pasta dela do PATH ou desinstale essa cópia."
+    },
+    "cliOtherCopy": {
+      "title": "Há outra cópia de uma CLI instalada pelo Workbench",
+      "hint": "A do Workbench vem antes no PATH, e um terminal roda a dela. Essa cópia fica como está."
+    },
     "runtimeModified": {
       "title": "{{subject}}: o programa não é o que foi instalado",
       "hint": "Provavelmente o upgrade dele. Use outra versão, depois remova esta e instale-a de novo (wb {{tool}} use, remove, install)."

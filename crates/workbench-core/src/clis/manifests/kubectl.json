@@ -1,0 +1,14 @@
+{
+  "id": "kubectl",
+  "label": "kubectl",
+  "names": ["kubectl.exe"],
+  "link": "https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/",
+  "version": { "kind": "run", "args": ["version", "--client"], "pattern": "Client Version: v(\\d+\\.\\d+\\.\\d+)" },
+  "managed": {
+    "source": { "kind": "stableTxt", "base": "https://dl.k8s.io/release", "lines": 2, "file": "v{v}/bin/windows/amd64/kubectl.exe" },
+    "exe": "kubectl.exe",
+    "seal": true,
+    "check": { "args": ["version", "--client"], "pattern": "Client Version: v(\\d+\\.\\d+\\.\\d+)" }
+  },
+  "account": { "args": ["config", "current-context"], "network": false, "parse": { "kind": "line" } }
+}

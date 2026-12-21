@@ -562,7 +562,7 @@ fn check_shadowed(e: &DoctorEnv, out: &mut Vec<Finding>) {
 
 /// The codes the card of the dashboard and `wb conflicts` show, besides the
 /// `conflict-*` ones.
-const OTHERS: [&str; 24] = [
+const OTHERS: [&str; 26] = [
     "system-path-php",
     "system-path-composer",
     "system-path-node",
@@ -587,6 +587,8 @@ const OTHERS: [&str; 24] = [
     "laragon-mysql-enabled",
     "web-laragon-nginx",
     "sqlite-system-shadowed",
+    "cli-shadowed",
+    "cli-other-copy",
 ];
 
 pub fn is_conflict(code: &str) -> bool {

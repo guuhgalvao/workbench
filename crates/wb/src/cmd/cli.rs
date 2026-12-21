@@ -110,6 +110,12 @@ fn catalog(v: &VersionCtx<'_>, c: &Cli, refresh: bool) -> Result<clis::Catalog> 
     Ok(cat)
 }
 
+/// The progress of the install of `c`.
+fn progress_of(c: &Cli) -> CliProgress {
+    let exe = c.managed.as_ref().map_or("", |m| m.exe.as_str());
+    CliProgress::for_cli(&c.id, exe)
+}
+
 fn installer<'a>(v: &'a VersionCtx<'a>, progress: &'a CliProgress) -> ToolInstaller<'a> {
     ToolInstaller {
         layout: v.layout,
@@ -239,7 +245,7 @@ fn install(
         simulation("install it");
         return Ok(ExitCode::SUCCESS);
     }
-    let progress = CliProgress::new();
+    let progress = progress_of(c);
     let out = clis::install(&installer(v, &progress), c, &plan);
     progress.finish();
     after_install(ctx, c, &out?);
@@ -270,7 +276,7 @@ fn update(
         simulation("update it");
         return Ok(ExitCode::SUCCESS);
     }
-    let progress = CliProgress::new();
+    let progress = progress_of(c);
     let out = clis::install(&installer(v, &progress), c, &plan);
     progress.finish();
     after_install(ctx, c, &out?);
@@ -329,10 +335,7 @@ fn account(ctx: &Ctx, c: &Cli, network: bool, json: bool) -> Result<ExitCode> {
         runner: &RealRunner,
         run_versions: false,
     };
-    let exe = clis::detect(&de, c)
-        .into_iter()
-        .find(|f| f.first)
-        .map(|f| f.path);
+    let exe = clis::account_exe(&clis::detect(&de, c));
     let view = clis::account(&RealRunner, c, exe.as_deref(), network);
     if json {
         print_json(&view);

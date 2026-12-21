@@ -299,6 +299,30 @@ pub fn version_of(
         .map(|m| m.as_str().to_string()))
 }
 
+/// `tmp\clis\<id>`: the `{tmp}` of `checkEnv`.
+pub fn check_dir(layout: &Layout, id: &str) -> PathBuf {
+    layout.tmp_dir().join("clis").join(id)
+}
+
+/// The variables of the version check: `env`, then `checkEnv` with `{tmp}`
+/// filled in (the folder is made first).
+pub(super) fn check_env(layout: &Layout, cli: &Cli, m: &Managed) -> Result<Vec<(String, String)>> {
+    let mut out = m.env.clone();
+    if m.check_env.iter().any(|(_, v)| v.contains("{tmp}")) {
+        let dir = check_dir(layout, &cli.id);
+        fs::create_dir_all(&dir).map_err(|e| Error::io(&dir, e))?;
+        let tmp = dir.to_string_lossy();
+        out.extend(
+            m.check_env
+                .iter()
+                .map(|(k, v)| (k.clone(), v.replace("{tmp}", &tmp))),
+        );
+    } else {
+        out.extend(m.check_env.iter().cloned());
+    }
+    Ok(out)
+}
+
 /// The folder of the executable inside a version folder.
 fn exe_dir(dir: &Path, m: &Managed) -> PathBuf {
     match &m.inner {
@@ -356,7 +380,7 @@ fn build(
             }
         }
     }
-    let printed = version_of(ins.runner, &exe, &m.check, &m.env)?;
+    let printed = version_of(ins.runner, &exe, &m.check, &check_env(ins.layout, cli, m)?)?;
     let want = plan.release.version.to_string();
     if printed.as_deref() != Some(want.as_str()) {
         return Err(check_err(

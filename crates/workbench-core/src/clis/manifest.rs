@@ -27,6 +27,14 @@ pub struct Cli {
     pub account: Option<Account>,
 }
 
+impl Cli {
+    /// The variables of the manifest, for every run of the CLI itself (the
+    /// version, the account): `GH_NO_UPDATE_NOTIFIER`, `FLY_NO_UPDATE_CHECK`.
+    pub fn run_env(&self) -> &[(String, String)] {
+        self.managed.as_ref().map_or(&[], |m| m.env.as_slice())
+    }
+}
+
 /// A CLI Workbench installs: one version, in `bin\<id>\<id>-<v>-win-x64`,
 /// with the `current` junction.
 #[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
@@ -59,6 +67,11 @@ pub struct Managed {
     /// Variables of the user environment, only with it installed.
     #[serde(default)]
     pub env: Vec<(String, String)>,
+    /// Variables only for the version check of the install, never written
+    /// anywhere: a CLI that writes its configuration or sends data on every
+    /// command (flyctl) runs against `{tmp}` (`tmp\clis\<id>`).
+    #[serde(default)]
+    pub check_env: Vec<(String, String)>,
 }
 
 /// Where the versions come from (each URL is checked against `ORIGINS`).

@@ -374,6 +374,11 @@ export function findingText(f: Finding): FindingText {
       return r(t("doctor.finding.cliCurrentMissing.title", { subject: s }), t("doctor.finding.cliCurrentMissing.hint", { subject: s }));
     case "cli-modified":
       return r(t("doctor.finding.cliModified.title", { subject: s }), t("doctor.finding.cliModified.hint", { subject: s }));
+    // The subject is the other copy (the program's full path).
+    case "cli-shadowed":
+      return r(t("doctor.finding.cliShadowed.title"), t("doctor.finding.cliShadowed.hint"), s);
+    case "cli-other-copy":
+      return r(t("doctor.finding.cliOtherCopy.title"), t("doctor.finding.cliOtherCopy.hint"), s);
 
     case "git-current-missing":
       return r(t("doctor.finding.gitCurrentMissing.title"), undefined, s);

@@ -1,0 +1,20 @@
+{
+  "id": "flyctl",
+  "label": "flyctl",
+  "names": ["fly.exe", "flyctl.exe"],
+  "link": "https://fly.io/docs/flyctl/",
+  "managed": {
+    "source": { "kind": "github", "repo": "superfly/flyctl", "tagPrefix": "v", "asset": "flyctl_{v}_Windows_x86_64.zip" },
+    "exe": "flyctl.exe",
+    "aliases": ["fly.exe"],
+    "seal": true,
+    "check": { "args": ["version"], "pattern": " v(\\d+\\.\\d+\\.\\d+) windows/" },
+    "env": [["FLY_NO_UPDATE_CHECK", "1"]],
+    "checkEnv": [["FLY_CONFIG_DIR", "{tmp}"], ["FLY_SEND_METRICS", "0"]]
+  },
+  "account": {
+    "args": ["auth", "whoami", "--json"],
+    "network": true,
+    "parse": { "kind": "json", "pointer": "/email" }
+  }
+}
