@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useT, type T } from "../../lib/i18n";
+import { formatDateTime } from "../../lib/format";
 import { FluentIcon, G } from "../../components/FluentIcon";
 import { Expander, ExpanderRow, InfoBar, PageHeader, SettingsGroup } from "../../components/Settings";
 import { CommandBar } from "../../components/settings/CommandBar";
@@ -28,6 +29,7 @@ import {
   applyCliRemove,
   getCliAccount,
   getCliCatalog,
+  getCliLatest,
   getClis,
   installCli,
   openCliFolder,
@@ -44,12 +46,57 @@ function originText(t: T, f: CliFound) {
   return t(`clis.origin.${f.origin}`);
 }
 
-/** "2.31.0 · Program Files", or "Not found". */
-function summary(t: T, c: CliView) {
+/** "2.31.0 · Program Files", or "Not found"; with the newest version
+ *  already looked for, when it is newer. */
+function summary(t: T, c: CliView, newest?: string | null) {
   const first = c.found.find((f) => f.first) ?? c.found[0];
   if (!first) return t("clis.notFound");
   const version = first.version ?? t("clis.unknownVersion");
-  return t("clis.foundAs", { version, origin: originText(t, first) });
+  const text = t("clis.foundAs", { version, origin: originText(t, first) });
+  return newest && first.version && newerThan(newest, first.version)
+    ? `${text} · ${t("clis.latest.available", { version: newest })}`
+    : text;
+}
+
+/** The newest version of a CLI only detected: the cache when the row shows;
+ *  the official source of the vendor only by the button. */
+function useLatest(c: CliView) {
+  const qc = useQueryClient();
+  const key = ["cli-latest", c.id];
+  const cached = useQuery({
+    queryKey: key,
+    queryFn: () => getCliLatest(c.id, false),
+    enabled: c.latest,
+    staleTime: Infinity,
+  });
+  const check = useMutation({
+    mutationFn: () => getCliLatest(c.id, true),
+    onSuccess: (data) => qc.setQueryData(key, data),
+  });
+  return { view: cached.data, check };
+}
+
+function Latest({ c, latest }: { c: CliView; latest: ReturnType<typeof useLatest> }) {
+  const t = useT();
+  const v = latest.view;
+  const { check } = latest;
+  const text = check.isPending
+    ? t("clis.latest.checking")
+    : check.isError
+      ? t("clis.latest.failed")
+      : v?.version
+        ? t("clis.latest.newest", { version: v.version, when: v.fetchedAt ? formatDateTime(v.fetchedAt) : "" })
+        : t("clis.latest.never");
+  return (
+    <ExpanderRow
+      title={t("clis.latest.title")}
+      description={v?.refreshError && !check.isPending ? `${text} · ${t("clis.latest.stale")}` : text}
+    >
+      <Button disabled={check.isPending || c.found.length === 0} onClick={() => check.mutate()}>
+        {t("clis.latest.check")}
+      </Button>
+    </ExpanderRow>
+  );
 }
 
 /** The account: a local one is read when the row shows; one that asks a
@@ -109,11 +156,12 @@ function Copies({ c }: { c: CliView }) {
 
 function DetectedRow({ c }: { c: CliView }) {
   const t = useT();
+  const latest = useLatest(c);
   return (
     <Expander
       icon={<FluentIcon glyph={G.terminal} size={20} />}
       title={c.label}
-      description={summary(t, c)}
+      description={summary(t, c, latest.view?.version)}
       actions={
         <Button variant="subtle" onClick={() => void openCliLink(c.id)}>
           {t("clis.link")}
@@ -121,6 +169,7 @@ function DetectedRow({ c }: { c: CliView }) {
       }
     >
       <Copies c={c} />
+      {c.latest && c.found.length > 0 && <Latest c={c} latest={latest} />}
       {c.account && c.found.length > 0 && <Account c={c} />}
     </Expander>
   );
@@ -296,7 +345,11 @@ export function ClisPage({ onShowDoctor }: { onShowDoctor: () => void }) {
                 label: t("clis.reload"),
                 glyph: G.refresh,
                 disabled: list.isFetching,
-                onClick: () => void list.refetch(),
+                onClick: () => {
+                  void list.refetch();
+                  // Only the cache: a check run in a terminal shows here.
+                  void qc.invalidateQueries({ queryKey: ["cli-latest"] });
+                },
               },
             ]}
           />

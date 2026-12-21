@@ -1,13 +1,13 @@
 // Sample data for `npm run dev`: the screen "CLIs" (phase 25). Loaded by
 // lib/mock.ts, only in a plain browser. `?clis=none` shows a PC without any.
 import { root, UNHANDLED, wait } from "../../lib/mock";
-import type { AccountView, CliCatalog, CliView } from "./api";
+import type { AccountView, CliCatalog, CliLatest, CliView } from "./api";
 
 const none = new URLSearchParams(location.search).get("clis") === "none";
 const user = "C:\\Users\\dev";
 
 function clis(): CliView[] {
-  const base = { managed: false, installed: null, pathEntry: null, pathOk: false, account: false, accountNetwork: false };
+  const base = { managed: false, installed: null, pathEntry: null, pathOk: false, account: false, accountNetwork: false, latest: false };
   if (none) {
     return [
       { ...base, id: "aws", label: "AWS CLI", link: "https://aws.amazon.com/cli/", found: [] },
@@ -51,6 +51,7 @@ function clis(): CliView[] {
     {
       ...base,
       id: "aws",
+      latest: true,
       label: "AWS CLI",
       link: "https://aws.amazon.com/cli/",
       account: true,
@@ -60,6 +61,7 @@ function clis(): CliView[] {
     {
       ...base,
       id: "gcloud",
+      latest: true,
       label: "Google Cloud CLI",
       link: "https://cloud.google.com/sdk/docs/install",
       account: true,
@@ -77,6 +79,7 @@ function clis(): CliView[] {
     {
       ...base,
       id: "eas",
+      latest: true,
       label: "EAS CLI",
       link: "https://docs.expo.dev/eas/",
       account: true,
@@ -86,7 +89,7 @@ function clis(): CliView[] {
         { id: "eas", path: `${root}\\bin\\node\\node-v22.20.0-win-x64\\eas.cmd`, origin: "npm", version: "27.1.0", onPath: false, first: false },
       ],
     },
-    { ...base, id: "vercel", label: "Vercel CLI", link: "https://vercel.com/docs/cli", found: [] },
+    { ...base, id: "vercel", label: "Vercel CLI", link: "https://vercel.com/docs/cli", latest: true, found: [] },
   ];
 }
 
@@ -119,6 +122,15 @@ export async function clisMock(cmd: string, args?: Record<string, unknown>): Pro
         refreshError: null,
       };
       return c;
+    }
+    case "get_cli_latest": {
+      const id = String(args?.id);
+      const known: Record<string, string> = { aws: "2.44.6", gcloud: "596.0.1" };
+      const fresh: Record<string, string> = args?.refresh ? { eas: "28.5.0" } : {};
+      const version = { ...known, ...fresh }[id] ?? null;
+      if (args?.refresh) await wait(500);
+      const v: CliLatest = { id, version, fetchedAt: version ? "2026-12-21T09:00:00" : null, refreshError: null };
+      return v;
     }
     case "plan_cli_remove":
       return {

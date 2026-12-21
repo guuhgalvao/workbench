@@ -25,6 +25,28 @@ pub struct Cli {
     /// The account connected to it (only the identity is shown).
     #[serde(default)]
     pub account: Option<Account>,
+    /// Where the newest version of a CLI only detected is read, on request
+    /// (the official source of the vendor).
+    #[serde(default)]
+    pub latest: Option<Latest>,
+}
+
+/// The newest version of a CLI only detected (each URL is checked against
+/// `ORIGINS`).
+#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
+#[serde(tag = "kind", rename_all = "camelCase", deny_unknown_fields)]
+pub enum Latest {
+    /// The newest tag of a GitHub repository in a major line (`aws/aws-cli`,
+    /// the tags `2.*`).
+    #[serde(rename_all = "camelCase")]
+    GithubTags { repo: String, major: u32 },
+    /// The latest release of a GitHub repository (`azure-cli-2.94.1`).
+    #[serde(rename_all = "camelCase")]
+    GithubRelease { repo: String, tag_prefix: String },
+    /// A field of a JSON document (`/version`): the `latest` of a package on
+    /// the npm registry, the components file of the Google Cloud CLI.
+    #[serde(rename_all = "camelCase")]
+    Json { url: String, pointer: String },
 }
 
 impl Cli {

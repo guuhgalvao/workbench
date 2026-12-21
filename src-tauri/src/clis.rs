@@ -10,7 +10,7 @@ use serde::Serialize;
 use tauri::{AppHandle, Emitter, State};
 use workbench_core::appsettings::features::Area;
 use workbench_core::clis::{
-    self, AccountView, Catalog, Cli, Found, Installed, RemovePlan, detect::DetectEnv,
+    self, AccountView, Catalog, Cli, Found, Installed, LatestView, RemovePlan, detect::DetectEnv,
 };
 use workbench_core::install::download::{DirFetcher, HttpFetcher, RecycleBin};
 use workbench_core::integration;
@@ -56,6 +56,8 @@ pub struct CliView {
     /// It has an account to read, and reading it asks a server.
     pub account: bool,
     pub account_network: bool,
+    /// The newest version of one only detected can be looked for.
+    pub latest: bool,
 }
 
 /// Every CLI: what Workbench installed and the copies on the PC. The version
@@ -99,6 +101,7 @@ pub async fn get_clis(state: State<'_, AppState>) -> Result<Vec<CliView>, String
                     found: clis::detect(&de, c),
                     account: c.account.is_some(),
                     account_network: c.account.as_ref().is_some_and(|a| a.network),
+                    latest: c.latest.is_some(),
                 }
             })
             .collect()
@@ -161,6 +164,37 @@ pub async fn get_cli_catalog(
                 dir: PathBuf::new(),
             };
             clis::catalog::load(&layout, c, &none, Refresh::Never).map_err(err)
+        }
+    })
+    .await
+    .map_err(err)?
+}
+
+/// The newest version of a CLI only detected: the cache, or the official
+/// source of the vendor with `refresh` (the person asked).
+#[tauri::command]
+pub async fn get_cli_latest(
+    state: State<'_, AppState>,
+    id: String,
+    refresh: bool,
+) -> Result<LatestView, String> {
+    let c = find(&id)?;
+    let layout = state.layout.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        if refresh {
+            let fetcher = HttpFetcher::new().map_err(err)?;
+            clis::latest::load(
+                &layout,
+                c,
+                &fetcher,
+                Refresh::IfOlder(Duration::from_secs(60)),
+            )
+            .map_err(err)
+        } else {
+            let none = DirFetcher {
+                dir: PathBuf::new(),
+            };
+            clis::latest::load(&layout, c, &none, Refresh::Never).map_err(err)
         }
     })
     .await

@@ -6,7 +6,7 @@ use std::process::ExitCode;
 
 use clap::Subcommand;
 use workbench_core::clis::{self, Cli, account::AccountState, detect::DetectEnv};
-use workbench_core::install::download::Tools;
+use workbench_core::install::download::{DirFetcher, Tools};
 use workbench_core::integration;
 use workbench_core::php::catalog::Refresh;
 use workbench_core::platform::env::EnvKey;
@@ -30,7 +30,8 @@ pub enum CliCommand {
         #[arg(long)]
         json: bool,
     },
-    /// The versions of a managed CLI.
+    /// The versions of a managed CLI, or the newest version of one only
+    /// detected (from the official source of the vendor).
     Available {
         id: String,
         #[arg(long)]
@@ -110,6 +111,43 @@ fn catalog(v: &VersionCtx<'_>, c: &Cli, refresh: bool) -> Result<clis::Catalog> 
     Ok(cat)
 }
 
+/// The newest version of a CLI only detected: the cache of 12 hours, or the
+/// network with `refresh`.
+fn newest(v: &VersionCtx<'_>, c: &Cli, refresh: bool, json: bool) -> Result<ExitCode> {
+    if c.latest.is_none() {
+        println!(
+            "{}: Workbench does not look for its newest version (it updates itself); {}",
+            c.label, c.link
+        );
+        return Ok(ExitCode::SUCCESS);
+    }
+    let r = if refresh {
+        Refresh::Always
+    } else {
+        Refresh::IfOlder(std::time::Duration::from_secs(12 * 3600))
+    };
+    let view = clis::latest::load(v.layout, c, v.fetcher.as_ref(), r)?;
+    if json {
+        print_json(&view);
+        return Ok(ExitCode::SUCCESS);
+    }
+    if let Some(e) = &view.refresh_error {
+        eprintln!(
+            "warning: could not look for it again ({e}); using the answer from {}",
+            view.fetched_at.as_deref().unwrap_or("?")
+        );
+    }
+    match &view.version {
+        Some(n) => println!(
+            "{}: the newest is {n} (looked for at {})",
+            c.label,
+            view.fetched_at.as_deref().unwrap_or("?")
+        ),
+        None => println!("{}: the newest version is not known", c.label),
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
 /// The progress of the install of `c`.
 fn progress_of(c: &Cli) -> CliProgress {
     let exe = c.managed.as_ref().map_or("", |m| m.exe.as_str());
@@ -137,6 +175,20 @@ struct Row<'a> {
     managed: bool,
     installed: Option<String>,
     found: Vec<clis::Found>,
+    /// The newest version of one only detected, from the cache (never the
+    /// network here).
+    newest: Option<String>,
+}
+
+/// The newest version of `c` in the cache, without going to the network.
+fn cached_newest(ctx: &Ctx, c: &Cli) -> Option<String> {
+    c.latest.as_ref()?;
+    let none = DirFetcher {
+        dir: std::path::PathBuf::new(),
+    };
+    clis::latest::load(&ctx.layout, c, &none, Refresh::Never)
+        .ok()?
+        .version
 }
 
 fn list(ctx: &Ctx, run: bool, json: bool) -> Result<ExitCode> {
@@ -156,6 +208,7 @@ fn list(ctx: &Ctx, run: bool, json: bool) -> Result<ExitCode> {
             managed: c.managed.is_some(),
             installed: clis::current(&ctx.layout, c).map(|i| i.version.to_string()),
             found: clis::detect(&de, c),
+            newest: cached_newest(ctx, c),
         })
         .collect();
     if json {
@@ -168,7 +221,12 @@ fn list(ctx: &Ctx, run: bool, json: bool) -> Result<ExitCode> {
             (None, true) => "not installed by Workbench".into(),
             (None, false) => "detected only".into(),
         };
-        println!("{} ({}): {ours}", r.label, r.id);
+        let newest = r
+            .newest
+            .as_ref()
+            .map(|v| format!("; the newest is {v}"))
+            .unwrap_or_default();
+        println!("{} ({}): {ours}{newest}", r.label, r.id);
         if r.found.is_empty() {
             println!("  not found; {}", r.link);
         }
@@ -366,6 +424,9 @@ pub fn cli_command(ctx: &Ctx, cmd: &CliCommand) -> Result<ExitCode> {
         ctx.trash_dir.as_deref(),
     )?;
     match cmd {
+        CliCommand::Available { id, refresh, json } if find(id)?.managed.is_none() => {
+            newest(&v, find(id)?, *refresh, *json)
+        }
         CliCommand::Available { id, refresh, json } => {
             let cat = catalog(&v, find(id)?, *refresh)?;
             if *json {

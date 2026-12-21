@@ -27,6 +27,8 @@ export type CliView = {
   found: CliFound[];
   account: boolean;
   accountNetwork: boolean;
+  /** The newest version of one only detected can be looked for. */
+  latest: boolean;
 };
 
 export type AccountState = "signed-in" | "signed-out" | "not-asked" | "none" | "failed";
@@ -40,11 +42,15 @@ export type CliCatalog = {
   refreshError: string | null;
 };
 
+/** The newest version of one only detected; `version` null: never looked for. */
+export type CliLatest = { id: string; version: string | null; fetchedAt: string | null; refreshError: string | null };
+
 export type CliRemovePlan = { id: string; installed: CliInstalled; link: string; packages: string[] };
 
 export const getClis = () => call<CliView[]>("get_clis");
 export const getCliAccount = (id: string, network: boolean) => call<AccountView>("get_cli_account", { id, network });
 export const getCliCatalog = (id: string, refresh: boolean) => call<CliCatalog>("get_cli_catalog", { id, refresh });
+export const getCliLatest = (id: string, refresh: boolean) => call<CliLatest>("get_cli_latest", { id, refresh });
 export const installCli = (id: string, version: string | null) => call<Job>("install_cli", { id, version });
 export const updateCli = (id: string) => call<Job | null>("update_cli", { id });
 export const planCliRemove = (id: string) => call<CliRemovePlan>("plan_cli_remove", { id });

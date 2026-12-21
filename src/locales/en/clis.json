@@ -43,6 +43,16 @@
     "title": "Found on this PC",
     "empty": "No known CLI on this PC."
   },
+  "latest": {
+    "title": "Newest version",
+    "never": "Not looked for yet. Workbench asks the official source only when you ask.",
+    "newest": "{{version}} (looked for on {{when}})",
+    "checking": "Looking…",
+    "check": "Look now",
+    "failed": "Could not ask the official source.",
+    "stale": "The last check failed: this is the answer before it.",
+    "available": "{{version}} is available"
+  },
   "remove": {
     "title": "Remove {{name}}?",
     "text": "The version goes to the Recycle Bin, with the current junction. The settings and accounts of the CLI stay where it keeps them.",
