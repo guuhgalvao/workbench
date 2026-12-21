@@ -2,7 +2,8 @@
 //! each) and the ones it only detects. The core reads them
 //! (`workbench_core::clis`); here they are listed, queued and removed.
 
-use std::path::PathBuf;
+use std::os::windows::process::CommandExt;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
 
@@ -333,6 +334,14 @@ pub fn open_cli_link(id: String) -> Result<(), String> {
         })
 }
 
+/// The argument of `explorer.exe` that selects a file. Explorer reads it
+/// itself, not by the C rules: the whole argument in quotes (what `arg` does
+/// with a space, as in `Program Files` or a user folder) is not understood,
+/// and Explorer opens Documents. A Windows path never has a `"`.
+fn select_arg(p: &Path) -> String {
+    format!("/select,\"{}\"", p.display())
+}
+
 /// Opens the folder of a copy found (Explorer, with it selected).
 #[tauri::command]
 pub fn open_cli_folder(state: State<'_, AppState>, id: String, path: String) -> Result<(), String> {
@@ -351,7 +360,7 @@ pub fn open_cli_folder(state: State<'_, AppState>, id: String, path: String) -> 
         return Err(tr!(i18n::t().errors.missing, path = path));
     }
     Command::new("explorer.exe")
-        .arg(format!("/select,{}", p.display()))
+        .raw_arg(select_arg(&p))
         .spawn()
         .map(|_| ())
         .map_err(|e| {
@@ -361,4 +370,18 @@ pub fn open_cli_folder(state: State<'_, AppState>, id: String, path: String) -> 
                 error = e
             )
         })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_select_argument_quotes_only_the_path() {
+        let p = Path::new(r"C:\Program Files\GitHub CLI\gh.exe");
+        assert_eq!(
+            select_arg(p),
+            r#"/select,"C:\Program Files\GitHub CLI\gh.exe""#
+        );
+    }
 }
