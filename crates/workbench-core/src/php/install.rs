@@ -505,6 +505,11 @@ pub fn install(ins: &Installer<'_>, plan: &InstallPlan) -> Result<InstallOutcome
         if final_problem.is_none() {
             crate::tools::packages::delete_file(layout, &fetched.path);
         }
+        // Phase 25: a PHP just installed turns its area on.
+        let _ = crate::appsettings::features::enable_on_install(
+            layout,
+            crate::appsettings::features::Area::Php,
+        );
         tools.progress.report(Stage::Done);
         Ok(InstallOutcome {
             name: r.name.clone(),

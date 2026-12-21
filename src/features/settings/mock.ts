@@ -3,6 +3,7 @@
 import { version as appVersion } from "../../../package.json";
 import { root, UNHANDLED } from "../../lib/mock";
 import type { Autostart } from "./api";
+import { FEATURES, type FeatureView } from "../../lib/features";
 
 let autostart: Autostart = {
   state: "off",
@@ -14,8 +15,26 @@ let hookInstalled = false;
 const profile = "C:\\Users\\x\\Documents\\WindowsPowerShell\\Microsoft.PowerShell_profile.ps1";
 const hookScript = `${root}\\etc\\shell\\hook.ps1`;
 
+// Phase 25: Java and Share off; MySQL running and the Web with sites.
+let features: FeatureView[] = FEATURES.map((area) => ({
+  area,
+  on: area !== "java" && area !== "share",
+  installed: area !== "share",
+  blockers:
+    area === "mysql"
+      ? [{ kind: "running", service: "mysql" }]
+      : area === "web" || area === "php"
+        ? [{ kind: "sites", count: 3 }]
+        : [],
+}));
+
 export async function settingsMock(cmd: string, args?: Record<string, unknown>): Promise<unknown> {
   switch (cmd) {
+    case "get_features":
+      return features;
+    case "set_feature":
+      features = features.map((f) => (f.area === args?.area ? { ...f, on: !!args?.on } : f));
+      return features;
     case "get_root":
       return { root, integrated: root, status: { state: "same" } };
     case "get_autostart":

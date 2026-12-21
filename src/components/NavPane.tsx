@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useT, type T } from "../lib/i18n";
 import { useRoot } from "../lib/root";
+import { PagesOn, useFeatures, usePagesOn } from "../lib/features";
 import {
-  childrenOf,
+  childrenOf as allChildrenOf,
   descriptionKey,
   FOLDING,
   keywordsKey,
@@ -22,6 +23,13 @@ import { AppIcon } from "./icons/AppIcon";
 export { PAGES, type Page } from "../lib/pages";
 
 const SYSTEM = { id: "system" as const, title: "common.groups.system" as const };
+
+/** The subpages the pane lists: the ones of an area that is off are left out
+ *  (phase 25). */
+function useChildren() {
+  const on = usePagesOn();
+  return (id: Page) => allChildrenOf(id).filter((c) => on(c.id));
+}
 
 function NavItem({
   item,
@@ -116,6 +124,7 @@ function NavGroup({
   doctorErrors: number;
   first?: boolean;
 }) {
+  const childrenOf = useChildren();
   if (items.length === 0) return null;
   return (
     <div className="flex flex-col gap-1" role="group" aria-label={title}>
@@ -159,6 +168,7 @@ function NavBranch({
   flat?: boolean;
 }) {
   const t = useT();
+  const childrenOf = useChildren();
   const kids = childrenOf(item.id);
   const within = item.id === current || kids.some((k) => k.id === current);
   const [open, setOpen] = useState(within);
@@ -258,6 +268,7 @@ function FoldingGroup({
   onSelect: (p: Page) => void;
 }) {
   const t = useT();
+  const childrenOf = useChildren();
   const header = useRef<HTMLButtonElement>(null);
   const flyout = useRef<HTMLDivElement>(null);
   const [fly, setFly] = useState<{ top: number; left: number } | null>(null);
@@ -403,12 +414,13 @@ const fold = (s: string) =>
 
 /** The pages (title, description) and their sections that match every word
  *  of the query; titles first. */
-function search(t: T, query: string): Hit[] {
+function search(t: T, query: string, on: (p: Page) => boolean): Hit[] {
   const words = fold(query).split(/\s+/).filter(Boolean);
   if (words.length === 0) return [];
   const all = (text: string) => words.every((w) => fold(text).includes(w));
   const hits: Hit[] = [];
   for (const p of PAGE_LIST) {
+    if (!on(p.id)) continue;
     const title = t(titleKey(p.id));
     if (all(title)) hits.push({ page: p.id, score: fold(title).startsWith(words[0]) ? 0 : 1 });
     else if (all(t(descriptionKey(p.id)))) hits.push({ page: p.id, score: 3 });
@@ -424,7 +436,8 @@ function Search({ onOpen }: { onOpen: (p: Page, section?: string) => void }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const input = useRef<HTMLInputElement>(null);
-  const hits = useMemo(() => search(t, query), [t, query]);
+  const on = usePagesOn();
+  const hits = useMemo(() => search(t, query, on), [t, query, on]);
 
   // Ctrl+F or Ctrl+E puts the focus here, as in Windows Settings.
   useEffect(() => {
@@ -546,7 +559,9 @@ export function NavPane({
   // The page marked in the pane: the page itself, or, for a hidden one
   // (Novo projeto), the page above it.
   const current = PAGE[page].hidden ? navPageOf(page) : page;
-  const of = (g: Group) => PAGE_LIST.filter((p) => !p.parent && p.group === g);
+  // Phase 25: the pages of the areas that are off are not listed.
+  const features = useFeatures();
+  const of = (g: Group) => PAGE_LIST.filter((p) => !p.parent && p.group === g && features.pageOn(p.id));
   // Only the group of the current page is open at first; going to a page
   // of a folded group opens it. Kept while the window is open.
   const [open, setOpen] = useState<Set<Group>>(() => new Set([PAGE[current].group]));
@@ -561,7 +576,8 @@ export function NavPane({
       return next;
     });
   return (
-    <nav className="nav scroll flex w-[280px] shrink-0 flex-col py-2" aria-label={t("common.nav.label")}>
+    <PagesOn.Provider value={features.pageOn}>
+      <nav className="nav scroll flex w-[280px] shrink-0 flex-col py-2" aria-label={t("common.nav.label")}>
       <div className="flex items-center gap-3 px-4 pt-3 pb-3">
         <img src="/mark.svg" alt="" className="size-6 shrink-0" />
         <div className="nav-label min-w-0">
@@ -575,7 +591,7 @@ export function NavPane({
       <Search onOpen={onOpen} />
       <div className="flex flex-col gap-1">
         <NavGroup items={of("top")} current={current} onSelect={onSelect} doctorErrors={doctorErrors} />
-        {FOLDING.map((g) => (
+        {FOLDING.filter((g) => of(g.id).length > 0).map((g) => (
           <FoldingGroup
             key={g.id}
             group={g}
@@ -598,6 +614,7 @@ export function NavPane({
         doctorErrors={doctorErrors}
         first
       />
-    </nav>
+      </nav>
+    </PagesOn.Provider>
   );
 }

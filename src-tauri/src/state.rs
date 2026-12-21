@@ -7,6 +7,10 @@ use std::time::Instant;
 
 use serde::Serialize;
 use tauri::tray::TrayIcon;
+use workbench_core::appsettings::{
+    self,
+    features::{self, Areas},
+};
 use workbench_core::integration::{self, IntegratePlan, Status};
 use workbench_core::php::discovery;
 use workbench_core::php::extensions::IniEdit;
@@ -134,6 +138,19 @@ pub struct AppState {
 }
 
 impl AppState {
+    /// The areas in use (phase 25). The first time a configured root is read
+    /// (it has `data\settings.json`; the assistant counts on it to know a
+    /// new root), the map is written from what is installed.
+    pub fn areas(&self) -> Areas {
+        let Ok(mut s) = appsettings::load(&self.layout) else {
+            return Areas::all();
+        };
+        if self.layout.settings_path().is_file() && features::settle(&self.layout, &mut s) {
+            let _ = appsettings::save(&self.layout, &s);
+        }
+        Areas::from_settings(&s)
+    }
+
     /// Real keys and `C:\workbench`, unless the hidden test flags are given:
     /// `--root <folder>`, `--user-env-key`, `--system-env-key` and
     /// `--run-key`, the keys only under `HKCU\Software\WorkbenchTest\`.
@@ -401,8 +418,34 @@ pub fn tool_snapshot(layout: &Layout, t: Tool) -> Result<ToolSnapshot> {
     })
 }
 
+/// A tool of an area that is off (phase 25): not scanned, shown as not
+/// installed.
+fn tool_off(layout: &Layout, t: Tool) -> ToolSnapshot {
+    ToolSnapshot {
+        active: None,
+        active_problem: None,
+        versions: Vec::new(),
+        link: t.current_link(layout).display().to_string(),
+        dir: t.dir(layout).display().to_string(),
+    }
+}
+
 pub fn snapshot(state: &AppState) -> Result<Snapshot> {
-    let found = discovery::discover(&state.layout)?;
+    let areas = state.areas();
+    let layout = &state.layout;
+    let tool = |t: Tool| -> Result<ToolSnapshot> {
+        if areas.tool_on(t) {
+            tool_snapshot(layout, t)
+        } else {
+            Ok(tool_off(layout, t))
+        }
+    };
+    let php_on = areas.is_on(features::Area::Php);
+    let found = if php_on {
+        discovery::discover(&state.layout)?
+    } else {
+        discovery::Discovery::default()
+    };
     let active = php::active(&state.layout, &found)?;
     let (active_name, active_version, problem) = match &active {
         Active::Build { install } => (
@@ -410,6 +453,7 @@ pub fn snapshot(state: &AppState) -> Result<Snapshot> {
             Some(install.build.version.to_string()),
             None,
         ),
+        Active::Unknown { .. } if !php_on => (None, None, None),
         Active::Unknown { link } => (None, None, Some(describe(link))),
     };
     let builds = found
@@ -428,29 +472,37 @@ pub fn snapshot(state: &AppState) -> Result<Snapshot> {
         active_problem: problem,
         builds,
         integration: integration::status(&state.layout, &state.user)?,
-        node: tool_snapshot(&state.layout, Tool::Node)?,
-        pnpm: tool_snapshot(&state.layout, Tool::Pnpm)?,
-        yarn: tool_snapshot(&state.layout, Tool::Yarn)?,
-        bun: tool_snapshot(&state.layout, Tool::Bun)?,
-        deno: tool_snapshot(&state.layout, Tool::Deno)?,
-        python: tool_snapshot(&state.layout, Tool::Python)?,
-        uv: tool_snapshot(&state.layout, Tool::Uv)?,
-        java: tool_snapshot(&state.layout, Tool::Java)?,
-        sqlite: tool_snapshot(&state.layout, Tool::Sqlite)?,
-        mysql: tool_snapshot(&state.layout, Tool::Mysql)?,
-        mailpit: tool_snapshot(&state.layout, Tool::Mailpit)?,
-        nginx: tool_snapshot(&state.layout, Tool::Nginx)?,
-        postgresql: tool_snapshot(&state.layout, Tool::Postgres)?,
-        cloudflared: tool_snapshot(&state.layout, Tool::Cloudflared)?,
-        composer: tool_snapshot(&state.layout, Tool::Composer)?,
-        git: tool_snapshot(&state.layout, Tool::Git)?,
-        sites: crate::web::tray_sites(state),
+        node: tool(Tool::Node)?,
+        pnpm: tool(Tool::Pnpm)?,
+        yarn: tool(Tool::Yarn)?,
+        bun: tool(Tool::Bun)?,
+        deno: tool(Tool::Deno)?,
+        python: tool(Tool::Python)?,
+        uv: tool(Tool::Uv)?,
+        java: tool(Tool::Java)?,
+        sqlite: tool(Tool::Sqlite)?,
+        mysql: tool(Tool::Mysql)?,
+        mailpit: tool(Tool::Mailpit)?,
+        nginx: tool(Tool::Nginx)?,
+        postgresql: tool(Tool::Postgres)?,
+        cloudflared: tool(Tool::Cloudflared)?,
+        composer: tool(Tool::Composer)?,
+        git: tool(Tool::Git)?,
+        sites: if areas.is_on(features::Area::Web) {
+            crate::web::tray_sites(state)
+        } else {
+            Vec::new()
+        },
         services: state
             .supervisor
             .get()
             .map(|s| s.status())
             .unwrap_or_default(),
-        windows: workbench_core::services::windows_postgres(),
+        windows: if areas.is_on(features::Area::Postgresql) {
+            workbench_core::services::windows_postgres()
+        } else {
+            Vec::new()
+        },
     })
 }
 

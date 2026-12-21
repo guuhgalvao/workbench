@@ -56,7 +56,8 @@ pub async fn doctor(state: State<'_, AppState>) -> Result<Vec<CheckStatus>, Stri
     let vc = vcredist::installed_x64().map_err(err)?;
     let git_global = state.git_env().ok().map(|e| e.global);
     let host = doctor::host_for(&state.layout, state.run.clone());
-    Ok(doctor::report_with(
+    let areas = state.areas();
+    Ok(doctor::report_for(
         &DoctorEnv {
             layout: &state.layout,
             user: state.user.clone(),
@@ -66,6 +67,7 @@ pub async fn doctor(state: State<'_, AppState>) -> Result<Vec<CheckStatus>, Stri
             git_global: git_global.as_deref(),
         },
         host.as_ref(),
+        &areas,
     ))
 }
 
@@ -77,8 +79,9 @@ pub async fn get_conflicts(state: State<'_, AppState>) -> Result<Vec<Finding>, S
     let user = state.user.clone();
     let system = state.system.clone();
     let host = doctor::host_for(&layout, state.run.clone());
+    let areas = state.areas();
     crate::services::blocking(move || {
-        Ok(doctor::scan(
+        Ok(doctor::scan_for(
             &DoctorEnv {
                 layout: &layout,
                 user,
@@ -88,6 +91,7 @@ pub async fn get_conflicts(state: State<'_, AppState>) -> Result<Vec<Finding>, S
                 git_global: None,
             },
             host.as_ref(),
+            &areas,
         ))
     })
     .await

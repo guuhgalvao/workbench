@@ -280,7 +280,8 @@
     "unknownFile": "arquivo desconhecido",
     "noCacert": "não há etc\\ssl\\cacert.pem para começar o bundle",
     "pinChanged": "o .workbench.json mudou: abra o diálogo de novo",
-    "profileChanged": "o perfil do PowerShell mudou: abra o diálogo de novo"
+    "profileChanged": "o perfil do PowerShell mudou: abra o diálogo de novo",
+    "featureBlocked": "a área {{area}} não pode ser desligada agora"
   },
   "jobs": {
     "busyCleanup": "a Limpeza já está trabalhando nisso",

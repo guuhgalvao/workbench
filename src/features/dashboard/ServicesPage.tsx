@@ -43,6 +43,7 @@ import {
 } from "./cards";
 import { CARD_ICON, CustomizeDialog } from "./Customize";
 import { type CardId, LEFT, RIGHT } from "./layout";
+import { useFeatures } from "../../lib/features";
 
 type Open = (page: Page) => void;
 
@@ -208,9 +209,12 @@ export function ServicesPage({ onOpen }: { onOpen: Open }) {
   const anyActive = !!v?.services.some((s) => s.state !== "stopped" && s.state !== "failed");
   const queued = jobs.some((j) => j.status === "queued" || j.status === "running");
   const hasWindows = windowsList(v?.windows).length > 0;
+  const features = useFeatures();
   const hasConflicts = !!conflicts.data?.some((f) => f.severity !== "info");
   const visible = (id: CardId) =>
     !hidden.has(id) &&
+    // Phase 25: the cards of the Web leave with it.
+    ((id !== "sites" && id !== "dns") || features.on("web")) &&
     (id !== "downloads" || queued) &&
     (id !== "windows" || hasWindows) &&
     (id !== "conflicts" || hasConflicts);
