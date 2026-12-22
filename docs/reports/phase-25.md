@@ -116,4 +116,14 @@ As telas também demoram um pouco às vezes, ao abrir uma página pela primeira 
 
 ## 9. Limpeza de fim de fase
 
-*(pendente)*
+Em 22/12/2026, com o ok do mantenedor item por item:
+- **O `target\`** (16 GB) saiu por `cargo clean`, depois do merge deste relatório.
+- **Uma cópia de trabalho** (`git worktree`), feita pelo agente para conferir o PR do Dependabot, ficava em `apps` e aparecia na tela Projetos. Foi para a Lixeira, seguida de `git worktree prune`.
+- **Os branches:** os dos PRs #19 a #28 saíram depois de cada merge. O deste relatório sai depois do merge dele.
+- **Nenhum arquivo órfão** nem sobra fora do `.gitignore`.
+
+**O que ficou:** o branch `dependabot/cargo/windows-0.101.0` (PR #2, aberto, do Dependabot). O mantenedor decidiu deixá-lo para depois da 0.25.0. Os motivos:
+- o CI dele falha, porque a 0.101 tirou o `HRESULT::from_win32`. São duas linhas no `platform::winproc`, e com a correção o clippy da workspace passa;
+- a 0.101 traz dois crates novos da mesma família, o `windows-reference` e o `windows-time`, que pedem a aprovação do mantenedor;
+- o Tauri, o wry e o `trash` continuam na 0.62, e o build passaria a compilar as duas versões;
+- a troca passa por todas as chamadas ao Windows e precisaria de uma pré-release testada.
