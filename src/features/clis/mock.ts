@@ -163,8 +163,20 @@ export async function clisMock(cmd: string, args?: Record<string, unknown>): Pro
         link: `${root}\\bin\\gh\\current`,
         packages: [],
       };
+    case "plan_cli_unpath": {
+      // The gh of the MSI is in the system PATH; any other copy is refused
+      // as a shared folder (the kubectl of Docker Desktop).
+      const path = String(args?.path ?? "");
+      const folder = path.replace(/\\[^\\]+$/, "");
+      const user = { current: { raw: "" }, new: { raw: "" }, removed: [] };
+      return path.includes("GitHub CLI")
+        ? { id: args?.id, copy: path, folder, user, system: [`${folder}\\`], others: [], refusal: null }
+        : { id: args?.id, copy: path, folder, user, system: [], others: ["docker.exe", "docker-compose.exe"], refusal: "shared" };
+    }
     case "install_cli":
     case "update_cli":
+    case "apply_cli_unpath":
+    case "open_apps_settings":
     case "apply_cli_remove":
     case "open_cli_link":
     case "open_cli_folder":

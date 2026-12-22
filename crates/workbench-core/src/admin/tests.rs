@@ -619,3 +619,107 @@ fn a_signed_build_asks_only_with_its_own_publisher() {
     // An unsigned build has no publisher to ask for.
     assert!(check_publisher(false, None, exe).is_ok());
 }
+
+/// `cli-system` (phase 25): only the entries given, each one a folder with a
+/// program of that CLI and nothing else, with the CLI of Workbench installed
+/// and in the user PATH; the backup and the undo.
+#[test]
+fn cli_system_takes_out_only_a_folder_of_that_cli() {
+    let t = TestDir::new("admin-cli-system");
+    let l = a_root(&t);
+    let k = TestKey::new("admin-cli-system");
+    let msi = t.path.join("GitHub CLI");
+    let docker = t.path.join("Docker");
+    for (d, names) in [
+        (&msi, &["gh.exe"][..]),
+        (&docker, &["gh.exe", "docker.exe"][..]),
+    ] {
+        fs::create_dir_all(d).unwrap();
+        for n in names {
+            fs::write(d.join(n), "a program").unwrap();
+        }
+    }
+    let before = format!(
+        r"C:\Windows\System32;{}\;{}",
+        msi.display(),
+        docker.display()
+    );
+    k.set_system_path(&before, ValueKind::ExpandSz);
+    let script = script("cli-system").unwrap().text;
+    let ours = l.root.join(r"bin\gh\current\bin").display().to_string();
+    let run_with = |entry: &str, user_path: &str, apply: bool| {
+        let mut p = json!({
+            "Root": l.root.display().to_string(),
+            "TestKey": format!(r"{}\SystemEnvironment", k.base),
+            "Cli": "gh",
+            "Entry": [entry],
+            "UserEnvJson": json!({ "Path": user_path }).to_string(),
+        });
+        if apply {
+            p["Apply"] = json!(true);
+        }
+        run_script(script, &p).unwrap()
+    };
+    let msi_entry = format!(r"{}\", msi.display());
+    let system = || env::read_path(&k.system()).unwrap();
+
+    // The values are checked before the script: a CLI only detected, none,
+    // and no entry.
+    let step = |cli: Option<&str>, entries: &[&str]| {
+        let mut s = Step::new(Action::CliSystem);
+        s.options.cli = cli.map(str::to_string);
+        s.options.entries = entries.iter().map(|e| e.to_string()).collect();
+        s.params(&l, true)
+    };
+    assert!(step(Some("aws"), &[&msi_entry]).is_err());
+    assert!(step(None, &[&msi_entry]).is_err());
+    assert!(step(Some("gh"), &[]).is_err());
+    assert!(step(Some("gh"), &["a;b"]).is_err());
+    assert_eq!(step(Some("gh"), &[&msi_entry]).unwrap()["Cli"], "gh");
+
+    // Without the gh of Workbench.
+    let r = run_with(&msi_entry, &ours, true);
+    assert_eq!(r.code, 2, "{}", r.output);
+    crate::testing::fake_cli_install(&l, "gh", "2.80.1");
+    // Not in the user PATH, a folder with another program, one not in the
+    // system PATH: nothing changes.
+    for (entry, user) in [
+        (msi_entry.as_str(), r"C:\elsewhere"),
+        (&docker.display().to_string(), ours.as_str()),
+        (r"C:\not-there", ours.as_str()),
+    ] {
+        let r = run_with(entry, user, true);
+        assert_eq!(r.code, 2, "{entry}: {}", r.output);
+    }
+    assert_eq!(system().raw, before);
+    // The simulation writes nothing.
+    let r = run_with(&msi_entry, &ours, false);
+    assert_eq!(r.code, 0, "{}", r.output);
+    assert_eq!(system().raw, before);
+    assert!(!l.data_dir().join("backup").exists());
+
+    let r = run_with(&msi_entry, &ours, true);
+    assert_eq!(r.code, 0, "{}", r.output);
+    let after = system();
+    assert_eq!(
+        after.raw,
+        format!(r"C:\Windows\System32;{}", docker.display())
+    );
+    assert_eq!(after.kind, ValueKind::ExpandSz);
+    assert!(msi.join("gh.exe").is_file(), "the program stays");
+    let backup = fs::read_dir(l.data_dir().join("backup"))
+        .unwrap()
+        .flatten()
+        .find(|e| e.file_name().to_string_lossy().ends_with("-cli-system"))
+        .expect("the backup")
+        .path();
+    let undo = json!({
+        "Root": l.root.display().to_string(),
+        "TestKey": format!(r"{}\SystemEnvironment", k.base),
+        "Undo": backup.display().to_string(),
+        "Apply": true,
+    });
+    let r = run_script(script, &undo).unwrap();
+    assert_eq!(r.code, 0, "{}", r.output);
+    assert_eq!(system().raw, before);
+}

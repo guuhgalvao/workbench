@@ -72,6 +72,11 @@ pub const SCRIPTS: &[Script] = &[
         "windows-service-ADMIN.ps1",
         "phase22/windows-service-ADMIN.ps1"
     ),
+    embed!(
+        "cli-system",
+        "cli-system-ADMIN.ps1",
+        "phase25/cli-system-ADMIN.ps1"
+    ),
 ];
 
 /// Writes a script to `dir` (made when missing), with CRLF. Never replaces a

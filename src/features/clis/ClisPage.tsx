@@ -15,6 +15,8 @@ import { EmptyState } from "../../components/settings/EmptyState";
 import { LoadingState } from "../../components/settings/LoadingState";
 import { MoreMenu, type MenuItem } from "../../components/settings/MoreMenu";
 import { JobsGroup, useJobs } from "../../components/Downloads";
+import { AdminDialog } from "../doctor/AdminDialog";
+import type { AdminRequest } from "../doctor/api";
 import { Button } from "../../components/ui/button";
 import {
   Dialog,
@@ -27,15 +29,18 @@ import {
 } from "../../components/ui/dialog";
 import {
   applyCliRemove,
+  applyCliUnpath,
   getCliAccount,
   getCliCatalog,
   getCliLatest,
   getClis,
   getDocker,
   installCli,
+  openAppsSettings,
   openCliFolder,
   openCliLink,
   planCliRemove,
+  planCliUnpath,
   updateCli,
   type CliFound,
   type CliView,
@@ -135,7 +140,19 @@ function Account({ c }: { c: CliView }) {
 
 function Copies({ c }: { c: CliView }) {
   const t = useT();
+  const [unpath, setUnpath] = useState<CliFound | null>(null);
   if (c.found.length === 0) return <ExpanderRow description={t("clis.notFoundText")} />;
+  // Another copy of a managed CLI installed by Workbench can leave the PATH
+  // (its folder's entry); any copy not of Workbench, nor an npm global, is
+  // uninstalled in Windows (Workbench never uninstalls it).
+  const more = (f: CliFound): MenuItem[] => [
+    ...(c.managed && c.installed && f.onPath && (f.origin === "system" || f.origin === "user")
+      ? [{ label: t("clis.unpath.action"), glyph: G.dismiss, onSelect: () => setUnpath(f) }]
+      : []),
+    ...(f.origin !== "workbench" && f.origin !== "npm"
+      ? [{ label: t("clis.unpath.uninstall"), glyph: G.apps, onSelect: () => void openAppsSettings() }]
+      : []),
+  ];
   return (
     <>
       {c.found.map((f) => (
@@ -146,12 +163,117 @@ function Copies({ c }: { c: CliView }) {
           }`}
           description={<Mono>{f.path}</Mono>}
         >
-          <Button onClick={() => void openCliFolder(c.id, f.path)}>
-            <FluentIcon glyph={G.folder} />
-            {t("clis.openFolder")}
-          </Button>
+          <div className="flex items-center gap-1">
+            <Button onClick={() => void openCliFolder(c.id, f.path)}>
+              <FluentIcon glyph={G.folder} />
+              {t("clis.openFolder")}
+            </Button>
+            {/* The same column on every row, with or without the menu. */}
+            {more(f).length > 0 ? <MoreMenu items={more(f)} /> : <span aria-hidden className="size-8 shrink-0" />}
+          </div>
         </ExpanderRow>
       ))}
+      <UnpathDialog c={c} copy={unpath} onClose={() => setUnpath(null)} />
+    </>
+  );
+}
+
+/** Another copy out of the PATH: the user PATH here, the system PATH by the
+ *  elevated `cli-system` action. A refused plan says why. */
+function UnpathDialog({ c, copy, onClose }: { c: CliView; copy: CliFound | null; onClose: () => void }) {
+  const t = useT();
+  const qc = useQueryClient();
+  const [admin, setAdmin] = useState<AdminRequest | null>(null);
+  const plan = useQuery({
+    queryKey: ["cli-unpath", c.id, copy?.path],
+    queryFn: () => planCliUnpath(c.id, copy!.path),
+    enabled: !!copy,
+    staleTime: 0,
+  });
+  const p = plan.data;
+  const done = () => {
+    void qc.invalidateQueries({ queryKey: ["clis"] });
+    void qc.invalidateQueries({ queryKey: ["cli-unpath"] });
+    void qc.invalidateQueries({ queryKey: ["conflicts"] });
+  };
+  const apply = useMutation({
+    mutationFn: () => applyCliUnpath(c.id, copy!.path, p!.user.current.raw),
+    onSuccess: () => {
+      done();
+      if (p!.system.length === 0) onClose();
+    },
+  });
+  const refusal = p?.refusal
+    ? t(`clis.unpath.refused.${p.refusal}`, { name: c.label, others: p.others.join(", ") })
+    : null;
+  return (
+    <>
+      <Dialog open={!!copy && !admin} onOpenChange={(o) => !o && !apply.isPending && onClose()}>
+        <DialogContent>
+          <DialogBody>
+            <DialogTitle>{t("clis.unpath.title", { name: c.label })}</DialogTitle>
+            <DialogDescription className="text-fg-2">{t("clis.unpath.text", { name: c.label })}</DialogDescription>
+            {copy && (
+              <p className="mt-3 text-body">
+                <Mono>{copy.path}</Mono>
+              </p>
+            )}
+            {plan.isPending && copy && <p className="mt-3 text-body text-fg-2">{t("clis.unpath.reading")}</p>}
+            {refusal && (
+              <div className="mt-3">
+                <InfoBar status="warning" title={t("clis.unpath.refused.title")} detail={refusal} />
+              </div>
+            )}
+            {p && !p.refusal && (
+              <ul className="mt-3 flex flex-col gap-2 text-body">
+                {p.user.removed.map((e) => (
+                  <li key={`u${e}`}>
+                    <div className="text-caption text-fg-2">{t("clis.unpath.user")}</div>
+                    <Mono>{e}</Mono>
+                  </li>
+                ))}
+                {p.system.map((e) => (
+                  <li key={`s${e}`}>
+                    <div className="text-caption text-fg-2">{t("clis.unpath.system")}</div>
+                    <Mono>{e}</Mono>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {(plan.error ?? apply.error) && (
+              <div className="mt-3">
+                <InfoBar status="error" title={t("clis.unpath.failed")} detail={String(plan.error ?? apply.error)} />
+              </div>
+            )}
+          </DialogBody>
+          <DialogFooter>
+            {p && !p.refusal && p.user.removed.length > 0 && (
+              <Button variant="accent" disabled={apply.isPending} onClick={() => apply.mutate()}>
+                {t("clis.unpath.userConfirm")}
+              </Button>
+            )}
+            {p && !p.refusal && p.system.length > 0 && (
+              <Button
+                variant={p.user.removed.length > 0 ? "standard" : "accent"}
+                onClick={() => setAdmin({ action: "cli-system", options: { cli: c.id, entries: p.system } })}
+              >
+                {t("clis.unpath.systemConfirm")}
+              </Button>
+            )}
+            <DialogClose asChild>
+              <Button>{t("common.actions.cancel")}</Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <AdminDialog
+        request={admin}
+        onClose={() => {
+          setAdmin(null);
+          done();
+          onClose();
+        }}
+      />
     </>
   );
 }

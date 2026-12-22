@@ -647,11 +647,11 @@
     },
     "cliShadowed": {
       "title": "Outra cópia de uma CLI vem antes da instalada pelo Workbench no PATH",
-      "hint": "Um terminal roda essa cópia, e não a do Workbench. Tire a pasta dela do PATH ou desinstale essa cópia."
+      "hint": "Um terminal roda essa cópia, e não a do Workbench. Na tela CLIs, use \"Tirar do PATH…\" nessa cópia, ou desinstale-a."
     },
     "cliOtherCopy": {
       "title": "Há outra cópia de uma CLI instalada pelo Workbench",
-      "hint": "A do Workbench vem antes no PATH, e um terminal roda a dela. Essa cópia fica como está."
+      "hint": "A do Workbench vem antes no PATH, e um terminal roda a dela. Essa cópia fica como está; na tela CLIs, \"Tirar do PATH…\" a tira do PATH."
     },
     "runtimeModified": {
       "title": "{{subject}}: o programa não é o que foi instalado",

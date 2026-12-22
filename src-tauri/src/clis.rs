@@ -334,6 +334,75 @@ pub fn open_cli_link(id: String) -> Result<(), String> {
         })
 }
 
+/// Plans taking another copy of a managed CLI out of the PATH (read-only).
+#[tauri::command]
+pub async fn plan_cli_unpath(
+    state: State<'_, AppState>,
+    id: String,
+    path: String,
+) -> Result<clis::UnpathPlan, String> {
+    let c = find(&id)?;
+    clis::unpath::plan(
+        &state.layout,
+        &state.user,
+        &state.system,
+        c,
+        &PathBuf::from(path),
+    )
+    .map_err(err)
+}
+
+/// Takes the copy out of the user PATH, with a backup, when the PATH is
+/// still the one the window showed (`expected`). The system PATH entries are
+/// the elevated `cli-system` action, asked by the window.
+#[tauri::command]
+pub async fn apply_cli_unpath(
+    state: State<'_, AppState>,
+    id: String,
+    path: String,
+    expected: String,
+) -> Result<(), String> {
+    let c = find(&id)?;
+    let plan = clis::unpath::plan(
+        &state.layout,
+        &state.user,
+        &state.system,
+        c,
+        &PathBuf::from(path),
+    )
+    .map_err(err)?;
+    if plan.user.current.raw != expected {
+        return Err(err(workbench_core::Error::PathChanged {
+            scope: workbench_core::platform::env::Scope::User,
+        }));
+    }
+    if clis::unpath::apply(&state.layout, &plan)
+        .map_err(err)?
+        .is_some()
+        && !state.user.is_test()
+    {
+        winapi::broadcast_environment_change().map_err(err)?;
+    }
+    Ok(())
+}
+
+/// Opens Settings > Apps of Windows, where a copy installed by another
+/// installer is uninstalled (Workbench never uninstalls it).
+#[tauri::command]
+pub fn open_apps_settings() -> Result<(), String> {
+    Command::new("explorer.exe")
+        .arg("ms-settings:appsfeatures")
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| {
+            tr!(
+                i18n::t().errors.open_failed,
+                what = &i18n::t().errors.explorer,
+                error = e
+            )
+        })
+}
+
 /// The argument of `explorer.exe` that selects a file. Explorer reads it
 /// itself, not by the C rules: the whole argument in quotes (what `arg` does
 /// with a space, as in `Program Files` or a user folder) is not understood,

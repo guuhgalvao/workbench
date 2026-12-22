@@ -75,5 +75,28 @@
   "privacy": {
     "title": "Only the identity of the account shows here.",
     "text": "Workbench never reads or shows a token, and the commands that ask a server run only when you ask."
+  },
+  "unpath": {
+    "action": "Take out of the PATH…",
+    "uninstall": "Uninstall in Windows",
+    "title": "Take out of the PATH: {{name}}",
+    "text": "Only the entry of this copy's folder leaves the PATH. The program stays where it is and nothing is uninstalled; afterwards, a new terminal runs the {{name}} of Workbench.",
+    "reading": "Reading the PATH…",
+    "user": "User PATH",
+    "system": "System PATH (needs administrator)",
+    "userConfirm": "Take out of the user PATH",
+    "systemConfirm": "Take out of the system PATH…",
+    "failed": "Could not take it out of the PATH",
+    "refused": {
+      "title": "This copy does not leave the PATH",
+      "notManaged": "Workbench only detects this CLI: without this copy, there would be none.",
+      "notInstalled": "Install the {{name}} of Workbench first.",
+      "notACopy": "This file is not a program of this CLI found on this PC.",
+      "ofWorkbench": "This is the copy of Workbench.",
+      "alias": "It is a folder of aliases (WindowsApps or WinGet), shared with other programs. Uninstall this copy in Windows.",
+      "npm": "It is a global package of npm, pnpm, Yarn or Bun. Uninstall it with its package manager.",
+      "notOnPath": "The folder of this copy is not in the PATH.",
+      "shared": "The folder also has {{others}}, which would leave the PATH with it. Uninstall this copy in Windows."
+    }
   }
 }

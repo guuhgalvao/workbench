@@ -31,6 +31,7 @@ pub enum Action {
     JavaSystem,
     PgService,
     WindowsService,
+    CliSystem,
 }
 
 impl Action {
@@ -46,6 +47,7 @@ impl Action {
         Action::JavaSystem,
         Action::PgService,
         Action::WindowsService,
+        Action::CliSystem,
     ];
 
     pub fn id(self) -> &'static str {
@@ -61,6 +63,7 @@ impl Action {
             Action::JavaSystem => "java-system",
             Action::PgService => "pg-service",
             Action::WindowsService => "windows-service",
+            Action::CliSystem => "cli-system",
         }
     }
 
@@ -77,7 +80,11 @@ impl Action {
     pub fn reads_user_env(self) -> bool {
         matches!(
             self,
-            Action::SystemPathPhp | Action::GitSystem | Action::YarnSystem | Action::JavaSystem
+            Action::SystemPathPhp
+                | Action::GitSystem
+                | Action::YarnSystem
+                | Action::JavaSystem
+                | Action::CliSystem
         )
     }
 }
@@ -95,7 +102,7 @@ pub struct Options {
     /// `hosts`: put the permissions of the file back.
     pub restore_acl: bool,
     /// `system-path-php`: the entries to remove (empty: the ones with a PHP or
-    /// a Composer outside the root).
+    /// a Composer outside the root). `cli-system`: the entries of one copy.
     pub entries: Vec<String>,
     /// `ssh-agent`: `Automatic` or `Manual`.
     pub start_type: Option<String>,
@@ -103,6 +110,8 @@ pub struct Options {
     pub keep_java_home: bool,
     /// `windows-service` and `pg-service`: the service.
     pub service: Option<String>,
+    /// `cli-system`: the id of a managed CLI (`gh`, `flyctl`, `kubectl`).
+    pub cli: Option<String>,
     /// The user environment, read by the app without elevation.
     pub user_env: BTreeMap<String, String>,
 }
@@ -221,6 +230,20 @@ impl Step {
                     p.insert(key.into(), json!(s));
                 } else if self.action == Action::WindowsService && self.undo.is_none() {
                     return Err(refuse("windows-service needs the name of the service"));
+                }
+            }
+            Action::CliSystem => {
+                if self.undo.is_none() {
+                    let id = o.cli.as_deref().unwrap_or_default();
+                    let cli = crate::clis::find(id)
+                        .filter(|c| c.managed.is_some())
+                        .ok_or_else(|| refuse(format!("'{id}' is not a CLI Workbench manages")))?;
+                    let bad = |e: &String| e.trim().is_empty() || e.len() > 2048 || e.contains(';');
+                    if o.entries.is_empty() || o.entries.len() > 16 || o.entries.iter().any(bad) {
+                        return Err(refuse("cli-system needs the PATH entries of one copy"));
+                    }
+                    p.insert("Cli".into(), json!(cli.id));
+                    p.insert("Entry".into(), json!(o.entries));
                 }
             }
             Action::Vcredist => return Err(refuse("the VC++ installer is not a script")),

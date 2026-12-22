@@ -79,7 +79,7 @@ pub fn expand(raw: &str, vars: &BTreeMap<String, String>) -> Option<String> {
 }
 
 /// The variables to expand the PATH with: the user ones, then the process.
-fn variables(user: &EnvKey) -> BTreeMap<String, String> {
+pub(super) fn variables(user: &EnvKey) -> BTreeMap<String, String> {
     let mut vars: BTreeMap<String, String> = std::env::vars()
         .map(|(k, v)| (k.to_uppercase(), v))
         .collect();
@@ -141,7 +141,7 @@ fn npm_folders(layout: &Layout) -> Vec<PathBuf> {
     out
 }
 
-fn origin_of(layout: &Layout, cli: &Cli, folder: &Path, from_system: bool) -> Origin {
+pub(super) fn origin_of(layout: &Layout, cli: &Cli, folder: &Path, from_system: bool) -> Origin {
     let f = folder.to_string_lossy().to_lowercase();
     let npm_dirs = npm_folders(layout);
     if npm_dirs.iter().any(|d| pathvar::is_within(&f, d))

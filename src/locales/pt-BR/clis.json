@@ -75,5 +75,28 @@
   "privacy": {
     "title": "Só a identidade da conta aparece aqui.",
     "text": "O Workbench nunca lê nem mostra um token, e os comandos que consultam um servidor só rodam quando você pede."
+  },
+  "unpath": {
+    "action": "Tirar do PATH…",
+    "uninstall": "Desinstalar pelo Windows",
+    "title": "Tirar do PATH: {{name}}",
+    "text": "Só a entrada da pasta desta cópia sai do PATH. O programa fica onde está e nada é desinstalado; depois, um terminal novo roda o {{name}} do Workbench.",
+    "reading": "Lendo o PATH…",
+    "user": "PATH do usuário",
+    "system": "PATH do sistema (pede administrador)",
+    "userConfirm": "Tirar do PATH do usuário",
+    "systemConfirm": "Tirar do PATH do sistema…",
+    "failed": "Não foi possível tirar do PATH",
+    "refused": {
+      "title": "Esta cópia não sai do PATH",
+      "notManaged": "O Workbench só detecta esta CLI: sem esta cópia, não haveria nenhuma.",
+      "notInstalled": "Instale antes o {{name}} pelo Workbench.",
+      "notACopy": "Este arquivo não é um programa desta CLI encontrado neste PC.",
+      "ofWorkbench": "Esta é a cópia do Workbench.",
+      "alias": "É uma pasta de atalhos (WindowsApps ou WinGet), compartilhada com outros programas. Desinstale esta cópia pelo Windows.",
+      "npm": "É um pacote global do npm, pnpm, Yarn ou Bun. Desinstale-o com o gerenciador de pacotes.",
+      "notOnPath": "A pasta desta cópia não está no PATH.",
+      "shared": "A pasta também tem {{others}}, que sairiam do PATH junto. Desinstale esta cópia pelo Windows."
+    }
   }
 }
