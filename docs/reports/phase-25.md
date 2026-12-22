@@ -1,6 +1,6 @@
 # Fase 25 — Relatório: ferramentas em uso, telas sob demanda, CLIs e Docker (0.25.0)
 
-21/12/2026. Plano aprovado: `docs/plan.md`, "Fase 25". **Rascunho:** os testes do mantenedor na `v0.25.0-rc.1` (seção 8), a medição da janela (seção 3) e a limpeza de fim de fase (seção 9) entram depois.
+21/12/2026, fechado em 22/12/2026. Plano aprovado: `docs/plan.md`, "Fase 25".
 
 ## 1. O que foi feito
 
@@ -13,7 +13,9 @@
 | #23 | **As CLIs gerenciadas:** o GitHub CLI, o flyctl e o kubectl, e os achados `cli-shadowed` e `cli-other-copy` (também no cartão Conflitos). |
 | #24 | **A versão mais nova das CLIs só detectadas**, lida da fonte oficial de cada fabricante, só a pedido. |
 | #25 | **Docker:** o motor, o contexto e o Compose (só detectados), e o "Subir" e o "Parar" do Compose de um projeto. |
-| este | A versão `0.25.0` e o rascunho deste relatório. |
+| #26 | A versão `0.25.0` e o rascunho deste relatório. |
+| #27 | Correções dos testes da `rc.1`: num site, "Abrir" é a ação principal da tela Projetos; "Abrir a pasta" de uma CLI seleciona o arquivo certo; "Abrir a pasta" e "Página oficial" viraram botões. |
+| #28 | **Tirar outra cópia do PATH** (item 6b do plano, pedido nos testes da `rc.1`): `clis::unpath`, `wb cli unpath`, a ação elevada `cli-system` e o "Desinstalar pelo Windows", que só abre Configurações > Aplicativos. |
 
 Nenhuma dependência nova. As origens novas, aprovadas pelo mantenedor em 21/12/2026, estão na regra 5:
 - as releases do `cli/cli` e do `superfly/flyctl`, e o `dl.k8s.io/release/`;
@@ -24,12 +26,12 @@ Nenhuma dependência nova. As origens novas, aprovadas pelo mantenedor em 21/12/
 | # | Critério | Estado |
 |---|---|---|
 | 1 | Só o PHP ligado | Feito: um teste confere que o `snapshot` e o Diagnóstico só varrem o PHP, e que religar uma área não perde nada (#20). |
-| 2 | Bundle menor, janela mais rápida | O bundle inicial caiu 17% (seção 3). O tempo da janela é medido no app depois da `rc.1`. |
+| 2 | Bundle menor, janela mais rápida | Feito: o bundle inicial caiu 17%, e a mediana da abertura da janela foi de 786 ms para cerca de 510 ms neste PC (seção 3). |
 | 3 | O motor com um catálogo falso | Feito: instalar, atualizar, remover, o selo e um checksum errado recusado; e um teste das URLs dos manifestos contra `ORIGINS` (#22, #24). |
 | 4 | A raiz falsa com as três CLIs reais | Feito pelo agente (seção 5). Neste PC, só a detecção; nada foi instalado. |
 | 5 | A conta nunca mostra um token | Feito: um teste com a saída real de cada CLI e um token falso nela (#23). |
 | 6 | Telas, textos, `check-unchanged` e CI | As telas nos dois idiomas e nos dois temas, `texts.mjs check` e `parity` com 0, o CI verde em todos os PRs. O `check-unchanged` está na seção 4. |
-| 7 | Fim de fase | Este relatório (rascunho) e a limpeza (seção 9, pendente). |
+| 7 | Fim de fase | Este relatório e a limpeza (seção 9). |
 
 ## 3. As medições
 
@@ -44,7 +46,11 @@ Nenhuma dependência nova. As origens novas, aprovadas pelo mantenedor em 21/12/
 - a montagem do app e o Painel ficaram iguais, dentro do ruído (de 29 a 43 ms antes, de 33 a 43 ms depois);
 - as outras páginas iniciais ficaram de 20 a 30 ms mais lentas nesse teste, porque ali o `get_state` falha na hora e o carregamento da página fica exposto. No app, ele acontece durante o `get_state`.
 
-**No app:** o `data\logs\workbench-window.log` deste PC dá, para a 0.24.0, 9 aberturas desde 16/12 com mediana de 786 ms (de 475 a 984 ms). A parte do JavaScript é de cerca de 40 ms, e por isso um ganho fica dentro do ruído. A medida da 0.25.0 sai do mesmo log, depois das aberturas da `rc.1`. *(pendente)*
+**No app:** o `data\logs\workbench-window.log` deste PC dá, para a 0.24.0, 9 aberturas desde 16/12 com mediana de 786 ms (de 475 a 984 ms). A parte do JavaScript é de cerca de 40 ms, e por isso um ganho fica dentro do ruído. Na 0.25.0 (`rc.1` e `rc.2`, 21 e 22/12), foram 8 aberturas:
+- a primeira depois de cada atualização levou 1.606 e 1.474 ms, porque o executável era novo e nada estava em cache;
+- as outras 6 tiveram mediana de cerca de 510 ms (de 429 a 803 ms).
+
+A amostra é pequena e de um PC só, mas aponta para a mesma direção do bundle menor.
 
 ## 4. O `check-unchanged`
 
@@ -92,7 +98,21 @@ A configuração das CLIs ficou numa pasta falsa durante cada comando. A raiz e 
 
 ## 8. Os testes do mantenedor na `v0.25.0-rc.1`
 
-*(pendente: a atualização pelo app no canal de pré-releases e a lista de testes combinada em 21/12/2026)*
+**A atualização:** a `rc.1` e a `rc.2` chegaram pelo próprio app, no canal de pré-releases (Ajustes > Sobre), com o backup em `data\backup\<ts>-update`.
+
+**Na `rc.1`**, o mantenedor achou quatro pontos. O resto da lista combinada passou.
+- **A ação principal de um site** na tela Projetos era "Rodar". Agora é "Abrir", e o "Rodar" ficou no menu (#27).
+- **"Abrir a pasta" de uma CLI** abria sempre a pasta Documentos: o `explorer /select,` recebia as aspas no lugar errado. Agora vai só o caminho entre aspas, com um teste (#27).
+- **"Abrir a pasta" e "Página oficial"** não pareciam botões. Viraram botões padrão com ícone (#27).
+- **Faltava como tirar do PATH** uma outra cópia de uma CLI gerenciada. Isso virou o item 6b, com a decisão do mantenedor no `CLAUDE.md` (#28):
+  - no PATH do usuário, o próprio Workbench tira a entrada, com o plano antes e o backup em `data\backup\<ts>-path-user`;
+  - no PATH do sistema, a ação elevada `cli-system` faz o mesmo, com simulação, backup em `data\backup\<ts>-cli-system` e desfazer;
+  - o Workbench recusa uma pasta com outros programas, uma pasta de atalhos, um global do npm, uma pasta dentro da raiz e uma CLI só detectada;
+  - o programa nunca é desinstalado.
+
+As telas também demoram um pouco às vezes, ao abrir uma página pela primeira vez. É o carregamento sob demanda (#21), e ficou como está.
+
+**Na `rc.2`** (`bf5baff`), os testes do mantenedor passaram.
 
 ## 9. Limpeza de fim de fase
 
