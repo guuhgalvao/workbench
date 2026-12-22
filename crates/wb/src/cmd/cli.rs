@@ -76,6 +76,18 @@ pub enum CliCommand {
         #[arg(long)]
         apply: bool,
     },
+    /// Takes another copy of a managed CLI out of the PATH (its folder's
+    /// entry; the program stays where it is). The user PATH changes here,
+    /// with a backup; the system PATH needs administrator: the command to
+    /// run is shown. Only with the CLI of Workbench installed, and never a
+    /// folder with other programs.
+    Unpath {
+        id: String,
+        /// The other copy, as `wb cli list` shows it.
+        copy: std::path::PathBuf,
+        #[arg(long)]
+        apply: bool,
+    },
     /// The account connected to a CLI: only the identity, never a token.
     Account {
         id: String,
@@ -467,6 +479,9 @@ pub fn cli_command(ctx: &Ctx, cmd: &CliCommand) -> Result<ExitCode> {
     if let CliCommand::Docker { json } = cmd {
         return docker_status(ctx, *json);
     }
+    if let CliCommand::Unpath { id, copy, apply } = cmd {
+        return unpath(ctx, find(id)?, copy, *apply);
+    }
     let v = VersionCtx::new(
         &ctx.layout,
         ctx.catalog_dir.as_deref(),
@@ -502,8 +517,63 @@ pub fn cli_command(ctx: &Ctx, cmd: &CliCommand) -> Result<ExitCode> {
             let c = find(id)?;
             delete_package_cmd(v.layout, &c.id, version, *apply)
         }
-        CliCommand::List { .. } | CliCommand::Account { .. } | CliCommand::Docker { .. } => {
+        CliCommand::List { .. }
+        | CliCommand::Account { .. }
+        | CliCommand::Docker { .. }
+        | CliCommand::Unpath { .. } => {
             unreachable!("handled above")
         }
     }
+}
+
+/// `wb cli unpath`: the plan, then the user PATH (with `--apply`).
+fn unpath(ctx: &Ctx, cli: &Cli, copy: &std::path::Path, apply: bool) -> Result<ExitCode> {
+    use workbench_core::clis::unpath::{self, Refusal};
+    let p = unpath::plan(&ctx.layout, &ctx.user, &ctx.system, cli, copy)?;
+    println!("{} ({}): {}", cli.label, cli.id, p.copy.display());
+    if let Some(r) = p.refusal {
+        let why = match r {
+            Refusal::NotManaged => "Workbench only detects this CLI: without this copy there would be none".to_string(),
+            Refusal::NotInstalled => format!("the {} of Workbench is not installed: wb cli install {} --apply", cli.id, cli.id),
+            Refusal::NotACopy => "not a program of this CLI found on this PC".to_string(),
+            Refusal::OfWorkbench => "this is the copy of Workbench".to_string(),
+            Refusal::Alias => "a folder of aliases (WindowsApps, WinGet Links), shared with other programs: uninstall that copy instead".to_string(),
+            Refusal::Npm => "a global of npm, pnpm, Yarn or Bun: uninstall it with its package manager".to_string(),
+            Refusal::NotOnPath => "its folder is not in the PATH".to_string(),
+            Refusal::Shared => format!(
+                "{} also has {}, which would leave the PATH with it: uninstall that copy instead",
+                p.folder.display(),
+                p.others.join(", ")
+            ),
+        };
+        println!("Refused: {why}.");
+        return Ok(ExitCode::FAILURE);
+    }
+    for e in &p.user.removed {
+        println!("  - user PATH: {e}");
+    }
+    for e in &p.system {
+        println!("  - system PATH: {e} (needs administrator)");
+    }
+    println!("The program stays where it is; nothing is uninstalled.");
+    if !apply {
+        if !p.user.is_noop() {
+            simulation("take it out of the user PATH");
+        }
+    } else if let Some(dir) = unpath::apply(&ctx.layout, &p)? {
+        println!("Done. The user PATH was saved to {}", dir.display());
+        if ctx.user.is_test() {
+            println!("(test key: no WM_SETTINGCHANGE broadcast)");
+        } else {
+            workbench_core::platform::winapi::broadcast_environment_change()?;
+        }
+    }
+    if let Some(cmd) = p.system_command() {
+        println!();
+        println!(
+            "The system PATH needs administrator. Run (it shows the plan first without --apply):"
+        );
+        println!("  {cmd}");
+    }
+    Ok(ExitCode::SUCCESS)
 }

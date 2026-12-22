@@ -53,7 +53,7 @@ pub struct RunOptions {
     /// hosts: put the permissions of the file back.
     #[arg(long)]
     restore_acl: bool,
-    /// system-path-php: a PATH entry to remove (repeat it).
+    /// system-path-php and cli-system: a PATH entry to remove (repeat it).
     #[arg(long)]
     entry: Vec<String>,
     /// ssh-agent: Automatic or Manual.
@@ -65,6 +65,10 @@ pub struct RunOptions {
     /// windows-service and pg-service: the service.
     #[arg(long)]
     service: Option<String>,
+    /// cli-system: the managed CLI (gh, flyctl or kubectl); its entries go
+    /// in --entry.
+    #[arg(long)]
+    cli: Option<String>,
 }
 
 fn action_of(id: &str) -> Result<Action, Error> {
@@ -118,6 +122,7 @@ fn run(ctx: &Ctx, action: Action, o: &RunOptions, apply: bool) -> Result<ExitCod
     step.options.start_type = o.start_type.clone();
     step.options.keep_java_home = o.keep_java_home;
     step.options.service = o.service.clone();
+    step.options.cli = o.cli.clone();
     if action.reads_user_env() {
         step.options.user_env = admin::user_env(&ctx.user)?;
     }

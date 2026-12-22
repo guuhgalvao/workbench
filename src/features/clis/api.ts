@@ -53,6 +53,27 @@ export type DockerStatus = {
   compose: string | null;
 };
 
+/** `clis::unpath::UnpathPlan`: another copy out of the PATH (only its folder's entry). */
+export type UnpathRefusal =
+  | "notManaged"
+  | "notInstalled"
+  | "notACopy"
+  | "ofWorkbench"
+  | "alias"
+  | "npm"
+  | "notOnPath"
+  | "shared";
+export type UnpathPlan = {
+  id: string;
+  copy: string;
+  folder: string;
+  user: { current: { raw: string }; new: { raw: string }; removed: string[] };
+  /** The system PATH entries: the elevated `cli-system` action. */
+  system: string[];
+  others: string[];
+  refusal: UnpathRefusal | null;
+};
+
 export type CliRemovePlan = { id: string; installed: CliInstalled; link: string; packages: string[] };
 
 export const getClis = () => call<CliView[]>("get_clis");
@@ -67,3 +88,7 @@ export const applyCliRemove = (id: string, deletePackage: boolean) =>
   call<null>("apply_cli_remove", { id, deletePackage });
 export const openCliLink = (id: string) => call<null>("open_cli_link", { id });
 export const openCliFolder = (id: string, path: string) => call<null>("open_cli_folder", { id, path });
+export const planCliUnpath = (id: string, path: string) => call<UnpathPlan>("plan_cli_unpath", { id, path });
+export const applyCliUnpath = (id: string, path: string, expected: string) =>
+  call<null>("apply_cli_unpath", { id, path, expected });
+export const openAppsSettings = () => call<null>("open_apps_settings");

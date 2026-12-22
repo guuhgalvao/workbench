@@ -7,7 +7,8 @@
 //! engine: [`catalog`] (the versions), [`install`](mod@install) (install,
 //! update, remove), [`detect`](mod@detect) (the copies in the PATH),
 //! [`account`](mod@account) (the identity connected, only that field) and
-//! [`latest`] (the newest version of one only detected, on request); and
+//! [`latest`] (the newest version of one only detected, on request),
+//! [`unpath`] (another copy of a managed CLI out of the PATH); and
 //! [`docker`] (the engine, the context and Compose, only detected). The
 //! `Tool` enum does not change: the CLIs have ids of their own.
 
@@ -23,6 +24,7 @@ pub mod docker;
 pub mod install;
 pub mod latest;
 pub mod manifest;
+pub mod unpath;
 
 pub use account::{AccountView, account};
 pub use catalog::{Catalog, Release};
@@ -33,6 +35,7 @@ pub use install::{
 };
 pub use latest::LatestView;
 pub use manifest::Cli;
+pub use unpath::UnpathPlan;
 
 /// The manifests, in the order of the screen.
 const MANIFESTS: &[&str] = &[

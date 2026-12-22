@@ -189,7 +189,7 @@ export const applyFix = (fix: Fix, version: string | null, replaceComposerHome: 
  *  of the core (`admin::Options`). */
 export type AdminRequest = {
   action: string;
-  options?: { service?: string; restore_acl?: boolean; entries?: string[] };
+  options?: { service?: string; restore_acl?: boolean; entries?: string[]; cli?: string };
 };
 export type AdminView = { output: string; ok: boolean };
 export const planAdmin = (r: AdminRequest) => call<AdminView>("plan_admin", r);

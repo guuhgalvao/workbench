@@ -1631,6 +1631,7 @@ O `PNPM_HOME` (o store guarda o caminho) e o `COMPOSER_HOME` ficam.
 5. As três CLIs gerenciadas e os achados de conflito.
 5b. A versão mais nova das CLIs só detectadas (21/12/2026).
 6. O Docker e o Compose. Depois: a versão `0.25.0`, o relatório e a limpeza de fim de fase.
+6b. Os testes da `0.25.0-rc.1` (21/12/2026, aprovado pelo mantenedor): num site, "Abrir" é a ação principal na tela Projetos; o "Abrir a pasta" das CLIs (o Explorer abria a pasta Documentos com um caminho com espaço) e os botões da tela; e "Tirar do PATH…" para outra cópia de uma CLI gerenciada instalada pelo Workbench: o PATH do usuário pelo Workbench, com backup; o do sistema pela ação elevada nova `cli-system` (a lista fechada da regra 4 ganha um item); recusado numa pasta com outros programas, de atalhos ou do npm; nada é desinstalado ("Desinstalar pelo Windows" abre Configurações > Aplicativos). Sai na `0.25.0-rc.2`.
 
 **Critérios de aceite**
 1. Com só o PHP ligado, o `snapshot` e o Diagnóstico só varrem o PHP (teste); religar uma área não perde nada.
